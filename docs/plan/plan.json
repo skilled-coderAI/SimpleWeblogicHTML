@@ -1,115 +1,95 @@
 {
   "schema_version": 1,
-  "id": "4e524bb2-1be3-45c3-8f20-4e14cac42558",
+  "id": "02634743-ead6-4731-b0b0-f87379ba16c6",
   "kind": "application",
-  "grade": "mvp",
-  "created_at": "2026-12-15T09:31:25.902404442Z",
-  "user_request": "Objective: a simple index page, designed for the customer, that shows the text \"good morning\" in red.\nRequirements:\n1. Provide a simple index page.\n2. Show the text \"good morning\" on the page.\n3. Show that text in red.",
+  "grade": "production",
+  "created_at": "2026-12-15T10:48:17.9662466Z",
+  "user_request": "Objective: improve the look of the existing index page and add a greeting message to it.\nRequirements:\n1. Make the index page look more stylish and visually appealing.\n2. Display a greeting message such as \"Hi, Good Morning!\" on the index page, in green text.",
   "problem": {
-    "summary": "When the customer's visitors open the customer's site, they want to see a simple index page that greets them with the text \"good morning\" in red, so the customer can prove the idea with the thinnest working page. This is a single static web page with no personal data, no named regulations and no systems to connect to.",
+    "summary": "When visitors open the existing index page of the customer's site, they want to see a more stylish, visually appealing page that greets them with a message such as \"Hi, Good Morning!\" in green text, so they feel welcomed and the page reflects well on the organisation. The domain is a small visual and content change to an existing web page. The request names no regulations and no systems to connect to.",
     "success_criteria": [
-      "A visitor who opens the site's index address sees a simple page load without errors.",
-      "A visitor on the index page sees the exact text \"good morning\" on it.",
-      "A visitor sees the text \"good morning\" displayed in red.",
-      "A reviewer comparing the page with the request confirms it is simple, containing the greeting and nothing the customer did not ask for."
+      "A reviewer comparing the index page before and after the change agrees that it looks more stylish and visually appealing, using a before and after comparison agreed with the customer.",
+      "The index page shows a greeting message such as \"Hi, Good Morning!\" when a visitor opens it.",
+      "The greeting text is green, which a reviewer can see on screen.",
+      "Everything the index page offered before the change still works and is still visible after the change.",
+      "The restyled index page with the greeting is readable on a desktop and a phone screen, without text overlapping or being cut off.",
+      "The greeting colour has enough contrast against its background to be read comfortably, checked against the common accessibility contrast guideline.",
+      "The change can be released to real customers with a tested way to return to the previous index page, and a person can carry out that return by following a written runbook.",
+      "After release, monitoring shows whether the index page is available and an alert reaches the responsible team if it stops loading.",
+      "The index page and the greeting expose no secrets and no personal data, and the page is served over an encrypted connection."
     ],
     "assumptions": [
-      "Delivery grade: mvp, chosen by the customer.",
-      "The page shows exactly the lowercase text \"good morning\" as written in the request, with no other content added.",
-      "\"Red\" means a standard, clearly red text colour; the customer did not name a specific shade.",
-      "\"Designed for the customer\" means the page is built for this customer; no branding, logo or extra styling was asked for, so none is added.",
-      "The page holds no personal, payment, health or financial data, so no data-protection regime such as GDPR applies to its content.",
-      "The page is open to anyone who visits it, without sign-in, because it shows only a public greeting.",
-      "Changes to the page are made only by the customer's authorised staff, and secrets are kept out of the page's content.",
-      "The page is served over an encrypted connection.",
-      "Left for later: single sign-on with the customer's identity provider, if the page must ever be restricted to staff.",
-      "Left for later: role-based access for who may change the page.",
-      "Left for later: an audit trail of who changed the page and when.",
-      "Left for later: backups with a stated recovery point; the page can be recreated from its source until then.",
-      "Left for later: monitoring and alerting that shows the page is reachable.",
-      "Left for later: a branded design, other languages or a greeting that changes with the time of day.",
-      "Must be added before staging: a repeatable deployment, an automated check that the page shows \"good morning\" in red, monitoring of the page, the audit trail of changes, and restricted access to who can change it."
+      "Delivery grade: production, chosen by the customer",
+      "The existing index page is changed in place; no new pages, modules or features are added.",
+      "The greeting wording \"Hi, Good Morning!\" is an example; the customer accepts that exact text unless they supply other wording.",
+      "The greeting is the same for all visitors at all times of day; it does not change with the time or name the visitor.",
+      "Chosen by Teksplan: the greeting is shown in English only.",
+      "Chosen by Teksplan: the exact shade of green and the overall style (colours, fonts, spacing, layout) are the team's choice, kept consistent with any existing brand look of the site.",
+      "The index page is the existing public entry page and its audience, hosting and sign-in arrangements stay unchanged.",
+      "Staff sign in with the company's single sign-on and role-based access for changing the page stays as it is, with only authorised people able to publish changes.",
+      "Every change published to the index page is recorded in an audit trail of who changed what and when.",
+      "The page is served with encryption in transit, any stored content is encrypted at rest, and secrets are kept out of the page's source.",
+      "Backups of the page's content and configuration exist with a recovery point of 24 hours, an assumed figure the customer can change.",
+      "Availability target of 99.9% per month for the index page is assumed, since the request gives none.",
+      "The page handles the site's current visitor volume; the request gives no new traffic figures.",
+      "The change is released in stages with a tested rollback and a runbook for the operations team.",
+      "No personal data is collected by the greeting, so no data-protection regime is triggered by this change.",
+      "Estimator flagged oversized tasks for split: t4, t5. Notes: t4: confirm publish uses existing sign-in and roles; write an audit event per publish. t5: keep the previous index page version; run and verify a rollback test."
     ],
     "clarifications": [],
     "requirements": [
       {
         "id": "R1",
-        "text": "Provide a simple index page."
+        "text": "Make the existing index page look more stylish and visually appealing."
       },
       {
         "id": "R2",
-        "text": "Show the text \"good morning\" on the page."
+        "text": "Display a greeting message such as \"Hi, Good Morning!\" on the index page."
       },
       {
         "id": "R3",
-        "text": "Show that text in red."
+        "text": "Show the greeting message in green text."
       }
     ]
   },
   "architecture": {
-    "overview": "Delivery grade: mvp. The design is one static index page, served over HTTPS from a single static file host. Visitors open the site's index address and see the exact lowercase text \"good morning\" in red, with nothing else on the page (R1, R2, R3).\n\nThe page is built from plain HTML and CSS. It has no backend, database, API or backend service, because the page shows only fixed public content (find-3).\n\nThe red is a standard, clearly red text colour. Pure red on white falls below the 4.5:1 contrast minimum for normal text in WCAG 2.2 SC 1.4.3, so the text uses a darker red that reaches at least 4.5:1 on the page background. This is to be confirmed with a contrast checker (find-1, find-2).\n\nControls kept at mvp:\n- Visitors: public read with no sign-in, as the request's assumptions state, so no sign-in component is needed.\n- Encryption in transit: HTTPS on the host. A free Let's Encrypt certificate is used only if the host does not already provide HTTPS (find-5).\n- Changes: only the customer's authorised staff change the page, through the host's own account access.\n- Secrets: the page holds none. Host credentials stay in that host account and never in the page.\n- Data protection: none applies, because the page holds no personal, payment, health or financial data.\n- Release check: the page is checked with the W3C Nu Html Checker before release (find-4).\n- Recovery: RPO is the last saved version of the page source and RTO is 1 day; the page is recreated from its source and republished.\n\nChosen where the request is silent: one host in one region with no redundancy, because a greeting page has no uptime requirement.\n\nLeft out at mvp:\n- Single sign-on with the customer's identity provider (OpenID Connect or SAML 2.0 with SCIM), if the page or its editing must be restricted.\n- Role-based access for who may change the page.\n- A recorded audit trail; e_audit_event is defined now but not yet written.\n- Backups beyond the source copy.\n- Monitoring and alerting through OpenTelemetry.\n- Branding, other languages and a time-of-day greeting.\n\nMust be added before staging:\n- A repeatable deployment.\n- An automated check that the page shows \"good morning\" in red.\n- Reachability monitoring with alerts.\n- The audit trail of page changes.\n- Restricted, role-based access to who can change the page.",
+    "overview": "Delivery grade: production. This is an in-place change to the existing public index page (R1 restyle, R2 greeting, R3 green text). No new pages, modules or features. The page's audience, hosting and staff sign-in stay as they are, so the design adds no new services and no data store. The request names no regulations or enterprise systems. Shape: the index page stays a static, publicly served page behind the existing hosting, with the restyle and greeting delivered as markup and plain CSS (find-2, find-3). Greeting: fixed English text 'Hi, Good Morning!' for all visitors, no personal data collected, so no data-protection regime is triggered (assumption from the request). Green: the team picks a shade that meets the 4.5:1 normal-text contrast minimum of WCAG 2.2 SC 1.4.3 against its background (find-1; the source asks that the criterion numbers be confirmed). Layout is responsive so it reads on desktop and phone without overlap or cut-off. Existing page content and links stay visible and working. Identity: staff publish through the company's existing single sign-on (OIDC or SAML, as already set up), with role-based access so only authorised people publish; this is assumed unchanged. Audit: every publish is recorded in e_audit_event (who, what, when). Encryption: TLS in transit, any stored content and backups encrypted at rest. Secrets: kept in the customer's existing secrets manager, never in the page source. Backups: page content and configuration, RPO 24 h (assumed, customer can change), RTO 4 h (assumed). Availability target 99.9% per month (assumed). Single region as already hosted, no extra region because no driver asks for one. Monitoring: OpenTelemetry-based availability check on the index page, with an alert to the responsible team when it stops loading. Rollout: staged release (small share of visitors first, then all), with a tested rollback to the previous index page version and a written runbook for operations. Verification: before/after comparison agreed with the customer, contrast check, phone and desktop checks, and a check that everything the page offered before still works.",
     "components": [
       {
         "id": "c_index_page",
         "name": "Index Page",
-        "responsibility": "The single static HTML document at the site's index address. It shows only the text \"good morning\", styled in a red that meets the WCAG 2.2 contrast minimum, and declares its document language and character encoding.",
+        "responsibility": "The existing public index page, restyled in place (responsive layout, fonts, colours, spacing consistent with the site's brand) and showing the green greeting 'Hi, Good Morning!' with accessible contrast, while keeping everything it offered before.",
+        "depends_on": [
+          "c_page_release"
+        ]
+      },
+      {
+        "id": "c_page_release",
+        "name": "Page Release",
+        "responsibility": "Publishes index page versions through the existing sign-in and roles, releases in stages, keeps the previous version for tested rollback, runs the runbook, and writes an audit event for each publish.",
+        "depends_on": [
+          "c_sign_in"
+        ]
+      },
+      {
+        "id": "c_sign_in",
+        "name": "Staff Sign-in",
+        "responsibility": "Existing company single sign-on (OIDC or SAML) and role check so only authorised people publish; unchanged by this work.",
         "depends_on": []
       },
       {
-        "id": "c_static_host",
-        "name": "Static Page Host",
-        "responsibility": "Serves the Index Page to visitors over HTTPS from one region. Change access is limited to the customer's authorised staff.",
+        "id": "c_monitoring",
+        "name": "Page Monitoring",
+        "responsibility": "Checks that the index page loads over an encrypted connection, reports availability against 99.9%, and alerts the responsible team when it stops loading.",
         "depends_on": [
           "c_index_page"
         ]
       }
     ],
-    "mermaid_diagram": "graph TD\n  c_static_host[Static Page Host] --> c_index_page[Index Page]"
+    "mermaid_diagram": "graph TD\n c_index_page[Index Page] --> c_page_release[Page Release]\n c_page_release --> c_sign_in[Staff Sign-in]\n c_monitoring[Page Monitoring] --> c_index_page"
   },
   "data_model": {
     "entities": [
-      {
-        "id": "e_index_page",
-        "name": "Index Page Content",
-        "fields": [
-          {
-            "name": "id",
-            "ty": "string",
-            "required": true,
-            "notes": "Single fixed record identifying the index page."
-          },
-          {
-            "name": "greeting_text",
-            "ty": "string",
-            "required": true,
-            "notes": "Exactly \"good morning\", lowercase, as the request states (R2). This is fixed content held in the page source, not a database."
-          },
-          {
-            "name": "text_colour",
-            "ty": "string",
-            "required": true,
-            "notes": "A red colour value as defined by CSS Color Level 4. It must reach at least 4.5:1 contrast against the page background under WCAG 2.2 SC 1.4.3 (R3)."
-          },
-          {
-            "name": "background_colour",
-            "ty": "string",
-            "required": true,
-            "notes": "Page background used to check the text colour's contrast. No other styling is added."
-          },
-          {
-            "name": "language",
-            "ty": "string",
-            "required": true,
-            "notes": "Document language declared per the HTML standard."
-          },
-          {
-            "name": "updated_at",
-            "ty": "datetime",
-            "required": false,
-            "notes": "When the page content was last changed."
-          }
-        ]
-      },
       {
         "id": "e_audit_event",
         "name": "Audit Event",
@@ -118,48 +98,90 @@
             "name": "id",
             "ty": "string",
             "required": true,
-            "notes": "Unique event id."
+            "notes": "Unique id"
           },
           {
             "name": "actor_id",
             "ty": "string",
             "required": true,
-            "notes": "The authorised staff member who changed the page."
+            "notes": "Staff member who published or rolled back, from single sign-on"
           },
           {
             "name": "action",
             "ty": "string",
             "required": true,
-            "notes": "Allowed values: page_published, page_changed."
+            "notes": "publish, rollback"
           },
           {
             "name": "target",
             "ty": "string",
             "required": true,
-            "notes": "The changed record, here e_index_page."
+            "notes": "Index page version changed"
           },
           {
             "name": "occurred_at",
             "ty": "datetime",
             "required": true,
-            "notes": "When the change happened. Not recorded at mvp; must be recorded before staging."
+            "notes": "When the change happened"
+          }
+        ]
+      },
+      {
+        "id": "e_page_version",
+        "name": "Index Page Version",
+        "fields": [
+          {
+            "name": "id",
+            "ty": "string",
+            "required": true,
+            "notes": "Unique id"
+          },
+          {
+            "name": "greeting_text",
+            "ty": "string",
+            "required": true,
+            "notes": "Default 'Hi, Good Morning!'; English only"
+          },
+          {
+            "name": "greeting_colour",
+            "ty": "string",
+            "required": true,
+            "notes": "Green shade chosen to meet 4.5:1 contrast"
+          },
+          {
+            "name": "status",
+            "ty": "string",
+            "required": true,
+            "notes": "Allowed: draft, staged, live, rolled_back"
+          },
+          {
+            "name": "published_by",
+            "ty": "string",
+            "required": false,
+            "notes": "actor_id of the publisher"
+          },
+          {
+            "name": "published_at",
+            "ty": "datetime",
+            "required": false,
+            "notes": "When released"
           }
         ]
       }
     ]
   },
   "stack": {
-    "language": "HTML and CSS",
-    "frameworks": [],
-    "storage": "None. The page is one static file with no database or backend service.",
-    "runtime_target": "One static file host serving HTTPS from a single pinned region, chosen because the request names no host, region or uptime need. The region is to be confirmed with the customer.",
-    "rationale": "Plain HTML and CSS is the smallest thing that meets R1 to R3. The HTML standard is enough for a minimal page and CSS Color Level 4 defines the red text colour (find-3, find-2). No framework, database or service from the backend list is needed, because the page only shows fixed public text.\n\nThe red is darkened from pure red to meet the WCAG 2.2 contrast minimum, trading the brightest red for readability (find-1).\n\nHTTPS comes from the host, or from Let's Encrypt if the host lacks it (find-5). Validity is checked with the W3C Nu Html Checker (find-4).\n\nGiven up at mvp: SSO, roles, a recorded audit trail, backups beyond the source, monitoring, redundancy and a repeatable deployment.\n\nA later staging grade adds a repeatable deployment, separate environments, an automated check of the text and colour, OpenTelemetry-based reachability monitoring with alerts, the recorded audit trail and restricted, role-based change access with SSO to the customer's identity provider.",
+    "language": "HTML, CSS and the existing site's language",
+    "frameworks": [
+      "Plain CSS (flexbox/grid), no new library"
+    ],
+    "storage": "None added; page content and configuration stay in the existing repository and hosting, encrypted at rest and backed up",
+    "runtime_target": "The site's existing hosting and region, unchanged, served over TLS",
+    "rationale": "The request is a visual and content change to an existing page, so the existing stack stays and plain CSS covers the restyle and green text with no dependency (find-2, find-3). No backend service from the list is needed. The green shade must meet WCAG 2.2 contrast (find-1). A time-based greeting (find-4) is not used because the request asks for one fixed message; it can be added later. This gives up a richer design system for lower risk and an easy rollback. Production grade adds staged release, rollback runbook, monitoring and alerting on top of the small change.",
     "citation_ids": [
       "find-1",
       "find-2",
-      "find-3",
-      "find-4",
-      "find-5"
+      "find-3"
     ]
   },
   "api": {
@@ -168,52 +190,49 @@
     "endpoints": []
   },
   "ui": {
-    "framework": "HTML and CSS",
-    "state_management": "None: a single static page with fixed content and no client state.",
-    "design_notes": "Scope (mvp): one public index page that shows the exact lowercase text \"good morning\" in red. It has no navigation, controls, images, branding or other text (R1, R2, R3).\n\nLibrary: no component library is loaded, because the page uses no catalog component. The Material Design 3 tokens are defined as CSS custom properties (--md-sys-color-primary, --md-sys-color-surface, --md-sys-color-on-surface, --md-sys-typescale-headline-large-*), and only those properties are used in styles. Material Web (@material/web 2.x) is not used. It is in maintenance mode, Google has not brought Expressive to the web, and nothing on the page needs it. Confirm this choice if components are added later.\n\nDesign: baseline Material Design 3, not Expressive. Seed colour #C62828. Scheme variant FIDELITY, so the generated primary stays a recognisable red. Contrast level 0. Colour scheme: light only at mvp.\n\nRed text: the greeting uses on_surface layout with the primary role as its text colour, about #B3261E on surface about #FFFBFF. That pair should reach about 6:1, above the WCAG 2.2 SC 1.4.3 minimum of 4.5:1. Confirm it with a contrast checker after regenerating the scheme from the seed. Never hand-edit the generated values.\n\nAccessibility target: WCAG 2.2 AA.\n- The page language is set to English.\n- The greeting is real text, not an image, sized in rem so it scales to 200% without clipping.\n- Red carries no meaning, so colour is not the only signal for anything.\n- Nothing is focusable, so no keyboard path is needed. A screen reader announces \"good morning\" as the page's only content.\n- No motion.\n- Checks before release: contrast checker, browser zoom to 200%, a screen reader pass, and the W3C Nu Html Checker.\n\nAssumed:\n- No sign-in. The page is public, so there is no login, access-denied or session-expired state.\n- No custom error page. If the host cannot serve the page, the host's own error is shown.\n- A standard red was accepted, because the customer named no shade.\n- No dark scheme at mvp.\n\nLeft out at mvp:\n- Dark scheme and high-contrast pair.\n- Branding and logo.\n- Other languages and right-to-left layout.\n- Time-of-day greeting.\n- Any navigation or controls.\n\nMust be added before staging:\n- An automated check that the page shows exactly \"good morning\" in the primary red at 4.5:1 or more.\n- A dark scheme generated from the same seed and variant, if the customer wants one.",
+    "framework": "Existing site's HTML and plain CSS (flexbox/grid), no new library. Material Design 3 is applied as design tokens (CSS custom properties such as --md-sys-color-primary) and the catalog's component patterns, hand-built in plain CSS because the stack adds no library. Library and version: none; if Material Web (@material/web) were ever adopted, its maintenance-mode status and the lack of Expressive on the web must be checked first.",
+    "state_management": "None. The index page is static and the greeting is fixed text, so there is no client state, no API call and no stored visitor data.",
+    "design_notes": "Design system: Material Design 3, baseline (not Expressive; the web has no Expressive support, and anything Expressive would be a custom build). Seed colour: a green, assumed #2E7D32 because the request asks for a green greeting and names no brand; if the existing site has a brand colour, the customer's brand takes precedence and the seed is changed to match. Scheme variant: TONAL_SPOT, contrast level 0 by default. Assumed: the Material 3 tokens are applied only to the existing index page, not site-wide. The greeting is shown in the 'primary' role on a 'surface' background, with a light and dark scheme. Contrast of the greeting against its background must be at least 4.5:1 (WCAG 2.2 SC 1.4.3). It is verified with a contrast checker on both schemes, and a darker green is chosen if it fails. Accessibility target: WCAG 2.2 AA. The greeting is text, not an image. Text scales to 200% without clipping. Touch targets are at least 48dp for every existing link and button (larger than the 24 CSS px that WCAG 2.2 asks for). Focus is visible on every existing control. Colour is not the only signal, so the greeting is read as text by assistive technology. The page language is set to English. Layout works right to left in principle, though the greeting is English only. Checks: keyboard-only pass, screen reader pass, 200% zoom, and phone and desktop widths with no overlap or cut-off. Type roles: display_small or headline_large for the greeting; the page's other text uses title, body and label roles. One font family for body, and the site's existing brand font may be kept for the greeting. Everything the index page offered before stays visible and working; the restyle changes appearance only. No login screen: sign-in is not part of this page. Staff publishing goes through the existing single sign-on and is outside the UI. The before and after comparison is agreed with the customer. Assumed: the existing page's content list is captured before the change so the 'nothing lost' check has a reference.",
     "screens": [
       {
-        "id": "scr_index",
+        "id": "s_index",
         "name": "Index page",
         "route": "/",
-        "purpose": "Any visitor (no sign-in, no roles) wants to open the site's index address and see the greeting \"good morning\" in red. All visitors have the same view; there is no restricted content, so no forbidden state exists.",
-        "component_refs": [],
+        "purpose": "Every visitor to the public entry page sees a greeting in green text and the page's existing content, restyled to look more stylish. There is no sign-in and no role difference: all visitors see the same page. Staff who publish changes do so through the existing single sign-on, outside this page.",
+        "component_refs": [
+          "c_greeting",
+          "c_content_card",
+          "c_action_button"
+        ],
         "user_flow": [
-          "Visitor opens the site's index address over HTTPS.",
-          "The host serves the static page with no errors.",
-          "The visitor sees the exact text \"good morning\" in the primary red (headline_large) on the surface background, and nothing else.",
-          "A screen-reader user hears \"good morning\" as the page's only content.",
-          "Error: if the host cannot serve the page, the browser shows the host's own error message (assumed: no custom error page at mvp)."
+          "Visitor opens the index page over an encrypted connection.",
+          "The page shows the greeting 'Hi, Good Morning!' in green at the top, readable at 4.5:1 or better.",
+          "Visitor scrolls the restyled content; every item the page offered before is still visible.",
+          "Visitor selects an existing link or button; it works as it did before the change.",
+          "Visitor uses a phone or a desktop; the layout adapts with no text overlapping or cut off.",
+          "Error: if the page fails to load, the hosting's standard error response shows and monitoring alerts the responsible team (no new error screen is designed).",
+          "Empty: the page has no data-driven lists, so there is no empty state.",
+          "Forbidden: not applicable, as the page is public and has no restricted content."
         ],
         "api_endpoint_refs": [],
         "entity_refs": [
-          "e_index_page"
+          "e_page_version"
         ],
         "layouts": [
           {
             "window_class": "compact",
-            "navigation": "",
-            "arrangement": "A single pane on the surface background with 16dp margins. The greeting \"good morning\" is centred horizontally and vertically, and wraps only if text is enlarged to 200%."
+            "navigation": "top_app_bar",
+            "arrangement": "One column with 16dp margins. The top_app_bar (if the page already has a header) sits at the top, then the greeting in headline_large green text, then the existing content as stacked cards, then the existing links. Navigation_bar is used only if the page already has top-level destinations."
           },
           {
             "window_class": "medium",
-            "navigation": "",
-            "arrangement": "Same as compact with 24dp margins: one pane with the greeting centred."
+            "navigation": "top_app_bar",
+            "arrangement": "One column with 24dp margins. The greeting leads, and cards sit in two columns where the content allows. The content keeps a readable line length."
           },
           {
             "window_class": "expanded",
-            "navigation": "",
-            "arrangement": "One pane with 24dp margins. The greeting stays centred at the same type size; it is not stretched or enlarged to fill the width."
-          },
-          {
-            "window_class": "large",
-            "navigation": "",
-            "arrangement": "Same as expanded: one centred greeting in one pane, surrounded by surface."
-          },
-          {
-            "window_class": "extra_large",
-            "navigation": "",
-            "arrangement": "Same as expanded: one centred greeting in one pane, surrounded by surface."
+            "navigation": "navigation_rail",
+            "arrangement": "24dp margins. The greeting in display_small leads at the top of the content area, and cards sit in a grid of two or three columns below it. A navigation_rail appears only if the existing page already has top-level navigation; otherwise a top_app_bar is kept."
           }
         ],
         "wireframes": [
@@ -221,13 +240,61 @@
             "size": "compact",
             "root": {
               "kind": "column",
-              "label": "Index page: single pane on surface background, 16dp margins, content centred; no navigation",
-              "entity_ref": "e_index_page",
+              "label": "Index page, compact, one column with 16dp margins",
               "children": [
                 {
-                  "kind": "text",
-                  "label": "Greeting \"good morning\" in red, centred horizontally and vertically; wraps only when text is enlarged to 200%",
-                  "entity_ref": "e_index_page"
+                  "kind": "app_bar",
+                  "label": "Top app bar (kept only if the page already has a header)"
+                },
+                {
+                  "kind": "card",
+                  "label": "Greeting in green headline text",
+                  "component_ref": "c_greeting",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "label": "Greeting message in green"
+                    }
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "label": "Existing content, stacked cards",
+                  "children": [
+                    {
+                      "kind": "list_item",
+                      "label": "Content card 1",
+                      "component_ref": "c_content_card",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "label": "Existing content, restyled"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "list_item",
+                      "label": "Content card 2",
+                      "component_ref": "c_content_card",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "label": "Existing content, restyled"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "row",
+                  "label": "Existing links",
+                  "children": [
+                    {
+                      "kind": "button",
+                      "label": "Existing link or button",
+                      "component_ref": "c_action_button"
+                    }
+                  ]
                 }
               ]
             }
@@ -236,17 +303,80 @@
             "size": "expanded",
             "root": {
               "kind": "row",
-              "label": "Index page: single pane on surface background, 24dp margins, content centred; no navigation rail",
-              "entity_ref": "e_index_page",
+              "label": "Index page, expanded, 24dp margins",
               "children": [
                 {
+                  "kind": "nav_rail",
+                  "label": "Navigation rail (only if the page already has top-level navigation)"
+                },
+                {
                   "kind": "column",
-                  "label": "Centred content pane; greeting keeps its type size and is not stretched to fill the width",
+                  "label": "Content area with readable line length",
                   "children": [
                     {
-                      "kind": "text",
-                      "label": "Greeting \"good morning\" in red, centred horizontally and vertically",
-                      "entity_ref": "e_index_page"
+                      "kind": "app_bar",
+                      "label": "Top app bar (kept when there is no rail)"
+                    },
+                    {
+                      "kind": "card",
+                      "label": "Greeting in green display_small text",
+                      "component_ref": "c_greeting",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "label": "Greeting message in green"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "grid",
+                      "label": "Existing content in two or three columns",
+                      "children": [
+                        {
+                          "kind": "card",
+                          "label": "Content card 1",
+                          "component_ref": "c_content_card",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "label": "Existing content, restyled"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "card",
+                          "label": "Content card 2",
+                          "component_ref": "c_content_card",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "label": "Existing content, restyled"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "card",
+                          "label": "Content card 3",
+                          "component_ref": "c_content_card",
+                          "children": [
+                            {
+                              "kind": "text",
+                              "label": "Existing content, restyled"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "row",
+                      "label": "Existing links",
+                      "children": [
+                        {
+                          "kind": "button",
+                          "label": "Existing link or button",
+                          "component_ref": "c_action_button"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -256,99 +386,372 @@
         ]
       }
     ],
-    "shared_components": [],
+    "shared_components": [
+      {
+        "id": "c_greeting",
+        "name": "Greeting message",
+        "kind": "text",
+        "responsibility": "Shows the fixed English text 'Hi, Good Morning!' in the primary green role on the surface background, at 4.5:1 contrast or better in both schemes. It is plain text, set in the page language, with no personal data and no time-based change. Built from the catalog's card pattern only if it needs a container; if nothing fits, plain text in a type role, which differs from the catalog because the catalog has no text-only component.",
+        "props": [
+          {
+            "name": "text",
+            "ty": "string",
+            "required": true
+          }
+        ],
+        "m3_component": "card"
+      },
+      {
+        "id": "c_content_card",
+        "name": "Content card",
+        "kind": "container",
+        "responsibility": "Holds each block of existing index page content in a filled or outlined card (surface_container_low, medium corners). It keeps the original text, links and images unchanged, with 200% text scaling and a readable line length. Images that carry meaning keep their text labels.",
+        "props": [
+          {
+            "name": "title",
+            "ty": "string",
+            "required": false
+          },
+          {
+            "name": "body",
+            "ty": "string",
+            "required": true
+          }
+        ],
+        "m3_component": "card"
+      },
+      {
+        "id": "c_action_button",
+        "name": "Existing link or button",
+        "kind": "action",
+        "responsibility": "Restyles each existing action as a button (filled for the main action, text for others) with a target of at least 48dp, a visible focus state, a keyboard-reachable link and the same destination as before. Only one filled button per view.",
+        "props": [
+          {
+            "name": "label",
+            "ty": "string",
+            "required": true
+          },
+          {
+            "name": "href",
+            "ty": "string",
+            "required": true
+          },
+          {
+            "name": "variant",
+            "ty": "string",
+            "required": false
+          }
+        ],
+        "m3_component": "button"
+      }
+    ],
     "design_system": "material3",
     "theme": {
-      "source_color": "#C62828",
-      "color_scheme": "light",
+      "source_color": "#2E7D32",
+      "color_scheme": "both",
       "color_roles": [
         {
           "name": "primary",
-          "value": "#B3261E (approximate; regenerate from seed #C62828, FIDELITY, contrast 0)"
+          "value": "#2E7D32 (light, approximate; generated from the seed, darken if the contrast check fails)"
+        },
+        {
+          "name": "on_primary",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "primary_container",
+          "value": "#B8F2B4 (approximate)"
+        },
+        {
+          "name": "on_primary_container",
+          "value": "#002106 (approximate)"
         },
         {
           "name": "surface",
-          "value": "#FFFBFF (approximate)"
-        },
-        {
-          "name": "background",
-          "value": "#FFFBFF (approximate)"
+          "value": "#F8FBF4 (approximate)"
         },
         {
           "name": "on_surface",
-          "value": "#201A19 (approximate; not used for the greeting, kept for any future text)"
+          "value": "#191D18 (approximate)"
+        },
+        {
+          "name": "on_surface_variant",
+          "value": "#414941 (approximate)"
+        },
+        {
+          "name": "surface_container_low",
+          "value": "#F2F5EC (approximate)"
+        },
+        {
+          "name": "outline_variant",
+          "value": "#C1C9BE (approximate)"
         }
       ],
       "typography": [
         {
+          "name": "display_small",
+          "value": "36/44, weight 400, in rem (greeting on expanded sizes)"
+        },
+        {
           "name": "headline_large",
-          "value": "System sans-serif stack (Roboto where installed), 2rem size, 2.5rem line height (32/40), weight 400"
+          "value": "32/40, weight 400, in rem (greeting on compact sizes)"
+        },
+        {
+          "name": "title_medium",
+          "value": "16/24, weight 500"
+        },
+        {
+          "name": "body_large",
+          "value": "16/24, weight 400"
+        },
+        {
+          "name": "label_large",
+          "value": "14/20, weight 500"
         }
       ],
       "shape": [
         {
-          "name": "none",
-          "value": "0"
+          "name": "medium",
+          "value": "12px (cards)"
+        },
+        {
+          "name": "full",
+          "value": "pill (buttons)"
+        },
+        {
+          "name": "extra_small",
+          "value": "4px"
         }
       ]
     }
   },
   "business_logic": {
-    "overview": "Mvp: a static, public index page with fixed content. There are no sign-in, roles, data entry or approvals. The two rules record the customer's stated content requirements so the tester can verify them. The audit trail (e_audit_event) and restricted, role-based access to who changes the page are left for staging.",
+    "overview": "The change is a presentation change to the existing index page: a restyle, a fixed greeting and green greeting text. The business rules protect readability, the page's existing behaviour, and safe release for production. There is no sign-in, role or data rule on the page itself, since it is public and collects nothing. Publishing rules reuse the existing single sign-on and audit trail.",
     "rules": [
       {
-        "id": "br_greeting_text",
-        "name": "Exact greeting text",
-        "description": "When the index page renders, then it shows exactly the lowercase text \"good morning\" and no other visible content.",
-        "severity": "info",
+        "id": "r_contrast",
+        "name": "Greeting contrast",
+        "description": "When the greeting colour is chosen, then it must meet at least 4.5:1 contrast against its background in each colour scheme, or it must not be released. Nobody may override.",
+        "severity": "block",
         "entity_refs": [
-          "e_index_page"
+          "e_page_version"
         ],
         "triggered_by": [
-          "scr_index"
+          "R3",
+          "Publish of a new index page version"
         ]
       },
       {
-        "id": "br_greeting_red",
-        "name": "Greeting shown in readable red",
-        "description": "When the index page renders, then the text \"good morning\" is shown in the theme's primary red with a contrast of at least 4.5:1 against the page surface.",
-        "severity": "info",
+        "id": "r_nothing_lost",
+        "name": "Existing content preserved",
+        "description": "When the restyled page is checked, then every item, link and action the index page offered before the change must still be visible and working, or it must not be released. Only the customer may waive an item, in writing.",
+        "severity": "block",
         "entity_refs": [
-          "e_index_page"
+          "e_page_version"
         ],
         "triggered_by": [
-          "scr_index"
+          "R1",
+          "Publish of a new index page version"
+        ]
+      },
+      {
+        "id": "r_responsive",
+        "name": "No overlap or cut-off",
+        "description": "When the page is viewed at phone and desktop widths and at 200% text size, then no text may overlap or be cut off, or the change must not be released. Nobody may override.",
+        "severity": "block",
+        "entity_refs": [
+          "e_page_version"
+        ],
+        "triggered_by": [
+          "R1",
+          "Publish of a new index page version"
+        ]
+      },
+      {
+        "id": "r_greeting_text",
+        "name": "Greeting wording",
+        "description": "When the page is shown, then the greeting reads 'Hi, Good Morning!' unless the customer supplies other wording, and it is the same for every visitor at all times of day. Assumed: no time-of-day or name logic.",
+        "severity": "warn",
+        "entity_refs": [
+          "e_page_version"
+        ],
+        "triggered_by": [
+          "R2"
+        ]
+      },
+      {
+        "id": "r_no_personal_data",
+        "name": "No secrets or personal data",
+        "description": "When the page or greeting is built, then it must hold no secrets and no personal data, and it must be served over an encrypted connection, or it must not be released. Nobody may override.",
+        "severity": "block",
+        "entity_refs": [
+          "e_page_version"
+        ],
+        "triggered_by": [
+          "Publish of a new index page version"
+        ]
+      },
+      {
+        "id": "r_authorised_publish",
+        "name": "Authorised publishing and audit",
+        "description": "When a change is published to the index page, then only a person authorised through the existing single sign-on and role-based access may publish it, and an audit event of who, what and when is recorded and cannot be edited. Nobody may override. Assumed: unchanged from the current arrangement.",
+        "severity": "block",
+        "entity_refs": [
+          "e_audit_event",
+          "e_page_version"
+        ],
+        "triggered_by": [
+          "Publish of a new index page version"
+        ]
+      },
+      {
+        "id": "r_rollback_ready",
+        "name": "Tested rollback before release",
+        "description": "When a release is planned, then a tested return to the previous index page version and a written runbook must exist, or the release must not start. The release owner may not override.",
+        "severity": "block",
+        "entity_refs": [
+          "e_page_version"
+        ],
+        "triggered_by": [
+          "Staged release"
+        ]
+      },
+      {
+        "id": "r_staged_release",
+        "name": "Staged release gate",
+        "description": "When the new page is served to a small share of visitors, then the team should confirm availability and the checks before showing it to all visitors; going ahead without that confirmation needs a recorded reason.",
+        "severity": "warn",
+        "entity_refs": [
+          "e_page_version"
+        ],
+        "triggered_by": [
+          "Staged release"
+        ]
+      },
+      {
+        "id": "r_availability_alert",
+        "name": "Availability alert",
+        "description": "When the index page stops loading, then an alert must reach the responsible team. Assumed target: 99.9% availability per month.",
+        "severity": "info",
+        "entity_refs": [],
+        "triggered_by": [
+          "Monitoring check fails"
         ]
       }
     ],
     "workflows": [
       {
-        "id": "wf_view_greeting",
-        "name": "Visitor views the greeting",
-        "trigger": "A visitor opens the site's index address in a browser.",
+        "id": "w_visit",
+        "name": "Visitor opens the index page",
+        "trigger": "A visitor opens the index page on a desktop or a phone.",
         "steps": [
           {
             "order": 1,
             "actor": "Visitor",
-            "action": "Opens the site's index address over HTTPS.",
-            "system_response": "The host returns the index page with no errors."
+            "action": "Opens the index page address.",
+            "system_response": "The page loads over an encrypted connection."
           },
           {
             "order": 2,
-            "actor": "System",
-            "action": "Renders the page.",
-            "system_response": "The page shows exactly \"good morning\" and nothing else (br_greeting_text)."
+            "actor": "Visitor",
+            "action": "Reads the top of the page.",
+            "system_response": "The greeting 'Hi, Good Morning!' shows in green text at readable contrast, above the restyled content."
           },
           {
             "order": 3,
             "actor": "Visitor",
-            "action": "Looks at the page.",
-            "system_response": "The visitor sees \"good morning\" in red, readable at 4.5:1 contrast or more on the page background (br_greeting_red)."
+            "action": "Selects an existing link or button.",
+            "system_response": "It opens the same destination as before the change."
+          },
+          {
+            "order": 4,
+            "actor": "Visitor",
+            "action": "Resizes the window or uses a phone.",
+            "system_response": "The layout adapts and no text overlaps or is cut off."
           }
         ],
         "rule_refs": [
-          "br_greeting_text",
-          "br_greeting_red"
+          "r_greeting_text",
+          "r_contrast",
+          "r_nothing_lost",
+          "r_responsive",
+          "r_no_personal_data"
+        ]
+      },
+      {
+        "id": "w_publish",
+        "name": "Staff publish the restyled page in stages",
+        "trigger": "An authorised staff member decides to release the restyled index page with the greeting.",
+        "steps": [
+          {
+            "order": 1,
+            "actor": "Staff member",
+            "action": "Signs in with the company's single sign-on and starts a publish.",
+            "system_response": "Access is granted only to authorised roles; otherwise the publish is refused with a reason."
+          },
+          {
+            "order": 2,
+            "actor": "Reviewer",
+            "action": "Runs the contrast, phone and desktop, and nothing-lost checks, and compares before and after with the customer.",
+            "system_response": "Each check shows pass or fail; any failed block rule stops the release with the reason shown."
+          },
+          {
+            "order": 3,
+            "actor": "Operations",
+            "action": "Confirms the rollback was tested and the runbook is written.",
+            "system_response": "The release is allowed to start only when both exist."
+          },
+          {
+            "order": 4,
+            "actor": "Staff member",
+            "action": "Releases the page to a small share of visitors.",
+            "system_response": "The new version is served to that share and an audit event of who, what and when is recorded."
+          },
+          {
+            "order": 5,
+            "actor": "Staff member",
+            "action": "Confirms availability and releases to all visitors.",
+            "system_response": "All visitors see the new page, and the page version shows as current."
+          }
+        ],
+        "rule_refs": [
+          "r_authorised_publish",
+          "r_contrast",
+          "r_nothing_lost",
+          "r_responsive",
+          "r_no_personal_data",
+          "r_rollback_ready",
+          "r_staged_release"
+        ]
+      },
+      {
+        "id": "w_rollback",
+        "name": "Operations return to the previous index page",
+        "trigger": "The index page fails to load or a defect is found after release.",
+        "steps": [
+          {
+            "order": 1,
+            "actor": "Monitoring",
+            "action": "Detects the index page is not loading.",
+            "system_response": "An alert reaches the responsible team."
+          },
+          {
+            "order": 2,
+            "actor": "Operations",
+            "action": "Follows the written runbook to return to the previous page version.",
+            "system_response": "The previous index page version is served again."
+          },
+          {
+            "order": 3,
+            "actor": "Operations",
+            "action": "Opens the index page to check it.",
+            "system_response": "The previous page loads and the availability check passes; an audit event records who returned it and when."
+          }
+        ],
+        "rule_refs": [
+          "r_rollback_ready",
+          "r_authorised_publish",
+          "r_availability_alert"
         ]
       }
     ]
@@ -357,23 +760,26 @@
     {
       "id": "t1",
       "order": 1,
-      "goal": "A valid, minimal index document exists at the site root that declares its document language and character encoding and has an empty body ready for the greeting.",
+      "goal": "Record the current index page (content, links, look) as a before baseline so the restyle can be compared and nothing it offered is lost.",
       "component_refs": [
         "c_index_page"
       ],
       "inputs": [
-        "Requirement R1 and the architecture overview's choice of plain HTML and CSS with no backend, framework or library"
+        "The existing index page source in the repository",
+        "The live index page URL"
       ],
       "outputs": [
-        "index.html (new) at the site root, holding the document type, an html element with a language declaration, a character encoding declaration, a title and an empty body"
+        "Before screenshots at desktop and phone widths in docs/index-baseline/",
+        "Checklist of every link, text block and function the page offers in docs/index-baseline/checklist.md"
       ],
       "files_touched": [
-        "index.html (new)"
+        "docs/index-baseline/checklist.md (new)",
+        "docs/index-baseline/desktop.png (new)",
+        "docs/index-baseline/phone.png (new)"
       ],
       "acceptance_criteria": [
-        "Open index.html in a current browser and see a blank page load with no errors in the browser console.",
-        "Paste index.html into the W3C Nu Html Checker and see zero errors reported.",
-        "Read index.html and see a language declaration on the html element and a character encoding declaration in the head, with no script, stylesheet link or framework reference."
+        "Open docs/index-baseline/checklist.md and see every visible link and content block of the current page listed, each with its target",
+        "Open the two screenshots and see the current page at desktop and phone widths"
       ],
       "complexity": "s",
       "depends_on": []
@@ -381,25 +787,26 @@
     {
       "id": "t2",
       "order": 2,
-      "goal": "The index page shows exactly the lowercase text \"good morning\" in a red that reaches at least 4.5:1 contrast on the page background, and nothing else.",
+      "goal": "Add the fixed English greeting 'Hi, Good Morning!' in green text to the index page, delivering R2 and R3 as the thin slice with a contrast-safe shade.",
       "component_refs": [
         "c_index_page"
       ],
       "inputs": [
-        "index.html from t1",
-        "Requirements R2 and R3 and the architecture's choice of a darker red that meets WCAG 2.2 SC 1.4.3"
+        "Existing index page source",
+        "Baseline checklist from t1"
       ],
       "outputs": [
-        "index.html showing the single text \"good morning\" with a red text colour set in CSS inside the document"
+        "Greeting element in the index page markup",
+        "Green colour rule using a shade with at least 4.5:1 contrast against its background"
       ],
       "files_touched": [
-        "index.html"
+        "index page markup file (existing, name taken from the repository)",
+        "index page stylesheet (existing, or new if none exists)"
       ],
       "acceptance_criteria": [
-        "Open index.html in a browser and see the exact lowercase text \"good morning\" and no other visible text, image, logo or link.",
-        "Look at the page and confirm the greeting is clearly red; inspect the text in the browser's developer tools and see a red colour value applied to it.",
-        "Enter the text colour and the page background colour into a contrast checker and see a ratio of at least 4.5:1.",
-        "Paste the updated index.html into the W3C Nu Html Checker and see zero errors reported."
+        "Open the index page and see the text 'Hi, Good Morning!' displayed, in green",
+        "Run a contrast checker on the greeting colour against its background and see a ratio of 4.5:1 or higher",
+        "Walk the t1 checklist and see every item still present and working"
       ],
       "complexity": "s",
       "depends_on": [
@@ -409,25 +816,31 @@
     {
       "id": "t3",
       "order": 3,
-      "goal": "Visitors can open the site's index address over HTTPS and see the red greeting, giving the mvp baseline control of encryption in transit that the architecture requires.",
+      "goal": "Restyle the index page in place with plain CSS (colours, fonts, spacing, responsive layout) consistent with the site's brand, delivering R1.",
       "component_refs": [
-        "c_static_host"
+        "c_index_page"
       ],
       "inputs": [
-        "index.html from t2",
-        "A static file host account owned by the customer, in a single region confirmed with the customer"
+        "Index page with greeting from t2",
+        "Existing brand look of the site"
       ],
       "outputs": [
-        "The index page published at the site's index address over HTTPS, with plain HTTP redirected to HTTPS or not served"
+        "Updated stylesheet with responsive layout, fonts, colours and spacing",
+        "After screenshots at desktop and phone widths in docs/index-baseline/"
       ],
       "files_touched": [
-        "index.html"
+        "index page stylesheet (existing)",
+        "index page markup file (existing, only for layout hooks)",
+        "docs/index-baseline/desktop-after.png (new)",
+        "docs/index-baseline/phone-after.png (new)"
       ],
       "acceptance_criteria": [
-        "Open the site's index address over https:// in a browser and see \"good morning\" in red, with the browser showing a valid certificate and no warning or console error.",
-        "Open the same address with http:// and see the browser end on the https:// address, or see that plain HTTP is not served."
+        "Compare before and after screenshots with the customer reviewer and obtain their agreement that the page looks more stylish",
+        "Open the page at 1280 px and 375 px widths and see no overlapping or cut-off text",
+        "Walk the t1 checklist and see every item still visible and working",
+        "Re-run the contrast check on the greeting and see 4.5:1 or higher"
       ],
-      "complexity": "s",
+      "complexity": "m",
       "depends_on": [
         "t2"
       ]
@@ -435,22 +848,29 @@
     {
       "id": "t4",
       "order": 4,
-      "goal": "Only the customer's named authorised staff can change the published page, as the request's assumption that changes are made only by authorised staff and the architecture's change-access control require.",
+      "goal": "Confirm the publish path uses the existing sign-in and roles and writes an audit event per publish, because the production grade and staff publishing require it.",
       "component_refs": [
-        "c_static_host"
+        "c_page_release",
+        "c_sign_in"
       ],
       "inputs": [
-        "The host account serving the page from t3",
-        "The names of the customer's staff authorised to change the page"
+        "Existing publish process and company single sign-on",
+        "Restyled page from t3"
       ],
       "outputs": [
-        "Host account change access granted only to the named authorised staff"
+        "Publish step that requires an authorised role",
+        "Audit event (who, what, when) recorded for each publish"
       ],
-      "files_touched": [],
+      "files_touched": [
+        "release pipeline definition (existing, name taken from the repository)",
+        "docs/release/publish-access.md (new)"
+      ],
       "acceptance_criteria": [
-        "Look at the host account's access list and see only the customer's named authorised staff able to change files."
+        "Attempt a publish as an unauthorised user and see it refused",
+        "Publish as an authorised user and find an audit event with who, what and when for that publish",
+        "Search the repository and logs and find no secret in the page source"
       ],
-      "complexity": "s",
+      "complexity": "m",
       "depends_on": [
         "t3"
       ]
@@ -458,79 +878,218 @@
     {
       "id": "t5",
       "order": 5,
-      "goal": "A saved source copy and DEPLOY.md let the page be republished within the 1-day recovery time the architecture states, with no secrets in the page or its notes, as the request's assumption that secrets stay out of the page's content requires.",
+      "goal": "Keep the previous index page version and prove a rollback works, since the request demands a tested way back.",
       "component_refs": [
-        "c_static_host"
+        "c_page_release"
       ],
       "inputs": [
-        "index.html from t2",
-        "The host account and region serving the page from t3"
+        "Publish path from t4",
+        "Previous index page version"
       ],
       "outputs": [
-        "DEPLOY.md (new) beside index.html, stating where the page source is kept, which host and region serve it, and the steps to republish the page from source"
+        "Retained previous version",
+        "Rollback procedure rehearsed in a staging environment"
       ],
       "files_touched": [
-        "DEPLOY.md (new)"
+        "release pipeline definition (existing)",
+        "docs/release/rollback-rehearsal.md (new)"
       ],
       "acceptance_criteria": [
-        "Search index.html and DEPLOY.md for passwords, tokens or keys and find none.",
-        "Follow DEPLOY.md to republish index.html from the saved source, then open the index address and see the same red greeting."
+        "In staging publish the new page, run the rollback, and open the page to see the previous version served",
+        "The rehearsal record states the time taken and is under the 4 h recovery target"
+      ],
+      "complexity": "m",
+      "depends_on": [
+        "t4"
+      ]
+    },
+    {
+      "id": "t6",
+      "order": 6,
+      "goal": "Add an availability check on the index page over TLS with an alert to the responsible team, to meet the 99.9% availability target.",
+      "component_refs": [
+        "c_monitoring"
+      ],
+      "inputs": [
+        "Public index page URL",
+        "Responsible team contact route"
+      ],
+      "outputs": [
+        "Availability check over HTTPS",
+        "Alert rule routed to the responsible team",
+        "Availability report against 99.9% per month"
+      ],
+      "files_touched": [
+        "monitoring configuration (existing, name taken from the repository)"
+      ],
+      "acceptance_criteria": [
+        "Force the staging page to fail to load and see an alert reach the responsible team",
+        "Open the dashboard and see availability reported against 99.9%",
+        "Request the page over plain HTTP and see it redirected to or refused in favour of HTTPS"
       ],
       "complexity": "s",
       "depends_on": [
         "t3"
+      ]
+    },
+    {
+      "id": "t7",
+      "order": 7,
+      "goal": "Confirm backups of the page content and configuration meet the 24 h recovery point and restore successfully, as the production grade requires.",
+      "component_refs": [
+        "c_page_release"
+      ],
+      "inputs": [
+        "Existing backup of page content and configuration"
+      ],
+      "outputs": [
+        "Restore test record"
+      ],
+      "files_touched": [
+        "docs/release/restore-test.md (new)"
+      ],
+      "acceptance_criteria": [
+        "Restore the latest backup into staging and open the restored page to see the index page served",
+        "The record shows the backup age is under 24 h and the backup is encrypted at rest"
+      ],
+      "complexity": "s",
+      "depends_on": [
+        "t4"
+      ]
+    },
+    {
+      "id": "t8",
+      "order": 8,
+      "goal": "Write the runbook for staged release and rollback so the operations team can return to the previous page unaided.",
+      "component_refs": [
+        "c_page_release",
+        "c_monitoring"
+      ],
+      "inputs": [
+        "Rollback rehearsal from t5",
+        "Alert rule from t6",
+        "Restore test from t7"
+      ],
+      "outputs": [
+        "Runbook covering staged release, rollback, alert response and restore"
+      ],
+      "files_touched": [
+        "docs/runbooks/index-page-release.md (new)"
+      ],
+      "acceptance_criteria": [
+        "A person who did not write it follows the runbook in staging and returns the page to the previous version",
+        "The runbook lists who is alerted and how to confirm recovery"
+      ],
+      "complexity": "s",
+      "depends_on": [
+        "t5",
+        "t6",
+        "t7"
+      ]
+    },
+    {
+      "id": "t9",
+      "order": 9,
+      "goal": "Release the restyled page in stages to real customers and verify the success criteria in production.",
+      "component_refs": [
+        "c_page_release",
+        "c_index_page",
+        "c_monitoring"
+      ],
+      "inputs": [
+        "Runbook from t8",
+        "Customer-agreed before and after comparison"
+      ],
+      "outputs": [
+        "Release to a small share of visitors, then all",
+        "Release verification record"
+      ],
+      "files_touched": [
+        "docs/release/release-record.md (new)"
+      ],
+      "acceptance_criteria": [
+        "Open the live page over HTTPS and see the green greeting and the restyled layout",
+        "After the small share stage the availability check shows no failure before going to all visitors",
+        "On a desktop and a phone open the live page and see no overlap and every t1 checklist item working",
+        "Inspect the page source and see no secret and no personal data"
+      ],
+      "complexity": "m",
+      "depends_on": [
+        "t8"
       ]
     }
   ],
   "phases": [
     {
       "number": 1,
-      "title": "Red \"good morning\" index page live over HTTPS",
+      "title": "Restyled page with green greeting",
       "tasks": [
         "t1",
         "t2",
-        "t3",
+        "t3"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Safe release: access, audit, rollback, monitoring, backup",
+      "tasks": [
         "t4",
-        "t5"
+        "t5",
+        "t6",
+        "t7"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Runbook and staged production release",
+      "tasks": [
+        "t8",
+        "t9"
       ]
     }
   ],
   "risks": [
     {
       "id": "risk-1",
-      "description": "When the page goes live with no reachability monitoring (left out at mvp), an outage at the single host or region, or an expired HTTPS certificate, can show visitors an error or a browser security warning instead of the greeting. Nobody is alerted, so the customer may only learn of it from a visitor. This is rated medium, not high, because the customer stated no uptime need for this greeting page.",
+      "description": "When the restyled index page is published to all visitors, a layout or markup change can hide or break existing links, forms or content, so visitors on the public entry page can no longer reach what the page offered before.",
       "severity": "medium",
-      "mitigation": "The coding agent uses the host's own managed HTTPS with automatic certificate renewal. If it falls back to Let's Encrypt, it records how renewal happens and when the certificate expires. The customer names a person who opens the page over HTTPS weekly until staging adds monitoring and alerts. Shown by the page loading with a valid certificate and the expiry date on record."
+      "mitigation": "The coding agent lists everything the current index page offers before editing and checks each item is still visible and working after the change, on desktop and phone. The customer signs off the before and after comparison before the full release."
     },
     {
       "id": "risk-2",
-      "description": "When someone obtains a staff login to the host account, they can replace or deface the public page on the customer's address. At mvp there is no role-based access and no audit trail, so the customer cannot tell who changed the page or when. Visitors would see content the customer never approved.",
+      "description": "When the rollback to the previous index page has not been rehearsed, a faulty release (blank page, broken styling) stays live longer, so all visitors see a broken entry page until someone works out the return steps.",
       "severity": "medium",
-      "mitigation": "The customer limits host account access to named staff, turns on the host's multi-factor sign-in for each of them, and removes access when someone leaves. The coding agent lists the restricted access and the audit trail as staging prerequisites. Shown by the customer's list of host users, with multi-factor sign-in enabled for each."
+      "mitigation": "The coding agent writes the runbook with the exact return steps and who may carry them out. The operations team rehearses it in a non-production environment and confirms the previous page version comes back, before the staged release begins."
     },
     {
       "id": "risk-3",
-      "description": "When the darker red chosen to meet contrast is not the red the customer pictured, or pure red is kept and fails contrast, R3 is disputed at review. Alternatively, visitors with low vision struggle to read the only content on the page.",
+      "description": "When the green shade is chosen by look alone, it may fall below the 4.5:1 contrast minimum against the page background, so visitors with low vision or a phone in sunlight cannot read the greeting. The criterion number is unconfirmed.",
       "severity": "medium",
-      "mitigation": "The customer approves the exact shade of red before release. The coding agent checks that the approved shade reaches at least 4.5:1 against the page background. Shown by the contrast ratio and the customer's sign-off recorded with the release."
+      "mitigation": "The coding agent picks a green and checks its contrast ratio against the actual background with a contrast checker, recording the result. The customer confirms the WCAG criterion and target level, which the source asks to be verified."
     },
     {
       "id": "risk-4",
-      "description": "When a later edit changes the text, its case or its colour, nothing automated catches it at mvp. Visitors could then see something other than \"good morning\" in red, and R2 or R3 would silently stop being met.",
-      "severity": "low",
-      "mitigation": "Before each release, the coding agent writes down a manual check: open the index address, confirm the exact lowercase text \"good morning\" in the approved red, and pass the W3C Nu Html Checker. The coding agent lists the automated check as a staging prerequisite. Shown by the release record noting both results."
+      "description": "When the index page goes down or fails to load after release, the 99.9% monthly availability target, which is an assumption, is missed and nobody is told, so visitors face an unavailable entry page until someone notices.",
+      "severity": "medium",
+      "mitigation": "The coding agent sets up an availability check on the index page URL with an alert to the responsible team. The customer names that team and confirms the 99.9% target, 24 h recovery point and 4 h recovery time. A tester takes the page offline in staging and confirms the alert arrives."
     },
     {
       "id": "risk-5",
-      "description": "When the host account is lost or the page is overwritten, recovery depends on a saved copy of the page source. If that copy exists only on the host, the page cannot be recreated. The architecture also sets the RPO and RTO itself, although these targets belong to the customer.",
+      "description": "When the change is published, an unauthorised or unrecorded edit could alter the public page, since the plan assumes existing single sign-on, roles and audit are unchanged and has not confirmed them. Visitors could then see altered content.",
       "severity": "low",
-      "mitigation": "The customer confirms or replaces the stated recovery point and recovery time targets. The customer keeps the page source in a store outside the host account. Shown by the coding agent republishing the page from that copy to a fresh location once before release."
+      "mitigation": "The customer confirms that only authorised roles can publish and that each publish is logged with who, what and when. The coding agent checks that a test publish appears in the audit trail and that an unauthorised account is refused."
     },
     {
       "id": "risk-6",
-      "description": "When the host and its region stay unconfirmed, publishing is delayed. A host chosen later may also not offer managed HTTPS, which would add certificate work. This affects the customer's launch date only; moving plain static files to another host is cheap.",
+      "description": "When the new styling or greeting is added, a font, script or image pulled from an outside host, or a secret or personal detail left in the page source, could leak data or break the page if that host is unavailable. Visitors would be affected.",
       "severity": "low",
-      "mitigation": "The customer confirms the host and region before the page is published. The coding agent checks that the chosen host serves HTTPS on the customer's address. Shown by the confirmed host and region recorded in the plan."
+      "mitigation": "The coding agent uses plain CSS and local assets only, with no new outside dependency, and checks the published source for secrets and personal data. A tester confirms the page loads fully over TLS with no mixed-content warnings."
+    },
+    {
+      "id": "risk-7",
+      "description": "When the customer expects a greeting that changes with the time of day, the fixed text 'Hi, Good Morning!' will read wrongly in the afternoon or evening, so visitors see a mismatched greeting. The plan fixes the text as the customer's accepted wording.",
+      "severity": "low",
+      "mitigation": "The customer confirms in writing that the fixed wording is accepted for all hours, or asks for a time-based greeting as a separate decision that the coding agent then plans."
     }
   ],
   "citations": [
@@ -541,53 +1100,42 @@
         "url": "https://www.w3.org/TR/WCAG22/"
       },
       "title": "WCAG 2.2 (W3C Recommendation)",
-      "snippet": "Not from a listed source: the W3C standard's Success Criterion 1.4.3 sets a minimum contrast of 4.5:1 for normal-size text and 3:1 for large text. This matters because the page's only content is red text. Our own inference, to confirm with a contrast checker, is that pure red on a white background falls below 4.5:1, so the shade of red or the text size may need to change.",
-      "retrieved_at": "2026-12-15T09:31:57.205652109Z",
-      "verified_at": "2026-12-15T09:31:57.205652638Z"
+      "snippet": "W3C's accessibility standard; Success Criterion 1.4.3 sets minimum text contrast (4.5:1 for normal text). This matters because green greeting text on the page background must stay readable, and many greens fail on white. Not from a listed source; I could not open the page here, so confirm the criterion numbers before use.",
+      "retrieved_at": "2026-12-15T10:48:34.909625211Z",
+      "verified_at": "2026-12-15T10:48:34.909634408Z"
     },
     {
       "id": "find-2",
       "source": {
         "kind": "web",
-        "url": "https://www.w3.org/TR/css-color-4/"
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color"
       },
-      "title": "CSS Color Module Level 4 (W3C)",
-      "snippet": "Not from a listed source: this W3C specification defines how text colour is set, including the named colour 'red' and numeric colour values. It is the authority for requirement 3, showing 'good morning' in red. Confirm the current edition status on the page.",
-      "retrieved_at": "2026-12-15T09:31:57.205655037Z",
-      "verified_at": "2026-12-15T09:31:57.205655114Z"
+      "title": "MDN Web Docs: CSS color property",
+      "snippet": "Mozilla's reference for setting text colour in CSS, which covers the green greeting requirement without any library. Not from a listed source; confirm browser support details on the page.",
+      "retrieved_at": "2026-12-15T10:48:34.909636714Z",
+      "verified_at": "2026-12-15T10:48:34.90963677Z"
     },
     {
       "id": "find-3",
       "source": {
         "kind": "web",
-        "url": "https://html.spec.whatwg.org/"
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout"
       },
-      "title": "HTML Living Standard (WHATWG)",
-      "snippet": "Not from a listed source: this is the current HTML standard and defines the document structure for a minimal index page, including document language and character encoding. It supports requirements 1 and 2, and no framework or library is needed for a single static page.",
-      "retrieved_at": "2026-12-15T09:31:57.205656845Z",
-      "verified_at": "2026-12-15T09:31:57.205656908Z"
+      "title": "MDN Web Docs: CSS layout",
+      "snippet": "Reference and tutorial for flexbox, grid and responsive layout, the plain-CSS route to a more polished index page with no new dependency. Not from a listed source; this is a learning guide, not a design standard.",
+      "retrieved_at": "2026-12-15T10:48:34.90963824Z",
+      "verified_at": "2026-12-15T10:48:34.909638285Z"
     },
     {
       "id": "find-4",
       "source": {
         "kind": "web",
-        "url": "https://validator.w3.org/nu/"
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getHours"
       },
-      "title": "Nu Html Checker (W3C)",
-      "snippet": "Not from a listed source: this is W3C's free online checker for HTML conformance. It gives a reviewer an independent way to confirm that the index page is valid before release, which suits the thinnest proof-of-idea page.",
-      "retrieved_at": "2026-12-15T09:31:57.205659035Z",
-      "verified_at": "2026-12-15T09:31:57.205659124Z"
-    },
-    {
-      "id": "find-5",
-      "source": {
-        "kind": "web",
-        "url": "https://letsencrypt.org/"
-      },
-      "title": "Let's Encrypt",
-      "snippet": "Not from a listed source: Let's Encrypt is a non-profit certificate authority that issues free TLS certificates, which covers the baseline requirement for encryption in transit (HTTPS) even for a static page. It is only needed if the chosen host does not already provide HTTPS; confirm the certificate validity period and renewal method on the site.",
-      "retrieved_at": "2026-12-15T09:31:57.205660282Z",
-      "verified_at": "2026-12-15T09:31:57.20566035Z"
+      "title": "MDN Web Docs: Date.prototype.getHours()",
+      "snippet": "Documents reading the visitor's local hour in the browser, which lets the greeting switch between Good Morning, Afternoon and Evening if the customer wants that. The request only asks for a message such as \"Hi, Good Morning!\", so a time-based greeting would be an optional choice. Not from a listed source.",
+      "retrieved_at": "2026-12-15T10:48:34.90964052Z",
+      "verified_at": "2026-12-15T10:48:34.909640574Z"
     }
   ],
   "claim_sources": {
@@ -596,49 +1144,48 @@
       "find-2",
       "find-3"
     ],
-    "c_static_host": [
-      "find-5"
+    "e_page_version": [
+      "find-1"
     ],
-    "e_index_page": [
-      "find-1",
+    "risk-1": [
+      "find-3"
+    ],
+    "risk-3": [
+      "find-1"
+    ],
+    "risk-6": [
       "find-2",
       "find-3"
     ],
-    "risk-1": [
-      "find-5"
-    ],
-    "risk-3": [
-      "find-1",
-      "find-2"
-    ],
-    "risk-4": [
-      "find-4"
-    ],
-    "t1": [
-      "find-3",
+    "risk-7": [
       "find-4"
     ],
     "t2": [
       "find-1",
-      "find-2",
-      "find-4"
+      "find-2"
     ],
     "t3": [
-      "find-5"
+      "find-1",
+      "find-3"
+    ],
+    "t9": [
+      "find-1"
     ]
   },
   "requirement_tasks": {
     "R1": [
-      "t1",
-      "t3"
+      "t3",
+      "t9"
     ],
     "R2": [
       "t2",
-      "t3"
+      "t3",
+      "t9"
     ],
     "R3": [
       "t2",
-      "t3"
+      "t3",
+      "t9"
     ]
   },
   "confidence": {
@@ -646,62 +1193,49 @@
     "sections": [
       {
         "section": "problem",
-        "score": 0.96,
+        "score": 0.95,
         "citation_ids": [],
         "notes": ""
       },
       {
         "section": "architecture",
-        "score": 0.95,
-        "citation_ids": [
-          "find-1",
-          "find-2",
-          "find-3",
-          "find-4",
-          "find-5"
-        ],
-        "notes": ""
-      },
-      {
-        "section": "data_model",
-        "score": 0.95,
+        "score": 0.88,
         "citation_ids": [
           "find-1",
           "find-2",
           "find-3"
         ],
-        "notes": ""
+        "notes": "1) The overview says an OpenTelemetry-based availability check, but c_monitoring does not name the mechanism or where the alert goes. Add the check interval, the alert target and the alert threshold to c_monitoring. 2) Backups with a 24 h recovery point and 4 h recovery time appear only in the overview. Add a component, or a line in c_page_release, that owns the backup and restore of page content and configuration. 3) The mermaid diagram shows c_index_page depending on c_page_release, which does not match the data flow described. Align the diagram with the depends_on lists."
+      },
+      {
+        "section": "data_model",
+        "score": 0.88,
+        "citation_ids": [],
+        "notes": "1) e_audit_event has no retention rule. Add a retention period as an assumption, since the request names no regime. 2) e_audit_event.action allows publish and rollback, but e_page_version.status also has staged and rolled_back. State how a staged release is recorded in the audit trail, or add a stage action. 3) e_page_version has no field for the previous version, which rollback needs. Add a field that links to the prior version."
       },
       {
         "section": "stack",
-        "score": 0.95,
+        "score": 0.88,
         "citation_ids": [
           "find-1",
           "find-2",
-          "find-3",
-          "find-4",
-          "find-5"
+          "find-3"
         ],
-        "notes": ""
+        "notes": "1) Monitoring, alerting and staged release are named in the overview and rationale but the stack names no tooling category for them. Name the category for each, or say the existing tooling is reused. 2) find-1's snippet says the criterion numbers are unconfirmed. Mark the 4.5:1 contrast figure as an assumption until it is confirmed, or cite a source that states it. 3) The OpenTelemetry mention in the architecture overview has no listed source. Cite one or drop the claim."
       },
       {
         "section": "tasks",
-        "score": 0.95,
-        "citation_ids": [
-          "find-1",
-          "find-4"
-        ],
-        "notes": ""
+        "score": 0.85,
+        "citation_ids": [],
+        "notes": "1) The tasks digest is cut after t5, so the monitoring and alerting task, the runbook task and the final verification task could not be checked. Make sure each has acceptance criteria that name the alert test and the runbook walk-through. 2) t4 is labelled a confirmation of existing sign-in, but its outputs add a publish step and an audit event. Say which of these already exist and which are built. 3) There is no task for backups with a 24 h recovery point and no restore check. Add one with an acceptance criterion that shows a restore. 4) t3's 'more stylish' criterion rests on customer agreement only. Add the named design elements to be changed (fonts, spacing, layout) as checkable items."
       },
       {
         "section": "risks",
-        "score": 0.96,
+        "score": 0.9,
         "citation_ids": [
-          "find-1",
-          "find-4",
-          "find-5"
+          "find-1"
         ],
-        "notes": ""
+        "notes": "1) No risk covers the staged release itself, for example the share of visitors in each stage and what triggers a rollback during the stage. Add one with an action. 2) No risk covers loss or non-restoration of backups, though the plan assumes a 24 h recovery point. Add one with a restore test as the mitigation. 3) risk-5 is rated low although it concerns unauthorised publishing to a public page. Reconsider the severity or say why it is low."
       }
     ]
   },
@@ -715,7 +1249,7 @@
     "line_items": [
       {
         "task_id": "t1",
-        "task_goal": "A valid, minimal index document exists at the site root that declares its document language and character encoding and has an empty body ready for the greeting.",
+        "task_goal": "Record the current index page (content, links, look) as a before baseline so the restyle can be compared and nothing it offered is lost.",
         "complexity": "s",
         "input_tokens": 10000,
         "output_tokens": 5000,
@@ -724,7 +1258,7 @@
       },
       {
         "task_id": "t2",
-        "task_goal": "The index page shows exactly the lowercase text \"good morning\" in a red that reaches at least 4.5:1 contrast on the page background, and nothing else.",
+        "task_goal": "Add the fixed English greeting 'Hi, Good Morning!' in green text to the index page, delivering R2 and R3 as the thin slice with a contrast-safe shade.",
         "complexity": "s",
         "input_tokens": 10000,
         "output_tokens": 5000,
@@ -733,16 +1267,34 @@
       },
       {
         "task_id": "t3",
-        "task_goal": "Visitors can open the site's index address over HTTPS and see the red greeting, giving the mvp baseline control of encryption in transit that the architecture requires.",
-        "complexity": "s",
-        "input_tokens": 10000,
-        "output_tokens": 5000,
-        "usd": 0.06999999,
-        "credits": 6.9999995
+        "task_goal": "Restyle the index page in place with plain CSS (colours, fonts, spacing, responsive layout) consistent with the site's brand, delivering R1.",
+        "complexity": "m",
+        "input_tokens": 30000,
+        "output_tokens": 15000,
+        "usd": 0.21,
+        "credits": 21.0
       },
       {
         "task_id": "t4",
-        "task_goal": "Only the customer's named authorised staff can change the published page, as the request's assumption that changes are made only by authorised staff and the architecture's change-access control require.",
+        "task_goal": "Confirm the publish path uses the existing sign-in and roles and writes an audit event per publish, because the production grade and staff publishing require it.",
+        "complexity": "m",
+        "input_tokens": 30000,
+        "output_tokens": 15000,
+        "usd": 0.21,
+        "credits": 21.0
+      },
+      {
+        "task_id": "t5",
+        "task_goal": "Keep the previous index page version and prove a rollback works, since the request demands a tested way back.",
+        "complexity": "m",
+        "input_tokens": 30000,
+        "output_tokens": 15000,
+        "usd": 0.21,
+        "credits": 21.0
+      },
+      {
+        "task_id": "t6",
+        "task_goal": "Add an availability check on the index page over TLS with an alert to the responsible team, to meet the 99.9% availability target.",
         "complexity": "s",
         "input_tokens": 10000,
         "output_tokens": 5000,
@@ -750,214 +1302,387 @@
         "credits": 6.9999995
       },
       {
-        "task_id": "t5",
-        "task_goal": "A saved source copy and DEPLOY.md let the page be republished within the 1-day recovery time the architecture states, with no secrets in the page or its notes, as the request's assumption that secrets stay out of the page's content requires.",
+        "task_id": "t7",
+        "task_goal": "Confirm backups of the page content and configuration meet the 24 h recovery point and restore successfully, as the production grade requires.",
         "complexity": "s",
         "input_tokens": 10000,
         "output_tokens": 5000,
         "usd": 0.06999999,
         "credits": 6.9999995
+      },
+      {
+        "task_id": "t8",
+        "task_goal": "Write the runbook for staged release and rollback so the operations team can return to the previous page unaided.",
+        "complexity": "s",
+        "input_tokens": 10000,
+        "output_tokens": 5000,
+        "usd": 0.06999999,
+        "credits": 6.9999995
+      },
+      {
+        "task_id": "t9",
+        "task_goal": "Release the restyled page in stages to real customers and verify the success criteria in production.",
+        "complexity": "m",
+        "input_tokens": 30000,
+        "output_tokens": 15000,
+        "usd": 0.21,
+        "credits": 21.0
       }
     ],
-    "total_input_tokens": 50000,
-    "total_output_tokens": 25000,
-    "total_usd_low": 0.24499997,
-    "total_usd_mid": 0.34999996,
-    "total_usd_high": 0.55999994,
-    "total_credits_low": 24.499998,
-    "total_credits_mid": 34.999996,
-    "total_credits_high": 55.999996,
+    "total_input_tokens": 170000,
+    "total_output_tokens": 85000,
+    "total_usd_low": 0.83299994,
+    "total_usd_mid": 1.1899999,
+    "total_usd_high": 1.9039999,
+    "total_credits_low": 83.299995,
+    "total_credits_mid": 119.0,
+    "total_credits_high": 190.4,
     "notes": [
       "Estimate covers downstream coding-agent token usage only. Excludes the planning calls, human review, infrastructure, and third-party API costs. Iteration multiplier 2.5x reflects typical edit/test/repair rounds; the low band assumes a clean first pass, the high band assumes heavy debugging."
     ]
   },
   "test_spec": {
-    "overview": "Mvp grade: the tests prove one public page shows exactly 'good morning' in a readable red over HTTPS, and that only authorised staff can change it. Risk is ranked by what a visitor or reviewer would notice: wrong text, a red that fails 4.5:1 contrast, extra content, or an unauthorised change. contract_scenarios is empty because the plan declares no endpoints. Document validity, the language declaration and the secret scan rest on the t1 and t3 task criteria alone. No audit-entry scenario is written because the audit trail is deferred until before staging. Before staging, add these: an automated check of the red greeting, uptime monitoring with an alert, an audit-entry test for page changes, a repeatable deployment test, and role-based change-access tests. Assumed: 'red' is a colour with a hue within 15 degrees of pure red, because the request names no shade.",
+    "overview": "Production grade, one existing page, no API endpoints, so contract_scenarios is empty. Ranked highest: access control and audit on publish (t4), rollback and restore (t5, t7), blocking rules (contrast, nothing lost, no overlap) and the greeting itself (t2, t3). Assumed: roles are only 'authorised' and 'unauthorised' staff, as the request names no others. The 4 h recovery target is taken from t5 and the 24 h recovery point and 99.9% availability from the request assumptions. Plain visual taste is left to the customer before/after review in t3. Monitoring set-up details and the baseline capture (t1) rest on task criteria alone.",
     "acceptance_scenarios": [
       {
-        "id": "AS1",
+        "id": "as1",
+        "task_id": "t2",
+        "title": "Greeting shows in green",
+        "given": [
+          "The restyled index page is deployed to staging",
+          "A visitor uses a desktop browser at 1280 px width"
+        ],
+        "when": [
+          "The visitor opens the index page address"
+        ],
+        "then": [
+          "The text 'Hi, Good Morning!' is visible at the top of the page",
+          "The greeting text colour is green, not the default text colour",
+          "The greeting text appears once"
+        ],
+        "notes": "Covers R2 and R3."
+      },
+      {
+        "id": "as2",
+        "task_id": "t2",
+        "title": "Greeting contrast meets 4.5:1",
+        "given": [
+          "The greeting colour and its page background are known",
+          "The site has one colour scheme, or each scheme is listed"
+        ],
+        "when": [
+          "A contrast checker compares the greeting colour with its background in each colour scheme"
+        ],
+        "then": [
+          "Every ratio is 4.5:1 or higher",
+          "A ratio of 4.4:1 fails the check and blocks the release under r_contrast"
+        ],
+        "notes": "Boundary twin at 4.5 versus 4.4."
+      },
+      {
+        "id": "as3",
         "task_id": "t3",
-        "title": "Visitor sees the red greeting over HTTPS",
+        "title": "Nothing the page offered is lost",
         "given": [
-          "index.html with the red greeting is published on the static host.",
-          "A current desktop browser has an empty cache."
+          "The t1 checklist lists each link and content block with its target",
+          "The restyled page is in staging"
         ],
         "when": [
-          "The visitor opens the site's index address with https:// in the browser."
+          "The reviewer selects every listed link and button on the restyled page"
         ],
         "then": [
-          "The response status is 200 and the browser shows a valid certificate.",
-          "The page shows exactly 'good morning' with a computed text colour in the red hue range.",
-          "The browser console shows 0 errors."
+          "Each item is visible",
+          "Each item opens the same destination as in the checklist",
+          "One missing item fails the check and blocks the release"
         ],
-        "notes": "Traces wf_view_greeting steps 1 to 3, R1, R2 and R3."
+        "notes": "Rule r_nothing_lost."
       },
       {
-        "id": "AS2",
-        "task_id": "t2",
-        "title": "Page contains the greeting and nothing else",
-        "given": [
-          "The published index page is open in a browser with the network panel recording."
-        ],
-        "when": [
-          "The reviewer reloads the page and selects all visible text."
-        ],
-        "then": [
-          "The selected text is exactly 'good morning', all lowercase with one space and no punctuation.",
-          "The network panel shows the index document as the only request, apart from a browser-default favicon request.",
-          "The page shows no image, logo, link or other visible element."
-        ],
-        "notes": "Covers the reviewer success criterion and br_greeting_text."
-      },
-      {
-        "id": "AS3",
-        "task_id": "t2",
-        "title": "Pure red on white fails the contrast rule",
-        "given": [
-          "The greeting colour is set to #FF0000 on a #FFFFFF background."
-        ],
-        "when": [
-          "The reviewer enters both colours into a contrast checker."
-        ],
-        "then": [
-          "The checker reports about 4.0:1, which is below 4.5:1, so br_greeting_red fails and t2 is not done."
-        ],
-        "notes": "Negative twin of AS4. A plain 'red' keyword gives the same failing value."
-      },
-      {
-        "id": "AS4",
-        "task_id": "t2",
-        "title": "A darker red passes the contrast rule",
-        "given": [
-          "The greeting colour is set to #D00000 on a #FFFFFF background."
-        ],
-        "when": [
-          "The reviewer enters both colours into a contrast checker."
-        ],
-        "then": [
-          "The checker reports at least 4.5:1, about 5.7:1, and the text still looks clearly red."
-        ],
-        "notes": "Boundary partner of AS3. Any shade the customer confirms must reach 4.5:1 or more."
-      },
-      {
-        "id": "AS5",
+        "id": "as4",
         "task_id": "t3",
-        "title": "Unauthorised account cannot change the page",
+        "title": "No overlap on phone, desktop or large text",
         "given": [
-          "A host account that is not on the customer's authorised staff list exists.",
-          "The live page shows 'good morning' in red."
+          "The restyled page is in staging"
         ],
         "when": [
-          "That account tries to upload an index.html containing 'hello'."
+          "The page is opened at 375 px and 1280 px widths",
+          "The text size is raised to 200% at each width"
         ],
         "then": [
-          "The host refuses the upload.",
-          "The live index address still shows 'good morning' in red."
+          "No text overlaps other text or images",
+          "No text is cut off and no line is hidden",
+          "The greeting stays fully visible at each size"
         ],
-        "notes": "Authorisation negative case. A matching allowed upload by named staff is proven in the t3 republish criterion."
+        "notes": "Rule r_responsive."
+      },
+      {
+        "id": "as5",
+        "task_id": "t4",
+        "title": "Unauthorised user cannot publish",
+        "given": [
+          "A staff member signed in through single sign-on without a publish role"
+        ],
+        "when": [
+          "The staff member starts a publish of the restyled page"
+        ],
+        "then": [
+          "The publish is refused with a reason shown",
+          "The live page version is unchanged",
+          "No new page version has status current"
+        ],
+        "notes": "Negative twin of as6."
+      },
+      {
+        "id": "as6",
+        "task_id": "t4",
+        "title": "Authorised publish writes an audit event",
+        "given": [
+          "A staff member with the publish role is signed in through single sign-on"
+        ],
+        "when": [
+          "The staff member publishes to the small share of visitors"
+        ],
+        "then": [
+          "The new version is served to that share",
+          "One audit event exists with actor, action, target and occurred_at",
+          "The audit event cannot be edited afterwards"
+        ],
+        "notes": "Main write audit case."
+      },
+      {
+        "id": "as7",
+        "task_id": "t5",
+        "title": "Rollback restores previous page",
+        "given": [
+          "The new page is published in staging",
+          "The previous version is kept"
+        ],
+        "when": [
+          "Operations run the rollback"
+        ],
+        "then": [
+          "Opening the page shows the previous version without the new greeting",
+          "An audit event records who returned it and when",
+          "The rehearsal record shows a time under 4 h"
+        ],
+        "notes": "Rule r_rollback_ready."
+      },
+      {
+        "id": "as8",
+        "task_id": "t9",
+        "title": "Release blocked without rollback and runbook",
+        "given": [
+          "The rollback test record or the runbook is missing"
+        ],
+        "when": [
+          "A staff member tries to start the staged release"
+        ],
+        "then": [
+          "The release does not start",
+          "The reason names the missing rollback test or runbook"
+        ],
+        "notes": "Release gate; nobody may override."
+      },
+      {
+        "id": "as9",
+        "task_id": "t6",
+        "title": "Outage raises an alert",
+        "given": [
+          "The availability check is active on the staging page"
+        ],
+        "when": [
+          "The staging page is made to fail to load for 5 minutes"
+        ],
+        "then": [
+          "An alert reaches the responsible team",
+          "The dashboard shows availability against 99.9%"
+        ],
+        "notes": "Assumed: 5 minutes is the test duration, not a customer promise."
+      },
+      {
+        "id": "as10",
+        "task_id": "t6",
+        "title": "Plain HTTP is not served",
+        "given": [
+          "The index page is live in staging"
+        ],
+        "when": [
+          "A visitor requests the page over plain HTTP"
+        ],
+        "then": [
+          "The request is redirected to HTTPS or refused",
+          "No page content is returned over HTTP"
+        ],
+        "notes": "Encryption in transit."
+      },
+      {
+        "id": "as11",
+        "task_id": "t7",
+        "title": "Backup restores the page",
+        "given": [
+          "The latest backup of page content and configuration exists"
+        ],
+        "when": [
+          "The backup is restored into staging"
+        ],
+        "then": [
+          "The restored index page loads",
+          "The backup age is under 24 h",
+          "The backup is encrypted at rest"
+        ],
+        "notes": "Recovery point from the request assumption."
+      },
+      {
+        "id": "as12",
+        "task_id": "t9",
+        "title": "Staged release then all visitors",
+        "given": [
+          "The new page is served to a small share of visitors"
+        ],
+        "when": [
+          "The team checks availability and then releases to all visitors"
+        ],
+        "then": [
+          "The availability check shows no failure before the full release",
+          "All visitors see the green greeting and restyled layout",
+          "Going ahead without confirmation requires a recorded reason",
+          "The page source holds no secret and no personal data"
+        ],
+        "notes": "Rules r_staged_release and r_no_personal_data."
       }
     ],
     "contract_scenarios": [],
     "edge_cases": [
       {
-        "id": "EC1",
-        "area": "Colour and theme",
-        "scenario": "A visitor whose operating system prefers a dark colour scheme opens the page.",
-        "expected_behavior": "The greeting stays red on the declared background, with contrast of at least 4.5:1, because both colours are set explicitly.",
-        "severity": "medium"
+        "id": "ec1",
+        "area": "Greeting contrast",
+        "scenario": "The site has a dark colour scheme and the green is checked only on the light one.",
+        "expected_behavior": "The greeting is checked in each scheme and the release is blocked if any ratio is below 4.5:1.",
+        "severity": "high"
       },
       {
-        "id": "EC2",
-        "area": "Greeting text",
-        "scenario": "The markup or styling changes the case or spacing of the greeting, for example through a capitalising text transform or a doubled space.",
-        "expected_behavior": "The rendered text is still exactly 'good morning' in lowercase with a single space.",
-        "severity": "medium"
+        "id": "ec2",
+        "area": "Publish access",
+        "scenario": "A user whose single sign-on session expired mid-publish submits the change.",
+        "expected_behavior": "The publish is refused, no version changes and no audit event claims success.",
+        "severity": "high"
       },
       {
-        "id": "EC3",
+        "id": "ec3",
+        "area": "Rollback",
+        "scenario": "Rollback is run when only one version exists and no previous version is kept.",
+        "expected_behavior": "The rollback reports that no previous version exists and the live page is unchanged.",
+        "severity": "high"
+      },
+      {
+        "id": "ec4",
         "area": "Layout",
-        "scenario": "A visitor opens the page on a viewport 320 CSS pixels wide.",
-        "expected_behavior": "The whole greeting is visible in red with no horizontal scrolling.",
+        "scenario": "A browser width of 320 px with 200% text size shows the greeting and long link labels.",
+        "expected_behavior": "No text overlaps or is cut off; text wraps onto further lines.",
         "severity": "medium"
       },
       {
-        "id": "EC4",
-        "area": "Zoom",
-        "scenario": "A visitor zooms the browser to 200%.",
-        "expected_behavior": "The greeting stays fully visible, readable and red, with no clipped letters.",
-        "severity": "medium"
+        "id": "ec5",
+        "area": "Audit trail",
+        "scenario": "Someone tries to edit or delete an existing audit event for a publish.",
+        "expected_behavior": "The change is refused and the original event is unchanged.",
+        "severity": "high"
       },
       {
-        "id": "EC5",
-        "area": "Address variants",
-        "scenario": "A visitor opens the root address ending in '/' and then the same address ending in '/index.html'.",
-        "expected_behavior": "Both addresses show the same red greeting over HTTPS with status 200.",
+        "id": "ec6",
+        "area": "Greeting wording",
+        "scenario": "The page is opened at 23:30 and at 06:00 local time by visitors in different time zones.",
+        "expected_behavior": "Both see the identical text 'Hi, Good Morning!' with no name or time logic.",
         "severity": "low"
       },
       {
-        "id": "EC6",
-        "area": "Recovery",
-        "scenario": "The live index.html is deleted from the host by mistake.",
-        "expected_behavior": "Staff follow DEPLOY.md, and the identical red greeting is live again within 1 day.",
+        "id": "ec7",
+        "area": "Staged release",
+        "scenario": "The team wants to go to all visitors without confirming availability.",
+        "expected_behavior": "The release goes ahead only with a recorded reason, which appears in the release record.",
         "severity": "medium"
       },
       {
-        "id": "EC7",
-        "area": "Forced colours",
-        "scenario": "A visitor uses an operating-system high-contrast or forced-colours mode.",
-        "expected_behavior": "The greeting stays readable; the system colours replacing red is an accepted user choice, not a defect.",
-        "severity": "low"
+        "id": "ec8",
+        "area": "Secrets",
+        "scenario": "A search of the page source and built files looks for keys, tokens and visitor details.",
+        "expected_behavior": "No secret and no personal data is found; any hit blocks the release.",
+        "severity": "high"
       }
     ],
     "non_functional": [
       {
-        "id": "NF1",
+        "id": "nf1",
         "category": "performance",
-        "requirement": "The greeting appears quickly on a fresh visit.",
-        "measurement": "Run 20 fresh loads of the https index address in a browser with mobile network throttling and record largest contentful paint.",
-        "threshold": "Assumed: largest contentful paint is at most 2.5 s at the 75th percentile, and index.html is at most 2 KB."
+        "requirement": "The restyled index page loads as fast as users expect on desktop and phone.",
+        "measurement": "Web-vitals measurement of the live page, at the 75th percentile.",
+        "threshold": "Assumed: largest paint 2.5 s or less, interaction 200 ms or less, layout shift 0.1 or less, at the 75th percentile."
       },
       {
-        "id": "NF2",
+        "id": "nf2",
         "category": "security",
-        "requirement": "The page is served only over HTTPS, and only authorised staff can change it.",
-        "measurement": "Request the http:// address, check the certificate, and review the host access list against the customer's named staff.",
-        "threshold": "0 plain-HTTP responses that serve the page without a redirect to https, 0 certificate warnings, and 0 accounts with write access outside the authorised list."
+        "requirement": "Only authorised people publish; the page is served over TLS with no secrets or personal data.",
+        "measurement": "Publish attempts by authorised and unauthorised users, an HTTP request, and a source search.",
+        "threshold": "0 unauthorised publishes succeed, 100% of HTTP requests are redirected or refused, 0 secrets found in the source."
       },
       {
-        "id": "NF3",
+        "id": "nf3",
         "category": "reliability",
-        "requirement": "The page can be restored from its saved source after loss.",
-        "measurement": "Delete the live file in a drill and time how long republishing via DEPLOY.md takes until the greeting is visible.",
-        "threshold": "The page shows the identical red greeting again within 24 hours, the plan's 1-day recovery time, with nothing lost from the saved source."
+        "requirement": "The previous page returns after a bad release and backups restore.",
+        "measurement": "Timed rollback rehearsal and a restore test in staging.",
+        "threshold": "Rollback in under 4 h, backup age under 24 h at restore, availability 99.9% per month (assumed in the request)."
       },
       {
-        "id": "NF4",
+        "id": "nf4",
         "category": "observability",
-        "requirement": "Each publish is checked by hand until monitoring is added before staging.",
-        "measurement": "After each publish, open the index address 5 times and record the status code and the browser console.",
-        "threshold": "Assumed: 5 of 5 loads return status 200 with 0 console errors."
+        "requirement": "An outage is detected and alerted, and publishes and rollbacks are logged.",
+        "measurement": "Forced failure in staging and a check of the audit events.",
+        "threshold": "Assumed: alert reaches the team within 5 minutes of the page failing to load; 1 audit event per publish and per rollback."
       },
       {
-        "id": "NF5",
+        "id": "nf5",
         "category": "accessibility",
-        "requirement": "The page meets WCAG 2.2 AA.",
-        "measurement": "Run an automated accessibility checker on the published page and check text contrast, resizing to 200% and the language declaration by hand.",
-        "threshold": "0 automated WCAG 2.2 AA violations, text contrast of at least 4.5:1, and the greeting fully readable at 200% zoom."
+        "requirement": "The restyled page meets WCAG 2.2 AA on contrast, text resize and layout.",
+        "measurement": "Contrast checker, 200% text size test and an automated accessibility scan.",
+        "threshold": "Contrast 4.5:1 or higher for the greeting and body text, no overlap at 200% text size, 0 serious scan violations."
       }
     ],
     "user_journeys": [
       {
-        "id": "UJ1",
-        "workflow_ref": "wf_view_greeting",
-        "persona": "A member of the public who opens the customer's site in a phone browser",
+        "id": "uj1",
+        "workflow_ref": "w_visit",
+        "persona": "Visitor on a phone",
         "steps": [
-          "The visitor types the site's index address and the browser opens it over HTTPS.",
-          "The host returns the index page with status 200 and no console errors.",
-          "The page shows exactly 'good morning' and nothing else.",
-          "The visitor sees the greeting in a red with at least 4.5:1 contrast on the background."
+          "Open the index page address over HTTPS",
+          "Read the green greeting at the top",
+          "Select an existing link",
+          "Rotate the phone and read the page again"
         ],
-        "success_signal": "The visitor sees 'good morning' in red on a page with a valid certificate and no other content."
+        "success_signal": "The greeting is green and readable, the link opens the same destination as before, and no text overlaps or is cut off."
+      },
+      {
+        "id": "uj2",
+        "workflow_ref": "w_publish",
+        "persona": "Authorised staff member",
+        "steps": [
+          "Sign in with single sign-on and start a publish",
+          "Review runs the contrast, layout and nothing-lost checks",
+          "Operations confirm the rollback test and runbook exist",
+          "Release to a small share of visitors",
+          "Confirm availability and release to all visitors"
+        ],
+        "success_signal": "All visitors see the new page, the version shows as current, and audit events exist for the publish."
+      },
+      {
+        "id": "uj3",
+        "workflow_ref": "w_rollback",
+        "persona": "Operations engineer",
+        "steps": [
+          "Receive the alert that the page is not loading",
+          "Follow the runbook to return to the previous version",
+          "Open the page and check the availability result"
+        ],
+        "success_signal": "The previous page loads, the availability check passes and an audit event records who returned it and when."
       }
     ]
   },
@@ -976,10 +1701,36 @@
     "task_map": []
   },
   "optimized_prompt": {
-    "refined_prompt": "Objective: a simple index page, designed for the customer, that shows the text \"good morning\" in red.\nRequirements:\n1. Provide a simple index page.\n2. Show the text \"good morning\" on the page.\n3. Show that text in red.",
-    "raw_request": "simple  index page design  for me  showing  the  text good morning  in  red color  text",
-    "gaps": [],
-    "confidence": 1.0,
+    "refined_prompt": "Objective: improve the look of the existing index page and add a greeting message to it.\nRequirements:\n1. Make the index page look more stylish and visually appealing.\n2. Display a greeting message such as \"Hi, Good Morning!\" on the index page, in green text.",
+    "raw_request": "Make the index page look more stylish and visually appealing. Also, display a greeting message such as **\"Hi, Good Morning!\"** in green text.",
+    "gaps": [
+      {
+        "area": "acceptance criteria",
+        "status": "missing",
+        "note": "The request does not say what counts as 'stylish and visually appealing' (no style direction, brand, or reference); I kept the quality words as written and added no measure."
+      },
+      {
+        "area": "greeting wording and timing",
+        "status": "missing",
+        "note": "The request gives \"Hi, Good Morning!\" only as an example ('such as') and does not say whether the wording should change with the time of day; I kept the example as written and added no time-based behaviour."
+      },
+      {
+        "area": "green shade",
+        "status": "missing",
+        "note": "The request says 'green' without a specific shade or contrast needs; I wrote it as 'green' and chose no value."
+      },
+      {
+        "area": "existing page and constraints",
+        "status": "missing",
+        "note": "The request does not describe the current index page, its technology, or any brand guidelines to keep; I named no technology and left it open."
+      },
+      {
+        "area": "accessibility",
+        "status": "missing",
+        "note": "The request does not say whether accessibility rules such as colour contrast apply to the green text; I added no standard."
+      }
+    ],
+    "confidence": 0.7,
     "scope": {
       "api": false,
       "tests": false

@@ -12,24 +12,28 @@ Rough estimate of what it will cost to **build this plan end-to-end with a codin
 
 ## Totals
 
-- **Tasks costed**: 5
-- **Tokens**: 50000 input + 25000 output = 75000 total
+- **Tasks costed**: 9
+- **Tokens**: 170000 input + 85000 output = 255000 total
 
 | Band | USD | Credits |
 |---|---|---|
-| Low (clean first pass) | $0.24 | 24 |
-| Mid (typical)          | $0.35 | 35 |
-| High (heavy debug)     | $0.56 | 56 |
+| Low (clean first pass) | $0.83 | 83 |
+| Mid (typical)          | $1.19 | 119 |
+| High (heavy debug)     | $1.90 | 190 |
 
 ## Per-Task Breakdown
 
 | Task | Complexity | Input tok | Output tok | USD | Credits |
 |---|---|---|---|---|---|
-| `t1` — A valid, minimal index document exists at the site root that declares its document language and character encoding and has an empty body ready for the greeting. | S | 10000 | 5000 | $0.07 | 7 |
-| `t2` — The index page shows exactly the lowercase text "good morning" in a red that reaches at least 4.5:1 contrast on the page background, and nothing else. | S | 10000 | 5000 | $0.07 | 7 |
-| `t3` — Visitors can open the site's index address over HTTPS and see the red greeting, giving the mvp baseline control of encryption in transit that the architecture requires. | S | 10000 | 5000 | $0.07 | 7 |
-| `t4` — Only the customer's named authorised staff can change the published page, as the request's assumption that changes are made only by authorised staff and the architecture's change-access control require. | S | 10000 | 5000 | $0.07 | 7 |
-| `t5` — A saved source copy and DEPLOY.md let the page be republished within the 1-day recovery time the architecture states, with no secrets in the page or its notes, as the request's assumption that secrets stay out of the page's content requires. | S | 10000 | 5000 | $0.07 | 7 |
+| `t1` — Record the current index page (content, links, look) as a before baseline so the restyle can be compared and nothing it offered is lost. | S | 10000 | 5000 | $0.07 | 7 |
+| `t2` — Add the fixed English greeting 'Hi, Good Morning!' in green text to the index page, delivering R2 and R3 as the thin slice with a contrast-safe shade. | S | 10000 | 5000 | $0.07 | 7 |
+| `t3` — Restyle the index page in place with plain CSS (colours, fonts, spacing, responsive layout) consistent with the site's brand, delivering R1. | M | 30000 | 15000 | $0.21 | 21 |
+| `t4` — Confirm the publish path uses the existing sign-in and roles and writes an audit event per publish, because the production grade and staff publishing require it. | M | 30000 | 15000 | $0.21 | 21 |
+| `t5` — Keep the previous index page version and prove a rollback works, since the request demands a tested way back. | M | 30000 | 15000 | $0.21 | 21 |
+| `t6` — Add an availability check on the index page over TLS with an alert to the responsible team, to meet the 99.9% availability target. | S | 10000 | 5000 | $0.07 | 7 |
+| `t7` — Confirm backups of the page content and configuration meet the 24 h recovery point and restore successfully, as the production grade requires. | S | 10000 | 5000 | $0.07 | 7 |
+| `t8` — Write the runbook for staged release and rollback so the operations team can return to the previous page unaided. | S | 10000 | 5000 | $0.07 | 7 |
+| `t9` — Release the restyled page in stages to real customers and verify the success criteria in production. | M | 30000 | 15000 | $0.21 | 21 |
 
 ## Notes
 

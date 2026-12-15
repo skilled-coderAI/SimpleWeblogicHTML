@@ -2,10 +2,10 @@
   "id": "find-2",
   "source": {
     "kind": "web",
-    "url": "https://www.w3.org/TR/css-color-4/"
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color"
   },
-  "title": "CSS Color Module Level 4 (W3C)",
-  "snippet": "Not from a listed source: this W3C specification defines how text colour is set, including the named colour 'red' and numeric colour values. It is the authority for requirement 3, showing 'good morning' in red. Confirm the current edition status on the page.",
-  "retrieved_at": "2026-12-15T09:31:57.205655037Z",
-  "verified_at": "2026-12-15T09:31:57.205655114Z"
+  "title": "MDN Web Docs: CSS color property",
+  "snippet": "Mozilla's reference for setting text colour in CSS, which covers the green greeting requirement without any library. Not from a listed source; confirm browser support details on the page.",
+  "retrieved_at": "2026-12-15T10:48:34.909636714Z",
+  "verified_at": "2026-12-15T10:48:34.90963677Z"
 }

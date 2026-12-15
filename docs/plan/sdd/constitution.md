@@ -24,8 +24,9 @@ Every line of production code must be traceable to a task, every task to a plan 
 
 ## Project Identity
 
-- **Problem**: When the customer's visitors open the customer's site, they want to see a simple index page that greets them with the text "good morning" in red, so the customer can prove the idea with the thinnest working page. This is a single static web page with no personal data, no named regulations and no systems to connect to.
-- **Stack**: HTML and CSS
-- **Storage**: None. The page is one static file with no database or backend service.
-- **Runtime target**: One static file host serving HTTPS from a single pinned region, chosen because the request names no host, region or uptime need. The region is to be confirmed with the customer.
-- **Plan id**: `4e524bb2-1be3-45c3-8f20-4e14cac42558`
+- **Problem**: When visitors open the existing index page of the customer's site, they want to see a more stylish, visually appealing page that greets them with a message such as "Hi, Good Morning!" in green text, so they feel welcomed and the page reflects well on the organisation. The domain is a small visual and content change to an existing web page. The request names no regulations and no systems to connect to.
+- **Stack**: HTML, CSS and the existing site's language
+- **Frameworks**: Plain CSS (flexbox/grid), no new library
+- **Storage**: None added; page content and configuration stay in the existing repository and hosting, encrypted at rest and backed up
+- **Runtime target**: The site's existing hosting and region, unchanged, served over TLS
+- **Plan id**: `02634743-ead6-4731-b0b0-f87379ba16c6`

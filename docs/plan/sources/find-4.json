@@ -2,10 +2,10 @@
   "id": "find-4",
   "source": {
     "kind": "web",
-    "url": "https://validator.w3.org/nu/"
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getHours"
   },
-  "title": "Nu Html Checker (W3C)",
-  "snippet": "Not from a listed source: this is W3C's free online checker for HTML conformance. It gives a reviewer an independent way to confirm that the index page is valid before release, which suits the thinnest proof-of-idea page.",
-  "retrieved_at": "2026-12-15T09:31:57.205659035Z",
-  "verified_at": "2026-12-15T09:31:57.205659124Z"
+  "title": "MDN Web Docs: Date.prototype.getHours()",
+  "snippet": "Documents reading the visitor's local hour in the browser, which lets the greeting switch between Good Morning, Afternoon and Evening if the customer wants that. The request only asks for a message such as \"Hi, Good Morning!\", so a time-based greeting would be an optional choice. Not from a listed source.",
+  "retrieved_at": "2026-12-15T10:48:34.90964052Z",
+  "verified_at": "2026-12-15T10:48:34.909640574Z"
 }

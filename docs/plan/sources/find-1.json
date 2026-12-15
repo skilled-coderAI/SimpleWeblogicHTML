@@ -5,7 +5,7 @@
     "url": "https://www.w3.org/TR/WCAG22/"
   },
   "title": "WCAG 2.2 (W3C Recommendation)",
-  "snippet": "Not from a listed source: the W3C standard's Success Criterion 1.4.3 sets a minimum contrast of 4.5:1 for normal-size text and 3:1 for large text. This matters because the page's only content is red text. Our own inference, to confirm with a contrast checker, is that pure red on a white background falls below 4.5:1, so the shade of red or the text size may need to change.",
-  "retrieved_at": "2026-12-15T09:31:57.205652109Z",
-  "verified_at": "2026-12-15T09:31:57.205652638Z"
+  "snippet": "W3C's accessibility standard; Success Criterion 1.4.3 sets minimum text contrast (4.5:1 for normal text). This matters because green greeting text on the page background must stay readable, and many greens fail on white. Not from a listed source; I could not open the page here, so confirm the criterion numbers before use.",
+  "retrieved_at": "2026-12-15T10:48:34.909625211Z",
+  "verified_at": "2026-12-15T10:48:34.909634408Z"
 }

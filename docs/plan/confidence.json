@@ -3,62 +3,49 @@
   "sections": [
     {
       "section": "problem",
-      "score": 0.96,
+      "score": 0.95,
       "citation_ids": [],
       "notes": ""
     },
     {
       "section": "architecture",
-      "score": 0.95,
-      "citation_ids": [
-        "find-1",
-        "find-2",
-        "find-3",
-        "find-4",
-        "find-5"
-      ],
-      "notes": ""
-    },
-    {
-      "section": "data_model",
-      "score": 0.95,
+      "score": 0.88,
       "citation_ids": [
         "find-1",
         "find-2",
         "find-3"
       ],
-      "notes": ""
+      "notes": "1) The overview says an OpenTelemetry-based availability check, but c_monitoring does not name the mechanism or where the alert goes. Add the check interval, the alert target and the alert threshold to c_monitoring. 2) Backups with a 24 h recovery point and 4 h recovery time appear only in the overview. Add a component, or a line in c_page_release, that owns the backup and restore of page content and configuration. 3) The mermaid diagram shows c_index_page depending on c_page_release, which does not match the data flow described. Align the diagram with the depends_on lists."
+    },
+    {
+      "section": "data_model",
+      "score": 0.88,
+      "citation_ids": [],
+      "notes": "1) e_audit_event has no retention rule. Add a retention period as an assumption, since the request names no regime. 2) e_audit_event.action allows publish and rollback, but e_page_version.status also has staged and rolled_back. State how a staged release is recorded in the audit trail, or add a stage action. 3) e_page_version has no field for the previous version, which rollback needs. Add a field that links to the prior version."
     },
     {
       "section": "stack",
-      "score": 0.95,
+      "score": 0.88,
       "citation_ids": [
         "find-1",
         "find-2",
-        "find-3",
-        "find-4",
-        "find-5"
+        "find-3"
       ],
-      "notes": ""
+      "notes": "1) Monitoring, alerting and staged release are named in the overview and rationale but the stack names no tooling category for them. Name the category for each, or say the existing tooling is reused. 2) find-1's snippet says the criterion numbers are unconfirmed. Mark the 4.5:1 contrast figure as an assumption until it is confirmed, or cite a source that states it. 3) The OpenTelemetry mention in the architecture overview has no listed source. Cite one or drop the claim."
     },
     {
       "section": "tasks",
-      "score": 0.95,
-      "citation_ids": [
-        "find-1",
-        "find-4"
-      ],
-      "notes": ""
+      "score": 0.85,
+      "citation_ids": [],
+      "notes": "1) The tasks digest is cut after t5, so the monitoring and alerting task, the runbook task and the final verification task could not be checked. Make sure each has acceptance criteria that name the alert test and the runbook walk-through. 2) t4 is labelled a confirmation of existing sign-in, but its outputs add a publish step and an audit event. Say which of these already exist and which are built. 3) There is no task for backups with a 24 h recovery point and no restore check. Add one with an acceptance criterion that shows a restore. 4) t3's 'more stylish' criterion rests on customer agreement only. Add the named design elements to be changed (fonts, spacing, layout) as checkable items."
     },
     {
       "section": "risks",
-      "score": 0.96,
+      "score": 0.9,
       "citation_ids": [
-        "find-1",
-        "find-4",
-        "find-5"
+        "find-1"
       ],
-      "notes": ""
+      "notes": "1) No risk covers the staged release itself, for example the share of visitors in each stage and what triggers a rollback during the stage. Add one with an action. 2) No risk covers loss or non-restoration of backups, though the plan assumes a 24 h recovery point. Add one with a restore test as the mitigation. 3) risk-5 is rated low although it concerns unauthorised publishing to a public page. Reconsider the severity or say why it is low."
     }
   ]
 }

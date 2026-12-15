@@ -4,10 +4,11 @@ This file tells the downstream coding agent (Claude Code, Cursor, Zencoder, Aide
 
 ## Project Identity
 
-- **Problem**: When the customer's visitors open the customer's site, they want to see a simple index page that greets them with the text "good morning" in red, so the customer can prove the idea with the thinnest working page. This is a single static web page with no personal data, no named regulations and no systems to connect to.
-- **Language**: HTML and CSS
-- **Storage**: None. The page is one static file with no database or backend service.
-- **Runtime target**: One static file host serving HTTPS from a single pinned region, chosen because the request names no host, region or uptime need. The region is to be confirmed with the customer.
+- **Problem**: When visitors open the existing index page of the customer's site, they want to see a more stylish, visually appealing page that greets them with a message such as "Hi, Good Morning!" in green text, so they feel welcomed and the page reflects well on the organisation. The domain is a small visual and content change to an existing web page. The request names no regulations and no systems to connect to.
+- **Language**: HTML, CSS and the existing site's language
+- **Frameworks**: Plain CSS (flexbox/grid), no new library
+- **Storage**: None added; page content and configuration stay in the existing repository and hosting, encrypted at rest and backed up
+- **Runtime target**: The site's existing hosting and region, unchanged, served over TLS
 
 ## Source-of-Truth Documents (read before editing)
 
