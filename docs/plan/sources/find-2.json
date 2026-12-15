@@ -2,10 +2,10 @@
   "id": "find-2",
   "source": {
     "kind": "web",
-    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color"
+    "url": "https://web.dev/learn/design"
   },
-  "title": "MDN Web Docs: CSS color property",
-  "snippet": "Mozilla's reference for setting text colour in CSS, which covers the green greeting requirement without any library. Not from a listed source; confirm browser support details on the page.",
-  "retrieved_at": "2026-12-15T10:48:34.909636714Z",
-  "verified_at": "2026-12-15T10:48:34.90963677Z"
+  "title": "web.dev Learn: Responsive design",
+  "snippet": "Google's web.dev course on responsive layout, typography and media for modern sites. It supports a refresh that must work on phones and desktops without losing existing function. Not from a listed source; the vendor's own guidance, so confirm the current content when the plan is used.",
+  "retrieved_at": "2026-12-15T11:26:59.726044672Z",
+  "verified_at": "2026-12-15T11:26:59.726044733Z"
 }

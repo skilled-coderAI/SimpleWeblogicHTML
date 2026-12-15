@@ -2,55 +2,57 @@
   {
     "id": "t1",
     "order": 1,
-    "goal": "Record the current index page (content, links, look) as a before baseline so the restyle can be compared and nothing it offered is lost.",
+    "goal": "Produce a written summary of the existing site from the repository, so the customer's reviewer can confirm it matches the site they know (R1 asks for exploration first).",
     "component_refs": [
-      "c_index_page"
+      "c_site_survey"
     ],
     "inputs": [
-      "The existing index page source in the repository",
-      "The live index page URL"
+      "Access to the customer's repository",
+      "Request requirements R1 to R3"
     ],
     "outputs": [
-      "Before screenshots at desktop and phone widths in docs/index-baseline/",
-      "Checklist of every link, text block and function the page offers in docs/index-baseline/checklist.md"
+      "docs/site-survey.md listing stack, pages, content, links, main behaviours, sign-in and roles, personal data, visitor volumes and hosting",
+      "Page and link inventory in docs/site-inventory.md, one row per page and link"
     ],
     "files_touched": [
-      "docs/index-baseline/checklist.md (new)",
-      "docs/index-baseline/desktop.png (new)",
-      "docs/index-baseline/phone.png (new)"
+      "docs/site-survey.md (new)",
+      "docs/site-inventory.md (new)"
     ],
     "acceptance_criteria": [
-      "Open docs/index-baseline/checklist.md and see every visible link and content block of the current page listed, each with its target",
-      "Open the two screenshots and see the current page at desktop and phone widths"
+      "Open docs/site-inventory.md and check that every page route or file found in the repository has one row with its links",
+      "Open docs/site-survey.md and see sections for stack, behaviours, sign-in and roles, personal data (yes or no, GDPR noted), visitor volumes and hosting region",
+      "Open the brand guide section of docs/site-survey.md and see either the customer's answer to the brand guide or mockup question, or the recorded decision that no guide was supplied and a design direction will be proposed for approval",
+      "The customer's reviewer confirms in writing that the summary matches the site they know"
     ],
-    "complexity": "s",
+    "complexity": "m",
     "depends_on": []
   },
   {
     "id": "t2",
     "order": 2,
-    "goal": "Add the fixed English greeting 'Hi, Good Morning!' in green text to the index page, delivering R2 and R3 as the thin slice with a contrast-safe shade.",
+    "goal": "Capture a before-refresh baseline of the existing site so later checks can prove nothing regressed (the request requires every page, function and link to keep working).",
     "component_refs": [
-      "c_index_page"
+      "c_regression_check"
     ],
     "inputs": [
-      "Existing index page source",
-      "Baseline checklist from t1"
+      "docs/site-inventory.md from t1",
+      "A running copy of the current site"
     ],
     "outputs": [
-      "Greeting element in the index page markup",
-      "Green colour rule using a shade with at least 4.5:1 contrast against its background"
+      "Baseline record docs/baseline.md with a screenshot per page, Core Web Vitals per page, and an accessibility scan result",
+      "Stated browser and screen-size list in docs/test-matrix.md"
     ],
     "files_touched": [
-      "index page markup file (existing, name taken from the repository)",
-      "index page stylesheet (existing, or new if none exists)"
+      "docs/baseline.md (new)",
+      "docs/test-matrix.md (new)",
+      "tests/baseline/ (new)"
     ],
     "acceptance_criteria": [
-      "Open the index page and see the text 'Hi, Good Morning!' displayed, in green",
-      "Run a contrast checker on the greeting colour against its background and see a ratio of 4.5:1 or higher",
-      "Walk the t1 checklist and see every item still present and working"
+      "Open docs/baseline.md and see a screenshot, LCP, INP and CLS values for every page in the inventory",
+      "Open docs/test-matrix.md and see named current desktop and mobile browsers and at least three screen widths",
+      "Accessibility scan results are recorded per page"
     ],
-    "complexity": "s",
+    "complexity": "m",
     "depends_on": [
       "t1"
     ]
@@ -58,29 +60,28 @@
   {
     "id": "t3",
     "order": 3,
-    "goal": "Restyle the index page in place with plain CSS (colours, fonts, spacing, responsive layout) consistent with the site's brand, delivering R1.",
+    "goal": "Create the automated regression suite that proves every surveyed page, link, function and piece of content still works, so the refresh is checked before release (success criterion: everything still works).",
     "component_refs": [
-      "c_index_page"
+      "c_regression_check"
     ],
     "inputs": [
-      "Index page with greeting from t2",
-      "Existing brand look of the site"
+      "docs/site-inventory.md",
+      "docs/test-matrix.md",
+      "Existing site running locally"
     ],
     "outputs": [
-      "Updated stylesheet with responsive layout, fonts, colours and spacing",
-      "After screenshots at desktop and phone widths in docs/index-baseline/"
+      "Automated tests covering each inventory page, link, content presence and main behaviour",
+      "Content snapshot of text and links before the refresh"
     ],
     "files_touched": [
-      "index page stylesheet (existing)",
-      "index page markup file (existing, only for layout hooks)",
-      "docs/index-baseline/desktop-after.png (new)",
-      "docs/index-baseline/phone-after.png (new)"
+      "tests/regression/pages.spec (new)",
+      "tests/regression/links.spec (new)",
+      "tests/regression/content-snapshot (new)"
     ],
     "acceptance_criteria": [
-      "Compare before and after screenshots with the customer reviewer and obtain their agreement that the page looks more stylish",
-      "Open the page at 1280 px and 375 px widths and see no overlapping or cut-off text",
-      "Walk the t1 checklist and see every item still visible and working",
-      "Re-run the contrast check on the greeting and see 4.5:1 or higher"
+      "Run the regression suite against the unchanged site: all tests pass",
+      "The suite has one test per inventory row; deleting a link from a page makes the links test fail",
+      "Sign-in and role checks run where the survey found sign-in, and pass on the unchanged site"
     ],
     "complexity": "m",
     "depends_on": [
@@ -90,174 +91,465 @@
   {
     "id": "t4",
     "order": 4,
-    "goal": "Confirm the publish path uses the existing sign-in and roles and writes an audit event per publish, because the production grade and staff publishing require it.",
+    "goal": "Define the refreshed visual language as named style values within the existing brand, with a design direction shown for approval (the open question on a brand guide is unanswered, so direction is proposed).",
     "component_refs": [
-      "c_page_release",
-      "c_sign_in"
+      "c_design_system"
     ],
     "inputs": [
-      "Existing publish process and company single sign-on",
-      "Restyled page from t3"
+      "docs/site-survey.md",
+      "Existing logo, name and brand colours from the repository",
+      "Answer to the brand guide question, if any"
     ],
     "outputs": [
-      "Publish step that requires an authorised role",
-      "Audit event (who, what, when) recorded for each publish"
+      "Named style values for colour, typography, spacing, layout and imagery in the site's stylesheet area",
+      "docs/design-direction.md with a sample of the new look for approval",
+      "Contrast table showing WCAG AA pass for each colour pair"
     ],
     "files_touched": [
-      "release pipeline definition (existing, name taken from the repository)",
-      "docs/release/publish-access.md (new)"
+      "styles/design-tokens (new, in the site's existing stylesheet format)",
+      "docs/design-direction.md (new)"
     ],
     "acceptance_criteria": [
-      "Attempt a publish as an unauthorised user and see it refused",
-      "Publish as an authorised user and find an audit event with who, what and when for that publish",
-      "Search the repository and logs and find no secret in the page source"
+      "Open docs/design-direction.md and see the sample look with the existing logo, name and brand colours kept",
+      "Contrast table shows every text and background pair at or above 4.5:1 for body text and 3:1 for large text",
+      "The customer's reviewer approves the direction in writing before t5 starts"
     ],
     "complexity": "m",
     "depends_on": [
-      "t3"
+      "t1"
     ]
   },
   {
     "id": "t5",
     "order": 5,
-    "goal": "Keep the previous index page version and prove a rollback works, since the request demands a tested way back.",
+    "goal": "Apply the design to the main page and the shared layout so one page shows the new look end to end on desktop and mobile (thin slice).",
     "component_refs": [
-      "c_page_release"
+      "c_site_presentation",
+      "c_design_system"
     ],
     "inputs": [
-      "Publish path from t4",
-      "Previous index page version"
+      "Approved style values from t4",
+      "Shared layout files listed in docs/site-inventory.md",
+      "Regression suite from t3"
     ],
     "outputs": [
-      "Retained previous version",
-      "Rollback procedure rehearsed in a staging environment"
+      "Refreshed shared layout, header, footer and the home page",
+      "Responsive rules for desktop and mobile"
     ],
     "files_touched": [
-      "release pipeline definition (existing)",
-      "docs/release/rollback-rehearsal.md (new)"
+      "Shared layout template (existing, named in survey)",
+      "Home page template (existing, named in survey)",
+      "styles/layout (existing or new)"
     ],
     "acceptance_criteria": [
-      "In staging publish the new page, run the rollback, and open the page to see the previous version served",
-      "The rehearsal record states the time taken and is under the 4 h recovery target"
+      "Open the home page on a desktop width and a 390 px mobile width and see the new colours, typography and layout with the original logo",
+      "Run the regression suite: all tests pass for the home page and links in the header and footer",
+      "Keyboard focus is visible on every interactive element of the home page"
     ],
     "complexity": "m",
     "depends_on": [
+      "t3",
       "t4"
     ]
   },
   {
     "id": "t6",
     "order": 6,
-    "goal": "Add an availability check on the index page over TLS with an alert to the responsible team, to meet the 99.9% availability target.",
+    "goal": "Apply the design to all remaining content pages so every surveyed content page shows the new look with content and links unchanged.",
     "component_refs": [
-      "c_monitoring"
+      "c_site_presentation"
     ],
     "inputs": [
-      "Public index page URL",
-      "Responsible team contact route"
+      "Refreshed layout from t5",
+      "docs/site-inventory.md"
     ],
     "outputs": [
-      "Availability check over HTTPS",
-      "Alert rule routed to the responsible team",
-      "Availability report against 99.9% per month"
+      "Every remaining content page in the inventory refreshed",
+      "Refreshed imagery within the brand"
     ],
     "files_touched": [
-      "monitoring configuration (existing, name taken from the repository)"
+      "Page templates for each remaining content page (existing, named in survey)",
+      "styles/pages (existing or new)",
+      "Image assets (existing, replaced or new)"
     ],
     "acceptance_criteria": [
-      "Force the staging page to fail to load and see an alert reach the responsible team",
-      "Open the dashboard and see availability reported against 99.9%",
-      "Request the page over plain HTTP and see it redirected to or refused in favour of HTTPS"
+      "Open each content page in docs/site-inventory.md and see the new design; none keeps the old look",
+      "Run the regression suite: all tests pass for these pages, including content snapshot and links",
+      "The customer's reviewer approves the new look of these pages"
+    ],
+    "complexity": "m",
+    "depends_on": [
+      "t5"
+    ]
+  },
+  {
+    "id": "t13",
+    "order": 7,
+    "goal": "Apply the design to the sign-in screens and role-specific pages, only where the survey found sign-in, so the look is new while single sign-on and roles are unchanged (split from t6 as the Estimator flagged).",
+    "component_refs": [
+      "c_site_presentation"
+    ],
+    "inputs": [
+      "Refreshed layout from t5 and pages from t6",
+      "Sign-in and roles section of docs/site-survey.md"
+    ],
+    "outputs": [
+      "Refreshed sign-in screens and role-specific pages",
+      "A recorded note that the site has no sign-in, if the survey found none"
+    ],
+    "files_touched": [
+      "Sign-in and role page templates (existing, named in survey)",
+      "styles/pages (existing)"
+    ],
+    "acceptance_criteria": [
+      "Where the survey found sign-in, sign in through the customer's single sign-on as each role and see the new design with the same access as before",
+      "A user without a role is still refused the pages they were refused before",
+      "Run the regression suite sign-in and role tests: all pass; if the survey found no sign-in, docs/site-survey.md says so and no sign-in is added"
     ],
     "complexity": "s",
+    "depends_on": [
+      "t6"
+    ]
+  },
+  {
+    "id": "t7",
+    "order": 8,
+    "goal": "Prove the refreshed site displays correctly and keeps all content and links on the stated browsers and screen sizes (stated success criteria).",
+    "component_refs": [
+      "c_regression_check"
+    ],
+    "inputs": [
+      "Refreshed site from t6 and t13",
+      "docs/test-matrix.md",
+      "Content snapshot from t3"
+    ],
+    "outputs": [
+      "Compatibility tests in tests/compat/",
+      "docs/verification-report.md section on display and content",
+      "Fixes to any failing page"
+    ],
+    "files_touched": [
+      "docs/verification-report.md (new)",
+      "tests/compat/ (new)"
+    ],
+    "acceptance_criteria": [
+      "Run the suite on every browser and screen size in docs/test-matrix.md: all pass",
+      "Content snapshot diff shows no removed content or links except those the customer chose to change",
+      "Screenshots on a 390 px width show no horizontal scrolling on any page"
+    ],
+    "complexity": "m",
+    "depends_on": [
+      "t13"
+    ]
+  },
+  {
+    "id": "t14",
+    "order": 9,
+    "goal": "Prove the refreshed pages meet the accessibility target WCAG 2.1 level AA that Teksplan chose (split from t7 as the Estimator flagged).",
+    "component_refs": [
+      "c_regression_check"
+    ],
+    "inputs": [
+      "Refreshed site from t7",
+      "Accessibility baseline in docs/baseline.md"
+    ],
+    "outputs": [
+      "Accessibility section of docs/verification-report.md",
+      "Fixes to any failing page"
+    ],
+    "files_touched": [
+      "docs/verification-report.md (existing from t7)"
+    ],
+    "acceptance_criteria": [
+      "Accessibility scan shows no AA failures on any page in the inventory",
+      "Tab through the home page and one sign-in or key page: focus is visible and the order is logical",
+      "Report lists each page with its scan result next to the baseline"
+    ],
+    "complexity": "s",
+    "depends_on": [
+      "t7"
+    ]
+  },
+  {
+    "id": "t15",
+    "order": 10,
+    "goal": "Prove the refresh does not slow the site, by comparing Core Web Vitals with the baseline (split from t7 as the Estimator flagged).",
+    "component_refs": [
+      "c_regression_check"
+    ],
+    "inputs": [
+      "Refreshed site from t7",
+      "LCP, INP and CLS values in docs/baseline.md"
+    ],
+    "outputs": [
+      "Speed section of docs/verification-report.md",
+      "Fixes to fonts or images that slow a page"
+    ],
+    "files_touched": [
+      "docs/verification-report.md (existing from t7)"
+    ],
+    "acceptance_criteria": [
+      "Core Web Vitals per page are no worse than the baseline, or each difference is listed and accepted by the reviewer",
+      "Report shows before and after LCP, INP and CLS for every page in the inventory"
+    ],
+    "complexity": "s",
+    "depends_on": [
+      "t7"
+    ]
+  },
+  {
+    "id": "t8",
+    "order": 11,
+    "goal": "Make the release repeatable with a pipeline that blocks on failing checks, a found secret or missing TLS, as the production grade requires.",
+    "component_refs": [
+      "c_release_pipeline"
+    ],
+    "inputs": [
+      "Regression suite from t3",
+      "Customer's hosting and secrets manager named in docs/site-survey.md"
+    ],
+    "outputs": [
+      "Release pipeline running regression tests before deploy",
+      "Secrets read from the customer's secrets manager",
+      "docs/release-procedure.md"
+    ],
+    "files_touched": [
+      "Pipeline definition file for the customer's CI (new)",
+      "docs/release-procedure.md (new)"
+    ],
+    "acceptance_criteria": [
+      "Push a change that breaks a link test: the pipeline stops and nothing is deployed",
+      "Push a change containing a test secret: the pipeline stops; search the repository and pipeline logs for secrets: none found",
+      "Deploy to a version served without TLS in staging: the pipeline blocks the release",
+      "Deploy to a staging copy twice from the procedure with identical results"
+    ],
+    "complexity": "m",
     "depends_on": [
       "t3"
     ]
   },
   {
-    "id": "t7",
-    "order": 7,
-    "goal": "Confirm backups of the page content and configuration meet the 24 h recovery point and restore successfully, as the production grade requires.",
+    "id": "t16",
+    "order": 12,
+    "goal": "Record who changed what and when for every release, rollback and setting change, because the production grade and Teksplan's baseline require an audit trail and the existing audit trail must be preserved (split from t8 as the Estimator flagged).",
     "component_refs": [
-      "c_page_release"
+      "c_release_pipeline"
     ],
     "inputs": [
-      "Existing backup of page content and configuration"
+      "Pipeline from t8",
+      "The site's existing storage named in docs/site-survey.md"
     ],
     "outputs": [
-      "Restore test record"
+      "Append-only e_audit_event records for each release, rollback and setting change",
+      "Retention of 7 years stated in docs/release-procedure.md"
     ],
     "files_touched": [
-      "docs/release/restore-test.md (new)"
+      "Pipeline definition file (existing from t8)",
+      "docs/release-procedure.md (existing)"
     ],
     "acceptance_criteria": [
-      "Restore the latest backup into staging and open the restored page to see the index page served",
-      "The record shows the backup age is under 24 h and the backup is encrypted at rest"
+      "Run a release to staging: a record lists the actor, the change and the time, and can be found by release id",
+      "Try to edit or delete a record: the attempt is refused",
+      "Where the survey found an existing audit trail, its entries are the same before and after the release"
     ],
     "complexity": "s",
     "depends_on": [
-      "t4"
-    ]
-  },
-  {
-    "id": "t8",
-    "order": 8,
-    "goal": "Write the runbook for staged release and rollback so the operations team can return to the previous page unaided.",
-    "component_refs": [
-      "c_page_release",
-      "c_monitoring"
-    ],
-    "inputs": [
-      "Rollback rehearsal from t5",
-      "Alert rule from t6",
-      "Restore test from t7"
-    ],
-    "outputs": [
-      "Runbook covering staged release, rollback, alert response and restore"
-    ],
-    "files_touched": [
-      "docs/runbooks/index-page-release.md (new)"
-    ],
-    "acceptance_criteria": [
-      "A person who did not write it follows the runbook in staging and returns the page to the previous version",
-      "The runbook lists who is alerted and how to confirm recovery"
-    ],
-    "complexity": "s",
-    "depends_on": [
-      "t5",
-      "t6",
-      "t7"
+      "t8"
     ]
   },
   {
     "id": "t9",
-    "order": 9,
-    "goal": "Release the restyled page in stages to real customers and verify the success criteria in production.",
+    "order": 13,
+    "goal": "Set up uptime monitoring with an alert to a named person, because the production grade sets a 99.9% monthly availability target.",
     "component_refs": [
-      "c_page_release",
-      "c_index_page",
-      "c_monitoring"
+      "c_ops_monitoring"
     ],
     "inputs": [
-      "Runbook from t8",
-      "Customer-agreed before and after comparison"
+      "Live site address and hosting from the survey",
+      "Name and contact of the alert recipient from the customer"
     ],
     "outputs": [
-      "Release to a small share of visitors, then all",
-      "Release verification record"
+      "Uptime check every minute on the home page and one sign-in or key page",
+      "Alert route to the named person",
+      "Monthly availability report against 99.9%",
+      "Logs and metrics in an OpenTelemetry-compatible form where the hosting allows"
     ],
     "files_touched": [
-      "docs/release/release-record.md (new)"
+      "ops/monitoring definition (new)",
+      "docs/runbook-incident.md (new)"
     ],
     "acceptance_criteria": [
-      "Open the live page over HTTPS and see the green greeting and the restyled layout",
-      "After the small share stage the availability check shows no failure before going to all visitors",
-      "On a desktop and a phone open the live page and see no overlap and every t1 checklist item working",
-      "Inspect the page source and see no secret and no personal data"
+      "Take the staging copy offline on purpose: the named person receives an alert within 5 minutes",
+      "Bring it back: a recovery notice is sent and the check turns green",
+      "docs/runbook-incident.md names the recipient and the first three steps",
+      "The monthly report shows availability as a percentage next to the 99.9% target"
     ],
     "complexity": "m",
     "depends_on": [
       "t8"
+    ]
+  },
+  {
+    "id": "t10",
+    "order": 14,
+    "goal": "Put daily backups in place with a stated 24 hour recovery point and show one restore working, because the production grade requires restore-checked backups.",
+    "component_refs": [
+      "c_ops_monitoring"
+    ],
+    "inputs": [
+      "Hosting and content locations from docs/site-survey.md",
+      "Customer confirmation of the 24 h recovery point"
+    ],
+    "outputs": [
+      "Daily backup of site files, content and audit records, encrypted at rest",
+      "docs/runbook-restore.md with the stated RPO 24 h and RTO 4 h",
+      "Restore test record"
+    ],
+    "files_touched": [
+      "ops/backup definition (new)",
+      "docs/runbook-restore.md (new)"
+    ],
+    "acceptance_criteria": [
+      "List backups: one exists for each of the last 2 days",
+      "Restore the latest backup to a separate environment and run the regression suite: all tests pass",
+      "The restore test record shows the time taken against the 4 h target",
+      "Backup storage shows encryption at rest enabled"
+    ],
+    "complexity": "m",
+    "depends_on": [
+      "t8"
+    ]
+  },
+  {
+    "id": "t18",
+    "order": 15,
+    "goal": "Verify and record encryption, secrets handling and GDPR handling before go-live, because Teksplan's baseline requires them and the survey may find personal data.",
+    "component_refs": [
+      "c_ops_monitoring"
+    ],
+    "inputs": [
+      "Personal-data finding in docs/site-survey.md",
+      "Monitoring from t9 and backups from t10",
+      "Pipeline secrets handling from t8"
+    ],
+    "outputs": [
+      "e_operations_check records for TLS validity, encryption at rest, secrets and GDPR handling",
+      "docs/security-checks.md summarising the results"
+    ],
+    "files_touched": [
+      "docs/security-checks.md (new)",
+      "ops/monitoring definition (existing from t9)"
+    ],
+    "acceptance_criteria": [
+      "Open docs/security-checks.md and see a dated pass or fail for TLS validity, encryption at rest of stored data and backups, and no secrets in code or logs",
+      "The TLS certificate check raises an alert to the named person when pointed at an expired test certificate",
+      "Where the survey found personal data, the record lists retention and access rules and the customer confirms them; where none, the record says so"
+    ],
+    "complexity": "m",
+    "depends_on": [
+      "t9",
+      "t10",
+      "t16"
+    ]
+  },
+  {
+    "id": "t11",
+    "order": 16,
+    "goal": "Demonstrate rollback to the previous version once before go-live, as the success criteria require.",
+    "component_refs": [
+      "c_release_pipeline"
+    ],
+    "inputs": [
+      "Pipeline from t8",
+      "Refreshed site verified in t7, t14 and t15",
+      "Monitoring from t9 and backups from t10"
+    ],
+    "outputs": [
+      "Rollback step in the pipeline",
+      "docs/rollback-demo.md with the rollback demonstration record"
+    ],
+    "files_touched": [
+      "Pipeline definition file (existing from t8)",
+      "docs/rollback-demo.md (new)"
+    ],
+    "acceptance_criteria": [
+      "On staging, deploy the refreshed site, run the rollback, and see the old design and a passing regression suite",
+      "docs/rollback-demo.md records who ran it, when, and the time taken",
+      "The rollback appears as an audit record with actor and time"
+    ],
+    "complexity": "m",
+    "depends_on": [
+      "t7",
+      "t14",
+      "t15",
+      "t9",
+      "t10",
+      "t16"
+    ]
+  },
+  {
+    "id": "t17",
+    "order": 17,
+    "goal": "Write the deployment and rollback runbooks so someone other than the author can release and reverse the site (split from t11 as the Estimator flagged; delivered with the release).",
+    "component_refs": [
+      "c_release_pipeline"
+    ],
+    "inputs": [
+      "Pipeline and rollback step from t11",
+      "docs/release-procedure.md",
+      "docs/runbook-incident.md from t9"
+    ],
+    "outputs": [
+      "docs/runbook-deploy.md",
+      "docs/runbook-rollback.md"
+    ],
+    "files_touched": [
+      "docs/runbook-deploy.md (new)",
+      "docs/runbook-rollback.md (new)"
+    ],
+    "acceptance_criteria": [
+      "Someone other than the author follows docs/runbook-deploy.md on staging and completes a release",
+      "The same person follows docs/runbook-rollback.md and returns staging to the previous version",
+      "Each runbook names who decides, the steps in order and how to confirm success"
+    ],
+    "complexity": "s",
+    "depends_on": [
+      "t11"
+    ]
+  },
+  {
+    "id": "t12",
+    "order": 18,
+    "goal": "Release the refreshed site to the live site with a go or no-go check and confirm that sign-in, roles, audit trail and data work unchanged afterwards.",
+    "component_refs": [
+      "c_release_pipeline",
+      "c_site_presentation",
+      "c_ops_monitoring"
+    ],
+    "inputs": [
+      "Rollback demonstration from t11 and runbooks from t17",
+      "Reviewer approval from t6 and t13",
+      "Monitoring from t9, backup from t10 and security checks from t18"
+    ],
+    "outputs": [
+      "Live refreshed site",
+      "docs/go-live-record.md with the go or no-go decision and post-release check"
+    ],
+    "files_touched": [
+      "docs/go-live-record.md (new)"
+    ],
+    "acceptance_criteria": [
+      "docs/go-live-record.md names who decided go and the time",
+      "After release, run the regression suite against the live site: all tests pass",
+      "Where the survey found sign-in, roles and an audit trail, sign in as each role and see the same access, and a new audit entry is recorded",
+      "The uptime check stays green for 24 hours after release"
+    ],
+    "complexity": "s",
+    "depends_on": [
+      "t11",
+      "t17",
+      "t18",
+      "t13"
     ]
   }
 ]

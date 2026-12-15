@@ -8,25 +8,25 @@
   "line_items": [
     {
       "task_id": "t1",
-      "task_goal": "Record the current index page (content, links, look) as a before baseline so the restyle can be compared and nothing it offered is lost.",
-      "complexity": "s",
-      "input_tokens": 10000,
-      "output_tokens": 5000,
-      "usd": 0.06999999,
-      "credits": 6.9999995
+      "task_goal": "Produce a written summary of the existing site from the repository, so the customer's reviewer can confirm it matches the site they know (R1 asks for exploration first).",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
     },
     {
       "task_id": "t2",
-      "task_goal": "Add the fixed English greeting 'Hi, Good Morning!' in green text to the index page, delivering R2 and R3 as the thin slice with a contrast-safe shade.",
-      "complexity": "s",
-      "input_tokens": 10000,
-      "output_tokens": 5000,
-      "usd": 0.06999999,
-      "credits": 6.9999995
+      "task_goal": "Capture a before-refresh baseline of the existing site so later checks can prove nothing regressed (the request requires every page, function and link to keep working).",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
     },
     {
       "task_id": "t3",
-      "task_goal": "Restyle the index page in place with plain CSS (colours, fonts, spacing, responsive layout) consistent with the site's brand, delivering R1.",
+      "task_goal": "Create the automated regression suite that proves every surveyed page, link, function and piece of content still works, so the refresh is checked before release (success criterion: everything still works).",
       "complexity": "m",
       "input_tokens": 30000,
       "output_tokens": 15000,
@@ -35,7 +35,7 @@
     },
     {
       "task_id": "t4",
-      "task_goal": "Confirm the publish path uses the existing sign-in and roles and writes an audit event per publish, because the production grade and staff publishing require it.",
+      "task_goal": "Define the refreshed visual language as named style values within the existing brand, with a design direction shown for approval (the open question on a brand guide is unanswered, so direction is proposed).",
       "complexity": "m",
       "input_tokens": 30000,
       "output_tokens": 15000,
@@ -44,7 +44,7 @@
     },
     {
       "task_id": "t5",
-      "task_goal": "Keep the previous index page version and prove a rollback works, since the request demands a tested way back.",
+      "task_goal": "Apply the design to the main page and the shared layout so one page shows the new look end to end on desktop and mobile (thin slice).",
       "complexity": "m",
       "input_tokens": 30000,
       "output_tokens": 15000,
@@ -53,7 +53,16 @@
     },
     {
       "task_id": "t6",
-      "task_goal": "Add an availability check on the index page over TLS with an alert to the responsible team, to meet the 99.9% availability target.",
+      "task_goal": "Apply the design to all remaining content pages so every surveyed content page shows the new look with content and links unchanged.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "t13",
+      "task_goal": "Apply the design to the sign-in screens and role-specific pages, only where the survey found sign-in, so the look is new while single sign-on and roles are unchanged (split from t6 as the Estimator flagged).",
       "complexity": "s",
       "input_tokens": 10000,
       "output_tokens": 5000,
@@ -62,7 +71,25 @@
     },
     {
       "task_id": "t7",
-      "task_goal": "Confirm backups of the page content and configuration meet the 24 h recovery point and restore successfully, as the production grade requires.",
+      "task_goal": "Prove the refreshed site displays correctly and keeps all content and links on the stated browsers and screen sizes (stated success criteria).",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "t14",
+      "task_goal": "Prove the refreshed pages meet the accessibility target WCAG 2.1 level AA that Teksplan chose (split from t7 as the Estimator flagged).",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    },
+    {
+      "task_id": "t15",
+      "task_goal": "Prove the refresh does not slow the site, by comparing Core Web Vitals with the baseline (split from t7 as the Estimator flagged).",
       "complexity": "s",
       "input_tokens": 10000,
       "output_tokens": 5000,
@@ -71,7 +98,16 @@
     },
     {
       "task_id": "t8",
-      "task_goal": "Write the runbook for staged release and rollback so the operations team can return to the previous page unaided.",
+      "task_goal": "Make the release repeatable with a pipeline that blocks on failing checks, a found secret or missing TLS, as the production grade requires.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "t16",
+      "task_goal": "Record who changed what and when for every release, rollback and setting change, because the production grade and Teksplan's baseline require an audit trail and the existing audit trail must be preserved (split from t8 as the Estimator flagged).",
       "complexity": "s",
       "input_tokens": 10000,
       "output_tokens": 5000,
@@ -80,22 +116,67 @@
     },
     {
       "task_id": "t9",
-      "task_goal": "Release the restyled page in stages to real customers and verify the success criteria in production.",
+      "task_goal": "Set up uptime monitoring with an alert to a named person, because the production grade sets a 99.9% monthly availability target.",
       "complexity": "m",
       "input_tokens": 30000,
       "output_tokens": 15000,
       "usd": 0.21,
       "credits": 21.0
+    },
+    {
+      "task_id": "t10",
+      "task_goal": "Put daily backups in place with a stated 24 hour recovery point and show one restore working, because the production grade requires restore-checked backups.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "t18",
+      "task_goal": "Verify and record encryption, secrets handling and GDPR handling before go-live, because Teksplan's baseline requires them and the survey may find personal data.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "t11",
+      "task_goal": "Demonstrate rollback to the previous version once before go-live, as the success criteria require.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "t17",
+      "task_goal": "Write the deployment and rollback runbooks so someone other than the author can release and reverse the site (split from t11 as the Estimator flagged; delivered with the release).",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    },
+    {
+      "task_id": "t12",
+      "task_goal": "Release the refreshed site to the live site with a go or no-go check and confirm that sign-in, roles, audit trail and data work unchanged afterwards.",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
     }
   ],
-  "total_input_tokens": 170000,
-  "total_output_tokens": 85000,
-  "total_usd_low": 0.83299994,
-  "total_usd_mid": 1.1899999,
-  "total_usd_high": 1.9039999,
-  "total_credits_low": 83.299995,
-  "total_credits_mid": 119.0,
-  "total_credits_high": 190.4,
+  "total_input_tokens": 420000,
+  "total_output_tokens": 210000,
+  "total_usd_low": 2.0579998,
+  "total_usd_mid": 2.9399998,
+  "total_usd_high": 4.704,
+  "total_credits_low": 205.79999,
+  "total_credits_mid": 294.0,
+  "total_credits_high": 470.40002,
   "notes": [
     "Estimate covers downstream coding-agent token usage only. Excludes the planning calls, human review, infrastructure, and third-party API costs. Iteration multiplier 2.5x reflects typical edit/test/repair rounds; the low band assumes a clean first pass, the high band assumes heavy debugging."
   ]

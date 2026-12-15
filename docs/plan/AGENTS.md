@@ -4,11 +4,10 @@ This file tells the downstream coding agent (Claude Code, Cursor, Zencoder, Aide
 
 ## Project Identity
 
-- **Problem**: When visitors open the existing index page of the customer's site, they want to see a more stylish, visually appealing page that greets them with a message such as "Hi, Good Morning!" in green text, so they feel welcomed and the page reflects well on the organisation. The domain is a small visual and content change to an existing web page. The request names no regulations and no systems to connect to.
-- **Language**: HTML, CSS and the existing site's language
-- **Frameworks**: Plain CSS (flexbox/grid), no new library
-- **Storage**: None added; page content and configuration stay in the existing repository and hosting, encrypted at rest and backed up
-- **Runtime target**: The site's existing hosting and region, unchanged, served over TLS
+- **Problem**: When the owner and visitors of the customer's existing website find its look dated, the business wants the site modernized, mainly by refreshing its visual design, starting from an exploration of the repository to understand what exists, so the site looks current without losing what it already does. The domain is a public or business website refresh. No regulations or external systems are named; the repository is the source of what exists.
+- **Language**: The existing site's language and framework, taken from the repository during exploration; CSS-based styling with named style values
+- **Storage**: The site's existing storage, unchanged; daily backups with a 24 h recovery point; no new backend service added. Audit and check records (e_audit_event, e_operations_check) are kept in it, append-only
+- **Runtime target**: The customer's current hosting and region, unchanged; one region with daily backups. Monitoring: an external uptime check plus OpenTelemetry-compatible logs and metrics, alerting a named person. Backup: the existing hosting's scheduled backup facility. Deployment: the existing hosting's deployment mechanism driven by a scripted, repeatable release with versioned rollback. Task t1 confirms each facility exists and can meet 99.9% availability and RTO 4 h; if not, the customer is told and the figures or tooling are corrected
 
 ## Source-of-Truth Documents (read before editing)
 

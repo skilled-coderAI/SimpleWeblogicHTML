@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 760" width="390" height="760" role="img" aria-label="Refreshed site page (compact) wireframe">
+  <rect x="0" y="0" width="390" height="760" rx="16" fill="#FAF9FD" stroke="#C4C6D0" stroke-width="1.5"/>
+  <rect x="1" y="1" width="388" height="34" rx="15" fill="#F4F3F7"/>
+  <line x1="1" y1="34" x2="389" y2="34" stroke="#C4C6D0" stroke-width="1"/>
+  <text x="16" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1A1B1F">Refreshed site page (Every ex…</text>
+  <rect x="310" y="7" width="68" height="20" rx="10" fill="#CFD7EB"/>
+  <text x="344" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#1B2D48">COMPACT</text>
+  <rect x="12.0" y="46.0" width="366.0" height="48.0" rx="8" fill="#E2E3F1"/>
+  <line x1="26.0" y1="66.0" x2="38.0" y2="66.0" stroke="#1A1B1F" stroke-width="2" stroke-linecap="round"/>
+  <line x1="26.0" y1="72.0" x2="38.0" y2="72.0" stroke="#1A1B1F" stroke-width="2" stroke-linecap="round"/>
+  <text x="50.0" y="75.0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#1A1B1F">Page title</text>
+  <rect x="12.0" y="102.0" width="366.0" height="264.0" rx="12" fill="#F4F3F7" stroke="#C4C6D0" stroke-width="1"/>
+  <text x="22.0" y="123.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1A1B1F">Content card: heading and text</text>
+  <text x="26.0" y="148.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#1A1B1F">Page heading and body text</text>
+  <rect x="22.0" y="170.0" width="346.0" height="124.6" rx="12" fill="#D8D9EB" stroke="#C4C6D0" stroke-width="1"/>
+  <polygon points="173.0,242.3 191.0,222.3 207.0,242.3" fill="#1F5FA8" opacity="0.55"/>
+  <polygon points="197.0,242.3 209.0,228.3 221.0,242.3" fill="#555F71" opacity="0.55"/>
+  <text x="195.0" y="258.3" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#44474E">Page imagery with text alternative</text>
+  <rect x="12.0" y="374.0" width="366.0" height="264.0" rx="12" fill="#F4F3F7" stroke="#C4C6D0" stroke-width="1"/>
+  <text x="22.0" y="395.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1A1B1F">Content card: existing function</text>
+  <text x="26.0" y="420.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#1A1B1F">Existing function label</text>
+  <rect x="22.0" y="442.0" width="346.0" height="36.0" rx="18.0" fill="#1F5FA8"/>
+  <text x="195.0" y="464.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Existing action</text>
+  <rect x="12.0" y="646.0" width="366.0" height="38.0" rx="4" fill="#2F3033"/>
+  <text x="26.0" y="669.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#F1F0F4">Status message</text>
+  <rect x="12.0" y="692.0" width="366.0" height="56.0" rx="10" fill="#E2E3F1" stroke="#C4C6D0" stroke-width="1"/>
+  <rect x="173.0" y="700.0" width="44" height="22" rx="11" fill="#CFD7EB"/>
+  <circle cx="195.0" cy="711.0" r="4" fill="#1B2D48"/>
+  <text x="195.0" y="736.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#1A1B1F">Existing na…</text>
+</svg>

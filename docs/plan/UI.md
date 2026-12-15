@@ -2,185 +2,387 @@
 
 ## 1. Frontend Stack
 
-- **Framework**: Existing site's HTML and plain CSS (flexbox/grid), no new library. Material Design 3 is applied as design tokens (CSS custom properties such as --md-sys-color-primary) and the catalog's component patterns, hand-built in plain CSS because the stack adds no library. Library and version: none; if Material Web (@material/web) were ever adopted, its maintenance-mode status and the lack of Expressive on the web must be checked first.
-- **State management**: None. The index page is static and the greeting is fixed text, so there is no client state, no API call and no stored visitor data.
+- **Framework**: Not yet known: the existing site's language and framework are taken from the repository during exploration (R1) and kept. Presentation is CSS-based with named style values (design tokens). Assumed: no new framework is introduced.
+- **State management**: None added. The refresh changes appearance only, so each page keeps the state handling it has. The review screens show data read-only from e_page_inventory and e_check_result. Assumed: they are served from the release record, not a new application.
 
-**Design notes**: Design system: Material Design 3, baseline (not Expressive; the web has no Expressive support, and anything Expressive would be a custom build). Seed colour: a green, assumed #2E7D32 because the request asks for a green greeting and names no brand; if the existing site has a brand colour, the customer's brand takes precedence and the seed is changed to match. Scheme variant: TONAL_SPOT, contrast level 0 by default. Assumed: the Material 3 tokens are applied only to the existing index page, not site-wide. The greeting is shown in the 'primary' role on a 'surface' background, with a light and dark scheme. Contrast of the greeting against its background must be at least 4.5:1 (WCAG 2.2 SC 1.4.3). It is verified with a contrast checker on both schemes, and a darker green is chosen if it fails. Accessibility target: WCAG 2.2 AA. The greeting is text, not an image. Text scales to 200% without clipping. Touch targets are at least 48dp for every existing link and button (larger than the 24 CSS px that WCAG 2.2 asks for). Focus is visible on every existing control. Colour is not the only signal, so the greeting is read as text by assistive technology. The page language is set to English. Layout works right to left in principle, though the greeting is English only. Checks: keyboard-only pass, screen reader pass, 200% zoom, and phone and desktop widths with no overlap or cut-off. Type roles: display_small or headline_large for the greeting; the page's other text uses title, body and label roles. One font family for body, and the site's existing brand font may be kept for the greeting. Everything the index page offered before stays visible and working; the restyle changes appearance only. No login screen: sign-in is not part of this page. Staff publishing goes through the existing single sign-on and is outside the UI. The before and after comparison is agreed with the customer. Assumed: the existing page's content list is captured before the change so the 'nothing lost' check has a reference.
+**Design notes**: Library: Material Design 3 tokens defined as CSS custom properties (--md-sys-color-primary and so on). Components are built with Material Web (@material/web, 2.x) where the existing stack allows it. Risk: Material Web is in maintenance mode and has no Expressive support, so this is baseline M3, not Expressive. If the repository uses React, build the M3 tokens as a custom theme on Material UI and say so. Check the library's current version before committing. Seed colour: #1F5FA8 is a placeholder. Assumed: the existing brand colours, logo and name are kept, so the seed is replaced by the brand's primary colour found in the exploration. Scheme variant TONAL_SPOT (NEUTRAL if the site is dense), contrast level 0, light and dark schemes. Open question: no brand guide or mockup is known, so the design direction is shown on the design preview screen for the reviewer's approval. Accessibility: the pack says 48dp targets and WCAG 2.2 AA is the planning default, but the request chose WCAG 2.1 AA, so 2.1 AA is the target and the larger 48dp target is used. Text contrast is at least 4.5:1 and control contrast 3:1. Focus is visible and the keyboard works on every page. Colour is never the only signal. Text scales to 200%. Language is set per page. Icon-only controls have text labels. Layouts work right to left if the site is already localised. Check by keyboard, by screen reader and by automated scan, before release. Sign-in: no login screen is designed. Assumed: where the site already has sign-in, it keeps the customer's single sign-on and roles unchanged, and the refresh only restyles those pages. The two review screens are for the customer's reviewer and release owner and use the same single sign-on. Assumed: pages, content, links, behaviours and imagery subjects stay as they are. Navigation labels and structure come from the exploration, not invented here. Motion is short, and none is used when the system asks to reduce it. Assumed: EU-consumer reach is the customer's legal question (European Accessibility Act). Assumed: personal data is confirmed during exploration and handled under GDPR.
 
 ## 2. Screens
 
-### `s_index` — Index page (`/`)
+### `s_site_page` — Refreshed site page (`Every existing route found in the exploration, unchanged`)
 
-**Purpose**: Every visitor to the public entry page sees a greeting in green text and the page's existing content, restyled to look more stylish. There is no sign-in and no role difference: all visitors see the same page. Staff who publish changes do so through the existing single sign-on, outside this page.
+**Purpose**: Site visitors (and signed-in users, where the site already has sign-in) read content and use the existing functions on pages with the refreshed look. This is one template applied to every page in e_page_inventory, not a new page. The reviewer sees the same pages through the preview screen. Roles already on the site keep their current access, and this design adds none.
 
 **User flow**:
 
-1. Visitor opens the index page over an encrypted connection.
-2. The page shows the greeting 'Hi, Good Morning!' in green at the top, readable at 4.5:1 or better.
-3. Visitor scrolls the restyled content; every item the page offered before is still visible.
-4. Visitor selects an existing link or button; it works as it did before the change.
-5. Visitor uses a phone or a desktop; the layout adapts with no text overlapping or cut off.
-6. Error: if the page fails to load, the hosting's standard error response shows and monitoring alerts the responsible team (no new error screen is designed).
-7. Empty: the page has no data-driven lists, so there is no empty state.
-8. Forbidden: not applicable, as the page is public and has no restricted content.
+1. Visitor opens an existing page address and sees the same content and links in the refreshed look.
+2. Visitor uses the navigation to reach another existing page; the destination is the same as before.
+3. Visitor uses an existing function (for example a form or search) and sees the same result as before, in the new styling.
+4. Where a function fails, the page shows the existing error behaviour in the new error styling, with an icon, text and a fix, not colour alone.
+5. Where the page needs sign-in and the visitor has none, the existing sign-in redirect or access-denied behaviour applies, shown in the new look.
+6. Where the session times out on a page that has sign-in, a warning appears, entered work is kept and the visitor returns to the same place.
+7. Where a page has no content or an image fails to load, the page shows an empty state with a text alternative, and the layout does not break.
 
-**Components used**: c_greeting, c_content_card, c_action_button
+**Components used**: sc_top_bar, sc_nav_bar, sc_nav_rail, sc_content_card, sc_status_snackbar
 
-**Entities**: e_page_version
+**Entities**: e_page_inventory
 
 **Layouts**:
 
 | Window size | Navigation | Arrangement |
 |---|---|---|
-| compact | `top_app_bar` | One column with 16dp margins. The top_app_bar (if the page already has a header) sits at the top, then the greeting in headline_large green text, then the existing content as stacked cards, then the existing links. Navigation_bar is used only if the page already has top-level destinations. |
-| medium | `top_app_bar` | One column with 24dp margins. The greeting leads, and cards sit in two columns where the content allows. The content keeps a readable line length. |
-| expanded | `navigation_rail` | 24dp margins. The greeting in display_small leads at the top of the content area, and cards sit in a grid of two or three columns below it. A navigation_rail appears only if the existing page already has top-level navigation; otherwise a top_app_bar is kept. |
+| compact | `navigation_bar` | A top app bar holds the title, with the existing navigation items in a bottom navigation bar (3 to 5 items). Content is one column in cards with 16dp margins. |
+| medium | `navigation_bar` | Same as compact with 24dp margins. Content is one column with a readable line length of about 40 to 60 characters. |
+| expanded | `navigation_rail` | A navigation rail on the left holds the existing navigation items. Content sits to its right in a centred column or a two-column grid of cards, with 24dp margins. |
+| large | `navigation_rail` | An expanded navigation rail. Content is limited to a readable width and not stretched to the edge, with an optional second pane for related content. |
 
 #### Wireframe
 
 **Compact (`compact`)**:
 
-![Index page (compact) wireframe](wireframes/s_index-compact.svg)
+![Refreshed site page (compact) wireframe](wireframes/s_site_page-compact.svg)
 
-- `column`: Index page, compact, one column with 16dp margins
-  - `app_bar`: Top app bar (kept only if the page already has a header)
-  - `card`: Greeting in green headline text *(component: `c_greeting`)*
-    - `text`: Greeting message in green
-  - `list`: Existing content, stacked cards
-    - `list_item`: Content card 1 *(component: `c_content_card`)*
-      - `text`: Existing content, restyled
-    - `list_item`: Content card 2 *(component: `c_content_card`)*
-      - `text`: Existing content, restyled
-  - `row`: Existing links
-    - `button`: Existing link or button *(component: `c_action_button`)*
+- `column`: Site page, compact
+  - `app_bar`: Page title *(component: `sc_top_bar`)*
+  - `column`: Page content, one column
+    - `card`: Content card: heading and text *(component: `sc_content_card`, entity: `e_page_inventory`)*
+      - `text`: Page heading and body text
+      - `image`: Page imagery with text alternative
+    - `card`: Content card: existing function *(component: `sc_content_card`)*
+      - `text`: Existing function label
+      - `button`: Existing action
+  - `snackbar`: Status message *(component: `sc_status_snackbar`)*
+  - `nav_bar`: Existing navigation items (3 to 5) *(component: `sc_nav_bar`)*
 
 **Expanded (`expanded`)**:
 
-![Index page (expanded) wireframe](wireframes/s_index-expanded.svg)
+![Refreshed site page (expanded) wireframe](wireframes/s_site_page-expanded.svg)
 
-- `row`: Index page, expanded, 24dp margins
-  - `nav_rail`: Navigation rail (only if the page already has top-level navigation)
-  - `column`: Content area with readable line length
-    - `app_bar`: Top app bar (kept when there is no rail)
-    - `card`: Greeting in green display_small text *(component: `c_greeting`)*
-      - `text`: Greeting message in green
-    - `grid`: Existing content in two or three columns
-      - `card`: Content card 1 *(component: `c_content_card`)*
-        - `text`: Existing content, restyled
-      - `card`: Content card 2 *(component: `c_content_card`)*
-        - `text`: Existing content, restyled
-      - `card`: Content card 3 *(component: `c_content_card`)*
-        - `text`: Existing content, restyled
-    - `row`: Existing links
-      - `button`: Existing link or button *(component: `c_action_button`)*
+- `row`: Site page, expanded
+  - `nav_rail`: Existing navigation items *(component: `sc_nav_rail`)*
+  - `column`: Main area, 24dp margins
+    - `app_bar`: Page title *(component: `sc_top_bar`)*
+    - `grid`: Two-column grid of cards
+      - `card`: Content card: heading and text *(component: `sc_content_card`, entity: `e_page_inventory`)*
+        - `text`: Page heading and body text
+        - `image`: Page imagery with text alternative
+      - `card`: Content card: existing function *(component: `sc_content_card`)*
+        - `text`: Existing function label
+        - `button`: Existing action
+    - `snackbar`: Status message *(component: `sc_status_snackbar`)*
+
+### `s_design_preview` — Design preview for approval (`/review/design (assumed: a review-only address, not part of the public site)`)
+
+**Purpose**: The customer's reviewer wants to see the new colours, typography, layout and imagery on every page from the exploration and approve or reject the look. Release owners have view-only access. Visitors and other roles have none.
+
+**User flow**:
+
+1. Reviewer opens the preview and sees the list of pages from the exploration, each with a before and after view.
+2. Reviewer opens one page and compares the old and new look at compact and expanded widths.
+3. Reviewer sees the colour, type and shape samples, with their contrast results.
+4. Reviewer chooses Approve or Request changes; a dialog asks for confirmation and a reason for Request changes.
+5. After confirming, a snackbar shows the decision, and the decision, who and when go into the audit record (e_audit_event).
+6. If no pages are listed yet, the screen says the exploration is not finished and offers no approval.
+7. If the preview fails to load, an error with a retry is shown, and approval stays off.
+8. Forbidden: a user without the reviewer or release-owner role sees an access-denied message and no content.
+
+**Components used**: sc_top_bar, sc_nav_bar, sc_nav_rail, sc_content_card, sc_approve_dialog, sc_status_snackbar
+
+**Entities**: e_page_inventory, e_check_result, e_audit_event
+
+**Layouts**:
+
+| Window size | Navigation | Arrangement |
+|---|---|---|
+| compact | `top_app_bar` | One column: a page list, then the selected page's before/after tabs, then the approval buttons at the bottom. |
+| expanded | `navigation_rail` | List and detail: the page list on the left, and before/after views side by side on the right, with the approval buttons below. |
+
+#### Wireframe
+
+**Compact (`compact`)**:
+
+![Design preview for approval (compact) wireframe](wireframes/s_design_preview-compact.svg)
+
+- `column`: Design preview, compact
+  - `app_bar`: Design preview *(component: `sc_top_bar`)*
+  - `list`: Page list from exploration *(entity: `e_page_inventory`)*
+    - `list_item`: Page name and route (selected)
+    - `list_item`: Page name and route
+  - `tabs`: Before / After
+    - `card`: Selected page, before or after view *(component: `sc_content_card`)*
+      - `image`: Page preview with text alternative
+  - `row`: Approval buttons
+    - `button`: Approve
+    - `button`: Reject
+  - `dialog`: Confirm decision, with reason for rejection *(component: `sc_approve_dialog`, entity: `e_release`)*
+    - `text_field`: Reason
+    - `button`: Confirm
+    - `button`: Cancel
+  - `snackbar`: Decision recorded *(component: `sc_status_snackbar`)*
+
+**Expanded (`expanded`)**:
+
+![Design preview for approval (expanded) wireframe](wireframes/s_design_preview-expanded.svg)
+
+- `row`: Design preview, expanded
+  - `nav_rail`: Review navigation *(component: `sc_nav_rail`)*
+  - `column`: Preview area
+    - `app_bar`: Design preview *(component: `sc_top_bar`)*
+    - `row`: List and detail
+      - `list`: Page list from exploration *(entity: `e_page_inventory`)*
+        - `list_item`: Page name and route (selected)
+        - `list_item`: Page name and route
+      - `row`: Before and after side by side
+        - `card`: Before *(component: `sc_content_card`)*
+          - `image`: Current page with text alternative
+        - `card`: After *(component: `sc_content_card`)*
+          - `image`: Refreshed page with text alternative
+    - `row`: Approval buttons
+      - `button`: Approve
+      - `button`: Reject
+    - `dialog`: Confirm decision, with reason for rejection *(component: `sc_approve_dialog`, entity: `e_release`)*
+      - `text_field`: Reason
+      - `button`: Confirm
+      - `button`: Cancel
+    - `snackbar`: Decision recorded *(component: `sc_status_snackbar`)*
+
+### `s_check_report` — Page and check report (`/review/checks (assumed: a review-only address)`)
+
+**Purpose**: The customer's reviewer wants to confirm that the written summary of the existing site matches the site they know. The release owner wants to see that every page, function and link still works, on the stated browsers and screen sizes, before release. Visitors have no access.
+
+**User flow**:
+
+1. User opens the report and sees every page from e_page_inventory with its content, behaviours and links.
+2. Each row shows the latest check result (pass or fail) and the browser and screen size, as text and an icon.
+3. User filters by failed checks, browser or screen size, and the table sorts and pages.
+4. User opens a failed row to see what failed and the details, and nothing can be edited.
+5. Reviewer marks the summary as matching or notes a difference, and the note is recorded in e_audit_event.
+6. If there are no check results yet, the screen says checks have not run, and release stays blocked.
+7. If loading fails, an error with a retry is shown.
+8. Forbidden: a visitor or other role sees an access-denied message.
+
+**Components used**: sc_top_bar, sc_nav_bar, sc_nav_rail, sc_check_table, sc_status_snackbar
+
+**Entities**: e_page_inventory, e_check_result, e_release, e_audit_event
+
+**Layouts**:
+
+| Window size | Navigation | Arrangement |
+|---|---|---|
+| compact | `navigation_bar` | The report is a list of cards, one per page, with a status icon and text. Filters are in a bottom sheet. |
+| expanded | `navigation_rail` | A dense table with sortable column headers and a filter chip row above it. A side sheet shows details of the selected row. |
+
+#### Wireframe
+
+**Compact (`compact`)**:
+
+![Page and check report (compact) wireframe](wireframes/s_check_report-compact.svg)
+
+- `column`: Check report, compact
+  - `app_bar`: Page and check report *(component: `sc_top_bar`)*
+  - `button`: Filters (opens bottom sheet)
+  - `list`: One card per page *(component: `sc_check_table`, entity: `e_check_result`)*
+    - `card`: Page, status icon and status text *(component: `sc_content_card`)*
+      - `text`: Route and result text
+    - `card`: Page, status icon and status text *(component: `sc_content_card`)*
+      - `text`: Route and result text
+  - `snackbar`: Report loaded or failed *(component: `sc_status_snackbar`)*
+  - `nav_bar`: Review navigation *(component: `sc_nav_bar`)*
+
+**Expanded (`expanded`)**:
+
+![Page and check report (expanded) wireframe](wireframes/s_check_report-expanded.svg)
+
+- `row`: Check report, expanded
+  - `nav_rail`: Review navigation *(component: `sc_nav_rail`)*
+  - `column`: Report area
+    - `app_bar`: Page and check report *(component: `sc_top_bar`)*
+    - `row`: Filter chips
+      - `chip`: Status
+      - `chip`: Browser
+      - `chip`: Screen size
+    - `row`: Table and details
+      - `table`: Sortable check results: page, function, links, browser, size, status *(component: `sc_check_table`, entity: `e_check_result`)*
+      - `card`: Side sheet: selected row details *(entity: `e_check_result`)*
+        - `text`: Check details and result
+    - `snackbar`: Report loaded or failed *(component: `sc_status_snackbar`)*
 
 ## 3. Shared Components
 
-### `c_greeting` — Greeting message (text)
+### `sc_top_bar` — Top bar (navigation)
 
-Shows the fixed English text 'Hi, Good Morning!' in the primary green role on the surface background, at 4.5:1 contrast or better in both schemes. It is plain text, set in the page language, with no personal data and no time-based change. Built from the catalog's card pattern only if it needs a container; if nothing fits, plain text in a type role, which differs from the catalog because the catalog has no text-only component.
+Shows the page title and the screen-level actions. The sticky bar must not cover the focused element. Icon-only actions have text labels. It keeps the existing brand logo and name.
+
+**Material Design 3 component**: `top_app_bar`
+
+| Prop | Type | Required |
+|---|---|---|
+| `title` | `string` | true |
+| `actions` | `list` | false |
+
+### `sc_nav_bar` — Bottom navigation (navigation)
+
+Shows the existing top-level destinations (3 to 5) on compact and medium windows. Marks the current page with an icon and text, and has a visible focus state.
+
+**Material Design 3 component**: `navigation_bar`
+
+| Prop | Type | Required |
+|---|---|---|
+| `items` | `list` | true |
+| `current` | `string` | true |
+
+### `sc_nav_rail` — Side navigation (navigation)
+
+Shows the same destinations as the bottom navigation on expanded and larger windows. The destinations and their order are not changed by the refresh. If the site has more than seven, the closest fit is used and this is noted here.
+
+**Material Design 3 component**: `navigation_rail`
+
+| Prop | Type | Required |
+|---|---|---|
+| `items` | `list` | true |
+| `current` | `string` | true |
+
+### `sc_content_card` — Content card (container)
+
+Holds one subject of existing content and its actions. It uses a surface container colour, not a shadow, for hierarchy. Heading levels stay in order.
 
 **Material Design 3 component**: `card`
 
 | Prop | Type | Required |
 |---|---|---|
-| `text` | `string` | true |
-
-### `c_content_card` — Content card (container)
-
-Holds each block of existing index page content in a filled or outlined card (surface_container_low, medium corners). It keeps the original text, links and images unchanged, with 200% text scaling and a readable line length. Images that carry meaning keep their text labels.
-
-**Material Design 3 component**: `card`
-
-| Prop | Type | Required |
-|---|---|---|
-| `title` | `string` | false |
-| `body` | `string` | true |
-
-### `c_action_button` — Existing link or button (action)
-
-Restyles each existing action as a button (filled for the main action, text for others) with a target of at least 48dp, a visible focus state, a keyboard-reachable link and the same destination as before. Only one filled button per view.
-
-**Material Design 3 component**: `button`
-
-| Prop | Type | Required |
-|---|---|---|
-| `label` | `string` | true |
-| `href` | `string` | true |
+| `heading` | `string` | true |
 | `variant` | `string` | false |
+
+### `sc_check_table` — Check results list (data)
+
+Shows pages and check results as rows with a text and icon status, not colour alone. It has header cells for assistive technology, sorting and paging. The closest catalog fit is list. For a dense table on wide windows, the library's data-grid is used with the same tokens, and this differs from the catalog.
+
+**Material Design 3 component**: `list`
+
+| Prop | Type | Required |
+|---|---|---|
+| `rows` | `list` | true |
+| `filter` | `string` | false |
+
+### `sc_approve_dialog` — Decision dialog (overlay)
+
+Confirms Approve or Request changes before it is recorded (rules r_approval_before_release and r_changes_recorded). It holds focus and returns it, and announces the result.
+
+**Material Design 3 component**: `dialog`
+
+| Prop | Type | Required |
+|---|---|---|
+| `decision` | `string` | true |
+| `reason` | `string` | false |
+
+### `sc_status_snackbar` — Status message (feedback)
+
+Gives a short result message that is announced to screen readers and does not block. Errors also have an icon and a fix.
+
+**Material Design 3 component**: `snackbar`
+
+| Prop | Type | Required |
+|---|---|---|
+| `message` | `string` | true |
+| `kind` | `string` | false |
 
 ## 4. Business Logic Analysis
 
-The change is a presentation change to the existing index page: a restyle, a fixed greeting and green greeting text. The business rules protect readability, the page's existing behaviour, and safe release for production. There is no sign-in, role or data rule on the page itself, since it is public and collects nothing. Publishing rules reuse the existing single sign-on and audit trail.
+Only the look of the existing site changes. The rules protect what must not change (pages, content, links, behaviours, sign-in and roles, audit trail), what the customer must approve (the new look), and what must be proven before release (checks, rollback, monitoring, restore). Severity follows reversibility, harm and the request's words. No rule adds a feature to the site.
 
 ### Business Rules
 
-- **`r_contrast` — Greeting contrast** *(Block)*: When the greeting colour is chosen, then it must meet at least 4.5:1 contrast against its background in each colour scheme, or it must not be released. Nobody may override.
-  - Entities: e_page_version
-  - Triggered by: R3, Publish of a new index page version
-- **`r_nothing_lost` — Existing content preserved** *(Block)*: When the restyled page is checked, then every item, link and action the index page offered before the change must still be visible and working, or it must not be released. Only the customer may waive an item, in writing.
-  - Entities: e_page_version
-  - Triggered by: R1, Publish of a new index page version
-- **`r_responsive` — No overlap or cut-off** *(Block)*: When the page is viewed at phone and desktop widths and at 200% text size, then no text may overlap or be cut off, or the change must not be released. Nobody may override.
-  - Entities: e_page_version
-  - Triggered by: R1, Publish of a new index page version
-- **`r_greeting_text` — Greeting wording** *(Warn)*: When the page is shown, then the greeting reads 'Hi, Good Morning!' unless the customer supplies other wording, and it is the same for every visitor at all times of day. Assumed: no time-of-day or name logic.
-  - Entities: e_page_version
-  - Triggered by: R2
-- **`r_no_personal_data` — No secrets or personal data** *(Block)*: When the page or greeting is built, then it must hold no secrets and no personal data, and it must be served over an encrypted connection, or it must not be released. Nobody may override.
-  - Entities: e_page_version
-  - Triggered by: Publish of a new index page version
-- **`r_authorised_publish` — Authorised publishing and audit** *(Block)*: When a change is published to the index page, then only a person authorised through the existing single sign-on and role-based access may publish it, and an audit event of who, what and when is recorded and cannot be edited. Nobody may override. Assumed: unchanged from the current arrangement.
-  - Entities: e_audit_event, e_page_version
-  - Triggered by: Publish of a new index page version
-- **`r_rollback_ready` — Tested rollback before release** *(Block)*: When a release is planned, then a tested return to the previous index page version and a written runbook must exist, or the release must not start. The release owner may not override.
-  - Entities: e_page_version
-  - Triggered by: Staged release
-- **`r_staged_release` — Staged release gate** *(Warn)*: When the new page is served to a small share of visitors, then the team should confirm availability and the checks before showing it to all visitors; going ahead without that confirmation needs a recorded reason.
-  - Entities: e_page_version
-  - Triggered by: Staged release
-- **`r_availability_alert` — Availability alert** *(Info)*: When the index page stops loading, then an alert must reach the responsible team. Assumed target: 99.9% availability per month.
-  - Triggered by: Monitoring check fails
+- **`r_content_preserved` — Existing content and links preserved** *(Block)*: When a page or link that exists in e_page_inventory is missing or different after the refresh, then the release is blocked unless the customer's reviewer chose that change; nobody else may override.
+  - Entities: e_page_inventory, e_check_result
+  - Triggered by: regression check run, release request
+- **`r_functions_work` — Every page and function works** *(Block)*: When any page or function from the exploration fails its check, then the release is blocked until it passes; the release owner may not override.
+  - Entities: e_check_result, e_release
+  - Triggered by: regression check run, release request
+- **`r_contrast_wcag` — Accessible contrast and focus** *(Block)*: When a page has text under 4.5:1 contrast, controls under 3:1, no visible focus or no keyboard access, then it fails the WCAG 2.1 AA check and the release is blocked; nobody may override.
+  - Entities: e_check_result
+  - Triggered by: accessibility check, release request
+- **`r_approval_before_release` — Reviewer approves the look** *(Block)*: When the customer's reviewer has not approved the new look, then the release to the live site is blocked; only the reviewer's approval lifts it.
+  - Entities: e_release, e_audit_event
+  - Triggered by: release request
+- **`r_signin_unchanged` — Sign-in and roles unchanged** *(Block)*: When a page has sign-in, roles or an audit trail on the existing site, then the refreshed page must keep the same single sign-on, access and audit behaviour; any difference blocks release, and nobody may override.
+  - Entities: e_check_result, e_audit_event
+  - Triggered by: regression check run, release request
+- **`r_rollback_proven` — Rollback demonstrated before go-live** *(Block)*: When a rollback to the previous version has not been demonstrated once, then go-live is blocked; the customer's named approver is the only one who may override, with a recorded reason.
+  - Entities: e_release, e_audit_event
+  - Triggered by: go-live request
+- **`r_review_access` — Review screens limited by role** *(Block)*: When a user is not the reviewer or release owner, then the preview and report screens show access-denied and no data. Assumed: both roles come from the customer's single sign-on.
+  - Entities: e_check_result, e_release
+  - Triggered by: opening a review screen
+- **`r_browser_list` — Stated browsers and screen sizes** *(Warn)*: When a stated browser or screen size has no check result, then show a warning on the report and ask for confirmation before release. Assumed: the customer or Teksplan states the list.
+  - Entities: e_check_result
+  - Triggered by: opening the report, release request
+- **`r_performance` — Page speed not worse** *(Warn)*: When a page's Core Web Vitals after the refresh are worse than before, then show a warning and ask the release owner to confirm before release.
+  - Entities: e_check_result
+  - Triggered by: regression check run
+- **`r_changes_recorded` — Decisions and changes recorded** *(Info)*: When a decision, release or rollback happens, then who, what and when are recorded in e_audit_event, and records cannot be edited.
+  - Entities: e_audit_event, e_release
+  - Triggered by: approval decision, release, rollback
 ### Workflows
 
-#### `w_visit` — Visitor opens the index page
+#### `w_confirm_summary` — Confirm the site summary
 
-**Trigger**: A visitor opens the index page on a desktop or a phone.
-
-| # | Actor | Action | System response |
-|---|---|---|---|
-| 1 | Visitor | Opens the index page address. | The page loads over an encrypted connection. |
-| 2 | Visitor | Reads the top of the page. | The greeting 'Hi, Good Morning!' shows in green text at readable contrast, above the restyled content. |
-| 3 | Visitor | Selects an existing link or button. | It opens the same destination as before the change. |
-| 4 | Visitor | Resizes the window or uses a phone. | The layout adapts and no text overlaps or is cut off. |
-
-**Rules applied**: r_greeting_text, r_contrast, r_nothing_lost, r_responsive, r_no_personal_data
-
-#### `w_publish` — Staff publish the restyled page in stages
-
-**Trigger**: An authorised staff member decides to release the restyled index page with the greeting.
+**Trigger**: The exploration of the repository is finished and the written summary is ready.
 
 | # | Actor | Action | System response |
 |---|---|---|---|
-| 1 | Staff member | Signs in with the company's single sign-on and starts a publish. | Access is granted only to authorised roles; otherwise the publish is refused with a reason. |
-| 2 | Reviewer | Runs the contrast, phone and desktop, and nothing-lost checks, and compares before and after with the customer. | Each check shows pass or fail; any failed block rule stops the release with the reason shown. |
-| 3 | Operations | Confirms the rollback was tested and the runbook is written. | The release is allowed to start only when both exist. |
-| 4 | Staff member | Releases the page to a small share of visitors. | The new version is served to that share and an audit event of who, what and when is recorded. |
-| 5 | Staff member | Confirms availability and releases to all visitors. | All visitors see the new page, and the page version shows as current. |
+| 1 | Reviewer | Opens the page and check report. | Every page, its content, behaviours and links from e_page_inventory are listed (r_review_access). |
+| 2 | Reviewer | Compares the list to the site they know and marks it as matching or notes a difference. | The decision is saved with who and when in e_audit_event (r_changes_recorded). |
+| 3 | Reviewer | Reopens the report. | The report shows the summary as confirmed or lists the noted differences for correction. |
 
-**Rules applied**: r_authorised_publish, r_contrast, r_nothing_lost, r_responsive, r_no_personal_data, r_rollback_ready, r_staged_release
+**Rules applied**: r_review_access, r_changes_recorded
 
-#### `w_rollback` — Operations return to the previous index page
+#### `w_approve_look` — Approve the new look
 
-**Trigger**: The index page fails to load or a defect is found after release.
+**Trigger**: The refreshed pages are ready for review.
 
 | # | Actor | Action | System response |
 |---|---|---|---|
-| 1 | Monitoring | Detects the index page is not loading. | An alert reaches the responsible team. |
-| 2 | Operations | Follows the written runbook to return to the previous page version. | The previous index page version is served again. |
-| 3 | Operations | Opens the index page to check it. | The previous page loads and the availability check passes; an audit event records who returned it and when. |
+| 1 | Reviewer | Opens the design preview and chooses a page. | Before and after views are shown at compact and expanded widths. |
+| 2 | Reviewer | Chooses Approve, or Request changes with a reason, and confirms in the dialog. | The decision is saved in e_audit_event (r_changes_recorded). |
+| 3 | Release owner | Opens the release. | The release shows Approved, with who and when; if the look was not approved, release shows as blocked (r_approval_before_release). |
 
-**Rules applied**: r_rollback_ready, r_authorised_publish, r_availability_alert
+**Rules applied**: r_approval_before_release, r_changes_recorded, r_contrast_wcag
+
+#### `w_release_checks` — Check before release
+
+**Trigger**: The release owner asks for a release.
+
+| # | Actor | Action | System response |
+|---|---|---|---|
+| 1 | Release owner | Starts the regression and accessibility checks on the stated browsers and screen sizes. | Results appear per page in the report. |
+| 2 | System | Applies the rules to the results. | The release is blocked with the reason if content, links, functions, contrast or sign-in checks fail (r_content_preserved, r_functions_work, r_contrast_wcag, r_signin_unchanged); warnings show for browsers and page speed. |
+| 3 | Release owner | Confirms any warnings once all blocking checks pass. | The release shows Ready for go-live. |
+
+**Rules applied**: r_content_preserved, r_functions_work, r_contrast_wcag, r_signin_unchanged, r_browser_list, r_performance
+
+#### `w_go_live` — Go live with rollback proven
+
+**Trigger**: The release is ready and approved.
+
+| # | Actor | Action | System response |
+|---|---|---|---|
+| 1 | Release owner | Demonstrates a rollback to the previous version once. | The rollback is recorded in e_release and e_audit_event. |
+| 2 | Release owner | Requests go-live. | Go-live is refused with the reason if approval or the rollback is missing (r_approval_before_release, r_rollback_proven). |
+| 3 | Visitor | Opens any existing page on the live site. | The page appears in the refreshed look with the same content and links as before. |
+
+**Rules applied**: r_approval_before_release, r_rollback_proven, r_changes_recorded
+
+#### `w_visitor_use` — Visitor uses the refreshed site
+
+**Trigger**: A visitor opens the live site.
+
+| # | Actor | Action | System response |
+|---|---|---|---|
+| 1 | Visitor | Opens a page and uses the navigation. | The same destinations as before open, in the refreshed look. |
+| 2 | Visitor | Uses an existing function. | The function gives the same result as before. |
+| 3 | Visitor | Opens a page that needs sign-in without being signed in. | The existing sign-in or access-denied behaviour applies, in the new look (r_signin_unchanged). |
+
+**Rules applied**: r_signin_unchanged, r_content_preserved
 
 
 ## 5. Design System: Material Design 3
@@ -189,47 +391,61 @@ Every shared component above names the component it is built from, and every scr
 
 ### Theme
 
-- **Source colour**: `#2E7D32`
+- **Source colour**: `#1F5FA8`
 - **Colour scheme**: both
 
 #### Colour roles
 
 | Role | Value |
 |---|---|
-| `primary` | #2E7D32 (light, approximate; generated from the seed, darken if the contrast check fails) |
+| `primary` | #1F5FA8 (placeholder, replaced by the brand primary) |
 | `on_primary` | #FFFFFF |
-| `primary_container` | #B8F2B4 (approximate) |
-| `on_primary_container` | #002106 (approximate) |
-| `surface` | #F8FBF4 (approximate) |
-| `on_surface` | #191D18 (approximate) |
-| `on_surface_variant` | #414941 (approximate) |
-| `surface_container_low` | #F2F5EC (approximate) |
-| `outline_variant` | #C1C9BE (approximate) |
+| `primary_container` | #D6E3FF |
+| `on_primary_container` | #001B3E |
+| `secondary` | #555F71 |
+| `on_secondary` | #FFFFFF |
+| `error` | #BA1A1A |
+| `on_error` | #FFFFFF |
+| `error_container` | #FFDAD6 |
+| `on_error_container` | #410002 |
+| `surface` | #FAF9FD |
+| `on_surface` | #1A1B1F |
+| `on_surface_variant` | #44474E |
+| `surface_container_low` | #F4F3F7 |
+| `surface_container_highest` | #E3E2E6 |
+| `outline` | #74777F |
+| `outline_variant` | #C4C6D0 |
+| `inverse_surface` | #2F3033 |
+| `inverse_on_surface` | #F1F0F4 |
 
 #### Type scale
 
 | Role | Value |
 |---|---|
-| `display_small` | 36/44, weight 400, in rem (greeting on expanded sizes) |
-| `headline_large` | 32/40, weight 400, in rem (greeting on compact sizes) |
-| `title_medium` | 16/24, weight 500 |
-| `body_large` | 16/24, weight 400 |
-| `label_large` | 14/20, weight 500 |
+| `headline_medium` | brand font (existing), 1.75rem, weight 400 |
+| `title_large` | brand font, 1.375rem, weight 400 |
+| `title_medium` | plain font, 1rem, weight 500 |
+| `body_large` | plain font, 1rem, weight 400 |
+| `body_medium` | plain font, 0.875rem, weight 400 |
+| `label_large` | plain font, 0.875rem, weight 500 |
 
 #### Shape
 
 | Role | Value |
 |---|---|
-| `medium` | 12px (cards) |
-| `full` | pill (buttons) |
 | `extra_small` | 4px |
+| `small` | 8px |
+| `medium` | 12px |
+| `extra_large` | 28px |
+| `full` | pill (9999px) |
 
 ## Sources
 
 1. **[1]** WCAG 2.2 (W3C Recommendation) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-15)*
-2. **[2]** MDN Web Docs: CSS color property — [https://developer.mozilla.org/en-US/docs/Web/CSS/color](https://developer.mozilla.org/en-US/docs/Web/CSS/color) *(page opened 2026-12-15)*
-3. **[3]** MDN Web Docs: CSS layout — [https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout) *(page opened 2026-12-15)*
-4. **[4]** MDN Web Docs: Date.prototype.getHours() — [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getHours](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getHours) *(page opened 2026-12-15)*
+2. **[2]** web.dev Learn: Responsive design — [https://web.dev/learn/design](https://web.dev/learn/design) *(page opened 2026-12-15)*
+3. **[3]** MDN Web Docs: CSS — [https://developer.mozilla.org/en-US/docs/Web/CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) *(page opened 2026-12-15)*
+4. **[4]** web.dev: Core Web Vitals — [https://web.dev/articles/vitals](https://web.dev/articles/vitals) *(page opened 2026-12-15)*
+5. **[5]** W3C Design Tokens Community Group — [https://www.w3.org/community/design-tokens/](https://www.w3.org/community/design-tokens/) *(page opened 2026-12-15)*
 
-> **Note:** 4 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
+> **Note:** 5 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
 

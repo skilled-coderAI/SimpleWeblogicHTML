@@ -2,15 +2,17 @@
 
 One test (or test group) per task. The coding agent implements these in the project's test framework before the task is closed.
 
-## T01 — Record the current index page (content, links, look) as a before baseline so the restyle can be compared and nothing it offered is lost. (`t1`)
+## T01 — Produce a written summary of the existing site from the repository, so the customer's reviewer can confirm it matches the site they know (R1 asks for exploration first). (`t1`)
 
-- **Files under test**: docs/index-baseline/checklist.md (new), docs/index-baseline/desktop.png (new), docs/index-baseline/phone.png (new)
-- **Components**: c_index_page
+- **Files under test**: docs/site-survey.md (new), docs/site-inventory.md (new)
+- **Components**: c_site_survey
 
 ### Acceptance criteria (must all hold)
 
-- [ ] Open docs/index-baseline/checklist.md and see every visible link and content block of the current page listed, each with its target
-- [ ] Open the two screenshots and see the current page at desktop and phone widths
+- [ ] Open docs/site-inventory.md and check that every page route or file found in the repository has one row with its links
+- [ ] Open docs/site-survey.md and see sections for stack, behaviours, sign-in and roles, personal data (yes or no, GDPR noted), visitor volumes and hosting region
+- [ ] Open the brand guide section of docs/site-survey.md and see either the customer's answer to the brand guide or mockup question, or the recorded decision that no guide was supplied and a design direction will be proposed for approval
+- [ ] The customer's reviewer confirms in writing that the summary matches the site they know
 
 **Required automated checks:**
 
@@ -19,49 +21,52 @@ One test (or test group) per task. The coding agent implements these in the proj
 - [ ] Test passes after the task is implemented (green).
 - [ ] Test is wired into the project's standard test command.
 
-## T02 — Add the fixed English greeting 'Hi, Good Morning!' in green text to the index page, delivering R2 and R3 as the thin slice with a contrast-safe shade. (`t2`)
+## T02 — Capture a before-refresh baseline of the existing site so later checks can prove nothing regressed (the request requires every page, function and link to keep working). (`t2`)
 
-- **Files under test**: index page markup file (existing, name taken from the repository), index page stylesheet (existing, or new if none exists)
-- **Components**: c_index_page
+- **Files under test**: docs/baseline.md (new), docs/test-matrix.md (new), tests/baseline/ (new)
+- **Components**: c_regression_check
 
 ### Acceptance criteria (must all hold)
 
-- [ ] Open the index page and see the text 'Hi, Good Morning!' displayed, in green
-- [ ] Run a contrast checker on the greeting colour against its background and see a ratio of 4.5:1 or higher
-- [ ] Walk the t1 checklist and see every item still present and working
+- [ ] Open docs/baseline.md and see a screenshot, LCP, INP and CLS values for every page in the inventory
+- [ ] Open docs/test-matrix.md and see named current desktop and mobile browsers and at least three screen widths
+- [ ] Accessibility scan results are recorded per page
+
+**Required automated checks:**
+
+- [ ] Unit / integration test covering each criterion above.
+- [ ] Test fails before the task is implemented (red).
+- [ ] Test passes after the task is implemented (green).
+- [ ] Test is wired into the project's standard test command.
+
+## T03 — Create the automated regression suite that proves every surveyed page, link, function and piece of content still works, so the refresh is checked before release (success criterion: everything still works). (`t3`)
+
+- **Files under test**: tests/regression/pages.spec (new), tests/regression/links.spec (new), tests/regression/content-snapshot (new)
+- **Components**: c_regression_check
+
+### Acceptance criteria (must all hold)
+
+- [ ] Run the regression suite against the unchanged site: all tests pass
+- [ ] The suite has one test per inventory row; deleting a link from a page makes the links test fail
+- [ ] Sign-in and role checks run where the survey found sign-in, and pass on the unchanged site
 
 ### Authored scenarios
 
-#### `as1` — Greeting shows in green
+#### `as1` — Removed link fails regression suite
 
 **Given**
-- The restyled index page is deployed to staging
-- A visitor uses a desktop browser at 1280 px width
+- The regression suite passes on the unchanged site
+- The /contact page has a footer link to /privacy
 
 **When**
-- The visitor opens the index page address
+- The footer link to /privacy is deleted from the refreshed /contact template
+- The release owner runs the regression suite
 
 **Then**
-- [ ] The text 'Hi, Good Morning!' is visible at the top of the page
-- [ ] The greeting text colour is green, not the default text colour
-- [ ] The greeting text appears once
+- [ ] The links test for /contact fails and names /privacy as missing
+- [ ] The release is marked blocked by r_content_preserved
 
-> Covers R2 and R3.
-
-#### `as2` — Greeting contrast meets 4.5:1
-
-**Given**
-- The greeting colour and its page background are known
-- The site has one colour scheme, or each scheme is listed
-
-**When**
-- A contrast checker compares the greeting colour with its background in each colour scheme
-
-**Then**
-- [ ] Every ratio is 4.5:1 or higher
-- [ ] A ratio of 4.4:1 fails the check and blocks the release under r_contrast
-
-> Boundary twin at 4.5 versus 4.4.
+> Negative twin: restoring the link makes the test pass.
 
 
 **Required automated checks:**
@@ -71,51 +76,50 @@ One test (or test group) per task. The coding agent implements these in the proj
 - [ ] Test passes after the task is implemented (green).
 - [ ] Test is wired into the project's standard test command.
 
-## T03 — Restyle the index page in place with plain CSS (colours, fonts, spacing, responsive layout) consistent with the site's brand, delivering R1. (`t3`)
+## T04 — Define the refreshed visual language as named style values within the existing brand, with a design direction shown for approval (the open question on a brand guide is unanswered, so direction is proposed). (`t4`)
 
-- **Files under test**: index page stylesheet (existing), index page markup file (existing, only for layout hooks), docs/index-baseline/desktop-after.png (new), docs/index-baseline/phone-after.png (new)
-- **Components**: c_index_page
+- **Files under test**: styles/design-tokens (new, in the site's existing stylesheet format), docs/design-direction.md (new)
+- **Components**: c_design_system
 
 ### Acceptance criteria (must all hold)
 
-- [ ] Compare before and after screenshots with the customer reviewer and obtain their agreement that the page looks more stylish
-- [ ] Open the page at 1280 px and 375 px widths and see no overlapping or cut-off text
-- [ ] Walk the t1 checklist and see every item still visible and working
-- [ ] Re-run the contrast check on the greeting and see 4.5:1 or higher
+- [ ] Open docs/design-direction.md and see the sample look with the existing logo, name and brand colours kept
+- [ ] Contrast table shows every text and background pair at or above 4.5:1 for body text and 3:1 for large text
+- [ ] The customer's reviewer approves the direction in writing before t5 starts
+
+**Required automated checks:**
+
+- [ ] Unit / integration test covering each criterion above.
+- [ ] Test fails before the task is implemented (red).
+- [ ] Test passes after the task is implemented (green).
+- [ ] Test is wired into the project's standard test command.
+
+## T05 — Apply the design to the main page and the shared layout so one page shows the new look end to end on desktop and mobile (thin slice). (`t5`)
+
+- **Files under test**: Shared layout template (existing, named in survey), Home page template (existing, named in survey), styles/layout (existing or new)
+- **Components**: c_site_presentation, c_design_system
+
+### Acceptance criteria (must all hold)
+
+- [ ] Open the home page on a desktop width and a 390 px mobile width and see the new colours, typography and layout with the original logo
+- [ ] Run the regression suite: all tests pass for the home page and links in the header and footer
+- [ ] Keyboard focus is visible on every interactive element of the home page
 
 ### Authored scenarios
 
-#### `as3` — Nothing the page offered is lost
+#### `as5` — Keyboard focus and access on the home page
 
 **Given**
-- The t1 checklist lists each link and content block with its target
-- The restyled page is in staging
+- The refreshed home page is open at 1280 px width
 
 **When**
-- The reviewer selects every listed link and button on the restyled page
+- A tester presses Tab through every interactive element
 
 **Then**
-- [ ] Each item is visible
-- [ ] Each item opens the same destination as in the checklist
-- [ ] One missing item fails the check and blocks the release
+- [ ] Each element shows a visible focus indicator
+- [ ] Every control is reachable and operable by keyboard
 
-> Rule r_nothing_lost.
-
-#### `as4` — No overlap on phone, desktop or large text
-
-**Given**
-- The restyled page is in staging
-
-**When**
-- The page is opened at 375 px and 1280 px widths
-- The text size is raised to 200% at each width
-
-**Then**
-- [ ] No text overlaps other text or images
-- [ ] No text is cut off and no line is hidden
-- [ ] The greeting stays fully visible at each size
-
-> Rule r_responsive.
+> Negative twin: an element with outline removed fails r_contrast_wcag.
 
 
 **Required automated checks:**
@@ -125,48 +129,50 @@ One test (or test group) per task. The coding agent implements these in the proj
 - [ ] Test passes after the task is implemented (green).
 - [ ] Test is wired into the project's standard test command.
 
-## T04 — Confirm the publish path uses the existing sign-in and roles and writes an audit event per publish, because the production grade and staff publishing require it. (`t4`)
+## T06 — Apply the design to all remaining content pages so every surveyed content page shows the new look with content and links unchanged. (`t6`)
 
-- **Files under test**: release pipeline definition (existing, name taken from the repository), docs/release/publish-access.md (new)
-- **Components**: c_page_release, c_sign_in
+- **Files under test**: Page templates for each remaining content page (existing, named in survey), styles/pages (existing or new), Image assets (existing, replaced or new)
+- **Components**: c_site_presentation
 
 ### Acceptance criteria (must all hold)
 
-- [ ] Attempt a publish as an unauthorised user and see it refused
-- [ ] Publish as an authorised user and find an audit event with who, what and when for that publish
-- [ ] Search the repository and logs and find no secret in the page source
+- [ ] Open each content page in docs/site-inventory.md and see the new design; none keeps the old look
+- [ ] Run the regression suite: all tests pass for these pages, including content snapshot and links
+- [ ] The customer's reviewer approves the new look of these pages
 
 ### Authored scenarios
 
-#### `as5` — Unauthorised user cannot publish
+#### `as2` — Content snapshot catches changed text
 
 **Given**
-- A staff member signed in through single sign-on without a publish role
+- A content snapshot was taken from the unchanged site
+- The reviewer has not approved any content change
 
 **When**
-- The staff member starts a publish of the restyled page
+- One paragraph on /about is reworded during the refresh
+- The content snapshot test runs
 
 **Then**
-- [ ] The publish is refused with a reason shown
-- [ ] The live page version is unchanged
-- [ ] No new page version has status current
+- [ ] The test fails and shows the old and new paragraph
+- [ ] The release stays blocked until the reviewer chooses that change
 
-> Negative twin of as6.
+> Only the reviewer may lift this block.
 
-#### `as6` — Authorised publish writes an audit event
+#### `as3` — Single sign-on roles keep the same access
 
 **Given**
-- A staff member with the publish role is signed in through single sign-on
+- The survey found sign-in with roles member and admin
+- On the unchanged site, member is denied /admin and admin is allowed
 
 **When**
-- The staff member publishes to the small share of visitors
+- A tester signs in through the customer's single sign-on as member, then as admin, and opens /admin on the refreshed site
 
 **Then**
-- [ ] The new version is served to that share
-- [ ] One audit event exists with actor, action, target and occurred_at
-- [ ] The audit event cannot be edited afterwards
+- [ ] Member sees the existing access-denied behaviour in the new look
+- [ ] Admin sees /admin in the new look
+- [ ] Both results match the baseline
 
-> Main write audit case.
+> Applies only if the survey finds sign-in.
 
 
 **Required automated checks:**
@@ -176,33 +182,65 @@ One test (or test group) per task. The coding agent implements these in the proj
 - [ ] Test passes after the task is implemented (green).
 - [ ] Test is wired into the project's standard test command.
 
-## T05 — Keep the previous index page version and prove a rollback works, since the request demands a tested way back. (`t5`)
+## T07 — Apply the design to the sign-in screens and role-specific pages, only where the survey found sign-in, so the look is new while single sign-on and roles are unchanged (split from t6 as the Estimator flagged). (`t13`)
 
-- **Files under test**: release pipeline definition (existing), docs/release/rollback-rehearsal.md (new)
-- **Components**: c_page_release
+- **Files under test**: Sign-in and role page templates (existing, named in survey), styles/pages (existing)
+- **Components**: c_site_presentation
 
 ### Acceptance criteria (must all hold)
 
-- [ ] In staging publish the new page, run the rollback, and open the page to see the previous version served
-- [ ] The rehearsal record states the time taken and is under the 4 h recovery target
+- [ ] Where the survey found sign-in, sign in through the customer's single sign-on as each role and see the new design with the same access as before
+- [ ] A user without a role is still refused the pages they were refused before
+- [ ] Run the regression suite sign-in and role tests: all pass; if the survey found no sign-in, docs/site-survey.md says so and no sign-in is added
+
+**Required automated checks:**
+
+- [ ] Unit / integration test covering each criterion above.
+- [ ] Test fails before the task is implemented (red).
+- [ ] Test passes after the task is implemented (green).
+- [ ] Test is wired into the project's standard test command.
+
+## T08 — Prove the refreshed site displays correctly and keeps all content and links on the stated browsers and screen sizes (stated success criteria). (`t7`)
+
+- **Files under test**: docs/verification-report.md (new), tests/compat/ (new)
+- **Components**: c_regression_check
+
+### Acceptance criteria (must all hold)
+
+- [ ] Run the suite on every browser and screen size in docs/test-matrix.md: all pass
+- [ ] Content snapshot diff shows no removed content or links except those the customer chose to change
+- [ ] Screenshots on a 390 px width show no horizontal scrolling on any page
 
 ### Authored scenarios
 
-#### `as7` — Rollback restores previous page
+#### `as4` — Contrast below 4.5:1 blocks release
 
 **Given**
-- The new page is published in staging
-- The previous version is kept
+- Body text on /pricing is set to a grey with contrast 4.2:1 against its background
 
 **When**
-- Operations run the rollback
+- The accessibility scan runs on /pricing
 
 **Then**
-- [ ] Opening the page shows the previous version without the new greeting
-- [ ] An audit event records who returned it and when
-- [ ] The rehearsal record shows a time under 4 h
+- [ ] The scan reports an AA failure on /pricing
+- [ ] The release is blocked by r_contrast_wcag with no override available
 
-> Rule r_rollback_ready.
+> Boundary twin: 4.5:1 passes, large text at 3:1 passes.
+
+#### `as11` — Missing browser result gives a warning, not a block
+
+**Given**
+- docs/test-matrix.md lists Safari on iPhone at 390 px
+- No check result exists for it
+
+**When**
+- The release owner views the report
+
+**Then**
+- [ ] A warning names the missing combination
+- [ ] Release needs the owner's confirmation and is not blocked
+
+> Boundary twin: all combinations present shows no warning.
 
 
 **Required automated checks:**
@@ -212,46 +250,66 @@ One test (or test group) per task. The coding agent implements these in the proj
 - [ ] Test passes after the task is implemented (green).
 - [ ] Test is wired into the project's standard test command.
 
-## T06 — Add an availability check on the index page over TLS with an alert to the responsible team, to meet the 99.9% availability target. (`t6`)
+## T09 — Prove the refreshed pages meet the accessibility target WCAG 2.1 level AA that Teksplan chose (split from t7 as the Estimator flagged). (`t14`)
 
-- **Files under test**: monitoring configuration (existing, name taken from the repository)
-- **Components**: c_monitoring
+- **Files under test**: docs/verification-report.md (existing from t7)
+- **Components**: c_regression_check
 
 ### Acceptance criteria (must all hold)
 
-- [ ] Force the staging page to fail to load and see an alert reach the responsible team
-- [ ] Open the dashboard and see availability reported against 99.9%
-- [ ] Request the page over plain HTTP and see it redirected to or refused in favour of HTTPS
+- [ ] Accessibility scan shows no AA failures on any page in the inventory
+- [ ] Tab through the home page and one sign-in or key page: focus is visible and the order is logical
+- [ ] Report lists each page with its scan result next to the baseline
+
+**Required automated checks:**
+
+- [ ] Unit / integration test covering each criterion above.
+- [ ] Test fails before the task is implemented (red).
+- [ ] Test passes after the task is implemented (green).
+- [ ] Test is wired into the project's standard test command.
+
+## T10 — Prove the refresh does not slow the site, by comparing Core Web Vitals with the baseline (split from t7 as the Estimator flagged). (`t15`)
+
+- **Files under test**: docs/verification-report.md (existing from t7)
+- **Components**: c_regression_check
+
+### Acceptance criteria (must all hold)
+
+- [ ] Core Web Vitals per page are no worse than the baseline, or each difference is listed and accepted by the reviewer
+- [ ] Report shows before and after LCP, INP and CLS for every page in the inventory
+
+**Required automated checks:**
+
+- [ ] Unit / integration test covering each criterion above.
+- [ ] Test fails before the task is implemented (red).
+- [ ] Test passes after the task is implemented (green).
+- [ ] Test is wired into the project's standard test command.
+
+## T11 — Make the release repeatable with a pipeline that blocks on failing checks, a found secret or missing TLS, as the production grade requires. (`t8`)
+
+- **Files under test**: Pipeline definition file for the customer's CI (new), docs/release-procedure.md (new)
+- **Components**: c_release_pipeline
+
+### Acceptance criteria (must all hold)
+
+- [ ] Push a change that breaks a link test: the pipeline stops and nothing is deployed
+- [ ] Push a change containing a test secret: the pipeline stops; search the repository and pipeline logs for secrets: none found
+- [ ] Deploy to a version served without TLS in staging: the pipeline blocks the release
+- [ ] Deploy to a staging copy twice from the procedure with identical results
 
 ### Authored scenarios
 
-#### `as9` — Outage raises an alert
+#### `as9` — Failing check stops the pipeline
 
 **Given**
-- The availability check is active on the staging page
+- The pipeline is configured with blocking checks
 
 **When**
-- The staging page is made to fail to load for 5 minutes
+- A change that breaks a link test is pushed
 
 **Then**
-- [ ] An alert reaches the responsible team
-- [ ] The dashboard shows availability against 99.9%
-
-> Assumed: 5 minutes is the test duration, not a customer promise.
-
-#### `as10` — Plain HTTP is not served
-
-**Given**
-- The index page is live in staging
-
-**When**
-- A visitor requests the page over plain HTTP
-
-**Then**
-- [ ] The request is redirected to HTTPS or refused
-- [ ] No page content is returned over HTTP
-
-> Encryption in transit.
+- [ ] The pipeline stops before deploy
+- [ ] Nothing is deployed and the release record shows author, change and time
 
 
 **Required automated checks:**
@@ -261,50 +319,71 @@ One test (or test group) per task. The coding agent implements these in the proj
 - [ ] Test passes after the task is implemented (green).
 - [ ] Test is wired into the project's standard test command.
 
-## T07 — Confirm backups of the page content and configuration meet the 24 h recovery point and restore successfully, as the production grade requires. (`t7`)
+## T12 — Record who changed what and when for every release, rollback and setting change, because the production grade and Teksplan's baseline require an audit trail and the existing audit trail must be preserved (split from t8 as the Estimator flagged). (`t16`)
 
-- **Files under test**: docs/release/restore-test.md (new)
-- **Components**: c_page_release
+- **Files under test**: Pipeline definition file (existing from t8), docs/release-procedure.md (existing)
+- **Components**: c_release_pipeline
 
 ### Acceptance criteria (must all hold)
 
-- [ ] Restore the latest backup into staging and open the restored page to see the index page served
-- [ ] The record shows the backup age is under 24 h and the backup is encrypted at rest
+- [ ] Run a release to staging: a record lists the actor, the change and the time, and can be found by release id
+- [ ] Try to edit or delete a record: the attempt is refused
+- [ ] Where the survey found an existing audit trail, its entries are the same before and after the release
+
+**Required automated checks:**
+
+- [ ] Unit / integration test covering each criterion above.
+- [ ] Test fails before the task is implemented (red).
+- [ ] Test passes after the task is implemented (green).
+- [ ] Test is wired into the project's standard test command.
+
+## T13 — Set up uptime monitoring with an alert to a named person, because the production grade sets a 99.9% monthly availability target. (`t9`)
+
+- **Files under test**: ops/monitoring definition (new), docs/runbook-incident.md (new)
+- **Components**: c_ops_monitoring
+
+### Acceptance criteria (must all hold)
+
+- [ ] Take the staging copy offline on purpose: the named person receives an alert within 5 minutes
+- [ ] Bring it back: a recovery notice is sent and the check turns green
+- [ ] docs/runbook-incident.md names the recipient and the first three steps
+- [ ] The monthly report shows availability as a percentage next to the 99.9% target
+
+**Required automated checks:**
+
+- [ ] Unit / integration test covering each criterion above.
+- [ ] Test fails before the task is implemented (red).
+- [ ] Test passes after the task is implemented (green).
+- [ ] Test is wired into the project's standard test command.
+
+## T14 — Put daily backups in place with a stated 24 hour recovery point and show one restore working, because the production grade requires restore-checked backups. (`t10`)
+
+- **Files under test**: ops/backup definition (new), docs/runbook-restore.md (new)
+- **Components**: c_ops_monitoring
+
+### Acceptance criteria (must all hold)
+
+- [ ] List backups: one exists for each of the last 2 days
+- [ ] Restore the latest backup to a separate environment and run the regression suite: all tests pass
+- [ ] The restore test record shows the time taken against the 4 h target
+- [ ] Backup storage shows encryption at rest enabled
 
 ### Authored scenarios
 
-#### `as11` — Backup restores the page
+#### `as12` — Restore passes regression suite
 
 **Given**
-- The latest backup of page content and configuration exists
+- A backup from the last 24 hours exists
 
 **When**
-- The backup is restored into staging
+- The latest backup is restored to a separate environment
 
 **Then**
-- [ ] The restored index page loads
-- [ ] The backup age is under 24 h
-- [ ] The backup is encrypted at rest
+- [ ] The regression suite passes
+- [ ] The restore record shows time taken within the 4 h target
 
-> Recovery point from the request assumption.
+> Target of 4 h comes from task t10.
 
-
-**Required automated checks:**
-
-- [ ] Unit / integration test covering each criterion above.
-- [ ] Test fails before the task is implemented (red).
-- [ ] Test passes after the task is implemented (green).
-- [ ] Test is wired into the project's standard test command.
-
-## T08 — Write the runbook for staged release and rollback so the operations team can return to the previous page unaided. (`t8`)
-
-- **Files under test**: docs/runbooks/index-page-release.md (new)
-- **Components**: c_page_release, c_monitoring
-
-### Acceptance criteria (must all hold)
-
-- [ ] A person who did not write it follows the runbook in staging and returns the page to the previous version
-- [ ] The runbook lists who is alerted and how to confirm recovery
 
 **Required automated checks:**
 
@@ -313,49 +392,135 @@ One test (or test group) per task. The coding agent implements these in the proj
 - [ ] Test passes after the task is implemented (green).
 - [ ] Test is wired into the project's standard test command.
 
-## T09 — Release the restyled page in stages to real customers and verify the success criteria in production. (`t9`)
+## T15 — Verify and record encryption, secrets handling and GDPR handling before go-live, because Teksplan's baseline requires them and the survey may find personal data. (`t18`)
 
-- **Files under test**: docs/release/release-record.md (new)
-- **Components**: c_page_release, c_index_page, c_monitoring
+- **Files under test**: docs/security-checks.md (new), ops/monitoring definition (existing from t9)
+- **Components**: c_ops_monitoring
 
 ### Acceptance criteria (must all hold)
 
-- [ ] Open the live page over HTTPS and see the green greeting and the restyled layout
-- [ ] After the small share stage the availability check shows no failure before going to all visitors
-- [ ] On a desktop and a phone open the live page and see no overlap and every t1 checklist item working
-- [ ] Inspect the page source and see no secret and no personal data
+- [ ] Open docs/security-checks.md and see a dated pass or fail for TLS validity, encryption at rest of stored data and backups, and no secrets in code or logs
+- [ ] The TLS certificate check raises an alert to the named person when pointed at an expired test certificate
+- [ ] Where the survey found personal data, the record lists retention and access rules and the customer confirms them; where none, the record says so
+
+**Required automated checks:**
+
+- [ ] Unit / integration test covering each criterion above.
+- [ ] Test fails before the task is implemented (red).
+- [ ] Test passes after the task is implemented (green).
+- [ ] Test is wired into the project's standard test command.
+
+## T16 — Demonstrate rollback to the previous version once before go-live, as the success criteria require. (`t11`)
+
+- **Files under test**: Pipeline definition file (existing from t8), docs/rollback-demo.md (new)
+- **Components**: c_release_pipeline
+
+### Acceptance criteria (must all hold)
+
+- [ ] On staging, deploy the refreshed site, run the rollback, and see the old design and a passing regression suite
+- [ ] docs/rollback-demo.md records who ran it, when, and the time taken
+- [ ] The rollback appears as an audit record with actor and time
 
 ### Authored scenarios
 
-#### `as8` — Release blocked without rollback and runbook
+#### `as7` — Go-live refused without a demonstrated rollback
 
 **Given**
-- The rollback test record or the runbook is missing
+- The look is approved and checks pass
+- No rollback has been demonstrated for release 2.0
 
 **When**
-- A staff member tries to start the staged release
+- The release owner requests go-live
 
 **Then**
-- [ ] The release does not start
-- [ ] The reason names the missing rollback test or runbook
+- [ ] Go-live is refused with the reason r_rollback_proven
+- [ ] Only the named approver can override, with a recorded reason
 
-> Release gate; nobody may override.
+> Override case: an override without a reason is rejected.
 
-#### `as12` — Staged release then all visitors
+#### `as8` — Rollback restores the previous design
 
 **Given**
-- The new page is served to a small share of visitors
+- Release 2.0 is deployed on staging and release 1.0 is the previous release
 
 **When**
-- The team checks availability and then releases to all visitors
+- Someone other than the author runs the rollback runbook
 
 **Then**
-- [ ] The availability check shows no failure before the full release
-- [ ] All visitors see the green greeting and restyled layout
-- [ ] Going ahead without confirmation requires a recorded reason
-- [ ] The page source holds no secret and no personal data
+- [ ] Staging shows the old design with the regression suite passing
+- [ ] e_release records the rollback and e_audit_event records who and when
 
-> Rules r_staged_release and r_no_personal_data.
+> Covers the main audit-entry assertion.
+
+
+**Required automated checks:**
+
+- [ ] Unit / integration test covering each criterion above.
+- [ ] Test fails before the task is implemented (red).
+- [ ] Test passes after the task is implemented (green).
+- [ ] Test is wired into the project's standard test command.
+
+## T17 — Write the deployment and rollback runbooks so someone other than the author can release and reverse the site (split from t11 as the Estimator flagged; delivered with the release). (`t17`)
+
+- **Files under test**: docs/runbook-deploy.md (new), docs/runbook-rollback.md (new)
+- **Components**: c_release_pipeline
+
+### Acceptance criteria (must all hold)
+
+- [ ] Someone other than the author follows docs/runbook-deploy.md on staging and completes a release
+- [ ] The same person follows docs/runbook-rollback.md and returns staging to the previous version
+- [ ] Each runbook names who decides, the steps in order and how to confirm success
+
+**Required automated checks:**
+
+- [ ] Unit / integration test covering each criterion above.
+- [ ] Test fails before the task is implemented (red).
+- [ ] Test passes after the task is implemented (green).
+- [ ] Test is wired into the project's standard test command.
+
+## T18 — Release the refreshed site to the live site with a go or no-go check and confirm that sign-in, roles, audit trail and data work unchanged afterwards. (`t12`)
+
+- **Files under test**: docs/go-live-record.md (new)
+- **Components**: c_release_pipeline, c_site_presentation, c_ops_monitoring
+
+### Acceptance criteria (must all hold)
+
+- [ ] docs/go-live-record.md names who decided go and the time
+- [ ] After release, run the regression suite against the live site: all tests pass
+- [ ] Where the survey found sign-in, roles and an audit trail, sign in as each role and see the same access, and a new audit entry is recorded
+- [ ] The uptime check stays green for 24 hours after release
+
+### Authored scenarios
+
+#### `as6` — Go-live refused without reviewer approval
+
+**Given**
+- Release 2.0 has passed all blocking checks
+- The reviewer has not approved the look
+
+**When**
+- The release owner requests go-live
+
+**Then**
+- [ ] Go-live is refused with the reason r_approval_before_release
+- [ ] The release shows Blocked and nothing is deployed
+
+> Positive twin: after the reviewer approves, the release shows Approved with who and when.
+
+#### `as10` — Live check after release keeps audit trail working
+
+**Given**
+- The site is live in the refreshed look
+- The survey found an audit trail
+
+**When**
+- A tester signs in as each role and performs the main audited action
+
+**Then**
+- [ ] A new audit entry is recorded with actor, action, target and time
+- [ ] The regression suite passes against the live site
+
+> Applies only if the survey found an audit trail.
 
 
 **Required automated checks:**
@@ -368,9 +533,10 @@ One test (or test group) per task. The coding agent implements these in the proj
 ## Sources
 
 1. **[1]** WCAG 2.2 (W3C Recommendation) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-15)*
-2. **[2]** MDN Web Docs: CSS color property — [https://developer.mozilla.org/en-US/docs/Web/CSS/color](https://developer.mozilla.org/en-US/docs/Web/CSS/color) *(page opened 2026-12-15)*
-3. **[3]** MDN Web Docs: CSS layout — [https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout) *(page opened 2026-12-15)*
-4. **[4]** MDN Web Docs: Date.prototype.getHours() — [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getHours](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getHours) *(page opened 2026-12-15)*
+2. **[2]** web.dev Learn: Responsive design — [https://web.dev/learn/design](https://web.dev/learn/design) *(page opened 2026-12-15)*
+3. **[3]** MDN Web Docs: CSS — [https://developer.mozilla.org/en-US/docs/Web/CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) *(page opened 2026-12-15)*
+4. **[4]** web.dev: Core Web Vitals — [https://web.dev/articles/vitals](https://web.dev/articles/vitals) *(page opened 2026-12-15)*
+5. **[5]** W3C Design Tokens Community Group — [https://www.w3.org/community/design-tokens/](https://www.w3.org/community/design-tokens/) *(page opened 2026-12-15)*
 
-> **Note:** 4 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
+> **Note:** 5 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
 

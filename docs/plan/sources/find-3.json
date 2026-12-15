@@ -2,10 +2,10 @@
   "id": "find-3",
   "source": {
     "kind": "web",
-    "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout"
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
   },
-  "title": "MDN Web Docs: CSS layout",
-  "snippet": "Reference and tutorial for flexbox, grid and responsive layout, the plain-CSS route to a more polished index page with no new dependency. Not from a listed source; this is a learning guide, not a design standard.",
-  "retrieved_at": "2026-12-15T10:48:34.90963824Z",
-  "verified_at": "2026-12-15T10:48:34.909638285Z"
+  "title": "MDN Web Docs: CSS",
+  "snippet": "Mozilla's reference for CSS features and browser support. It helps decide which modern layout and styling features the existing site's visitors' browsers can use. Not from a listed source; check support tables for each feature before relying on it.",
+  "retrieved_at": "2026-12-15T11:26:59.726047777Z",
+  "verified_at": "2026-12-15T11:26:59.726047845Z"
 }

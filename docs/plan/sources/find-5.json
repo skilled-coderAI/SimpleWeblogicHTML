@@ -2,10 +2,10 @@
   "id": "find-5",
   "source": {
     "kind": "web",
-    "url": "https://letsencrypt.org/"
+    "url": "https://www.w3.org/community/design-tokens/"
   },
-  "title": "Let's Encrypt",
-  "snippet": "Not from a listed source: Let's Encrypt is a non-profit certificate authority that issues free TLS certificates, which covers the baseline requirement for encryption in transit (HTTPS) even for a static page. It is only needed if the chosen host does not already provide HTTPS; confirm the certificate validity period and renewal method on the site.",
-  "retrieved_at": "2026-12-15T09:31:57.205660282Z",
-  "verified_at": "2026-12-15T09:31:57.20566035Z"
+  "title": "W3C Design Tokens Community Group",
+  "snippet": "A W3C community group working on a format for sharing design decisions such as colours, type and spacing. It is relevant if the refresh should be kept consistent through a small set of named style values. It is a community group draft, not a finished standard, so treat it as optional.",
+  "retrieved_at": "2026-12-15T11:26:59.726052675Z",
+  "verified_at": "2026-12-15T11:26:59.72605274Z"
 }

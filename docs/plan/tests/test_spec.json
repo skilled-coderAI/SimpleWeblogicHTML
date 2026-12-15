@@ -1,345 +1,363 @@
 {
-  "overview": "Production grade, one existing page, no API endpoints, so contract_scenarios is empty. Ranked highest: access control and audit on publish (t4), rollback and restore (t5, t7), blocking rules (contrast, nothing lost, no overlap) and the greeting itself (t2, t3). Assumed: roles are only 'authorised' and 'unauthorised' staff, as the request names no others. The 4 h recovery target is taken from t5 and the 24 h recovery point and 99.9% availability from the request assumptions. Plain visual taste is left to the customer before/after review in t3. Monitoring set-up details and the baseline capture (t1) rest on task criteria alone.",
+  "overview": "Priorities: no regression of content, links, functions, sign-in, roles and audit trail; then reviewer approval gate, rollback proof, and WCAG contrast. Production grade. There are no API endpoints, so contract_scenarios is empty. Assumed: the site's real pages, roles and functions come from the t1 inventory; scenarios use placeholder values such as /about and /contact that the coding agent replaces with inventory rows. Assumed: sign-in scenarios apply only if the survey finds sign-in. Areas resting on task criteria alone: t1 survey content, t2 baseline capture, t4 design tokens, t9 monitoring alert timing, t10 backup listing and encryption. User journeys cover all 5 declared workflows.",
   "acceptance_scenarios": [
     {
       "id": "as1",
-      "task_id": "t2",
-      "title": "Greeting shows in green",
+      "task_id": "t3",
+      "title": "Removed link fails regression suite",
       "given": [
-        "The restyled index page is deployed to staging",
-        "A visitor uses a desktop browser at 1280 px width"
+        "The regression suite passes on the unchanged site",
+        "The /contact page has a footer link to /privacy"
       ],
       "when": [
-        "The visitor opens the index page address"
+        "The footer link to /privacy is deleted from the refreshed /contact template",
+        "The release owner runs the regression suite"
       ],
       "then": [
-        "The text 'Hi, Good Morning!' is visible at the top of the page",
-        "The greeting text colour is green, not the default text colour",
-        "The greeting text appears once"
+        "The links test for /contact fails and names /privacy as missing",
+        "The release is marked blocked by r_content_preserved"
       ],
-      "notes": "Covers R2 and R3."
+      "notes": "Negative twin: restoring the link makes the test pass."
     },
     {
       "id": "as2",
-      "task_id": "t2",
-      "title": "Greeting contrast meets 4.5:1",
+      "task_id": "t6",
+      "title": "Content snapshot catches changed text",
       "given": [
-        "The greeting colour and its page background are known",
-        "The site has one colour scheme, or each scheme is listed"
+        "A content snapshot was taken from the unchanged site",
+        "The reviewer has not approved any content change"
       ],
       "when": [
-        "A contrast checker compares the greeting colour with its background in each colour scheme"
+        "One paragraph on /about is reworded during the refresh",
+        "The content snapshot test runs"
       ],
       "then": [
-        "Every ratio is 4.5:1 or higher",
-        "A ratio of 4.4:1 fails the check and blocks the release under r_contrast"
+        "The test fails and shows the old and new paragraph",
+        "The release stays blocked until the reviewer chooses that change"
       ],
-      "notes": "Boundary twin at 4.5 versus 4.4."
+      "notes": "Only the reviewer may lift this block."
     },
     {
       "id": "as3",
-      "task_id": "t3",
-      "title": "Nothing the page offered is lost",
+      "task_id": "t6",
+      "title": "Single sign-on roles keep the same access",
       "given": [
-        "The t1 checklist lists each link and content block with its target",
-        "The restyled page is in staging"
+        "The survey found sign-in with roles member and admin",
+        "On the unchanged site, member is denied /admin and admin is allowed"
       ],
       "when": [
-        "The reviewer selects every listed link and button on the restyled page"
+        "A tester signs in through the customer's single sign-on as member, then as admin, and opens /admin on the refreshed site"
       ],
       "then": [
-        "Each item is visible",
-        "Each item opens the same destination as in the checklist",
-        "One missing item fails the check and blocks the release"
+        "Member sees the existing access-denied behaviour in the new look",
+        "Admin sees /admin in the new look",
+        "Both results match the baseline"
       ],
-      "notes": "Rule r_nothing_lost."
+      "notes": "Applies only if the survey finds sign-in."
     },
     {
       "id": "as4",
-      "task_id": "t3",
-      "title": "No overlap on phone, desktop or large text",
+      "task_id": "t7",
+      "title": "Contrast below 4.5:1 blocks release",
       "given": [
-        "The restyled page is in staging"
+        "Body text on /pricing is set to a grey with contrast 4.2:1 against its background"
       ],
       "when": [
-        "The page is opened at 375 px and 1280 px widths",
-        "The text size is raised to 200% at each width"
+        "The accessibility scan runs on /pricing"
       ],
       "then": [
-        "No text overlaps other text or images",
-        "No text is cut off and no line is hidden",
-        "The greeting stays fully visible at each size"
+        "The scan reports an AA failure on /pricing",
+        "The release is blocked by r_contrast_wcag with no override available"
       ],
-      "notes": "Rule r_responsive."
+      "notes": "Boundary twin: 4.5:1 passes, large text at 3:1 passes."
     },
     {
       "id": "as5",
-      "task_id": "t4",
-      "title": "Unauthorised user cannot publish",
+      "task_id": "t5",
+      "title": "Keyboard focus and access on the home page",
       "given": [
-        "A staff member signed in through single sign-on without a publish role"
+        "The refreshed home page is open at 1280 px width"
       ],
       "when": [
-        "The staff member starts a publish of the restyled page"
+        "A tester presses Tab through every interactive element"
       ],
       "then": [
-        "The publish is refused with a reason shown",
-        "The live page version is unchanged",
-        "No new page version has status current"
+        "Each element shows a visible focus indicator",
+        "Every control is reachable and operable by keyboard"
       ],
-      "notes": "Negative twin of as6."
+      "notes": "Negative twin: an element with outline removed fails r_contrast_wcag."
     },
     {
       "id": "as6",
-      "task_id": "t4",
-      "title": "Authorised publish writes an audit event",
+      "task_id": "t12",
+      "title": "Go-live refused without reviewer approval",
       "given": [
-        "A staff member with the publish role is signed in through single sign-on"
+        "Release 2.0 has passed all blocking checks",
+        "The reviewer has not approved the look"
       ],
       "when": [
-        "The staff member publishes to the small share of visitors"
+        "The release owner requests go-live"
       ],
       "then": [
-        "The new version is served to that share",
-        "One audit event exists with actor, action, target and occurred_at",
-        "The audit event cannot be edited afterwards"
+        "Go-live is refused with the reason r_approval_before_release",
+        "The release shows Blocked and nothing is deployed"
       ],
-      "notes": "Main write audit case."
+      "notes": "Positive twin: after the reviewer approves, the release shows Approved with who and when."
     },
     {
       "id": "as7",
-      "task_id": "t5",
-      "title": "Rollback restores previous page",
+      "task_id": "t11",
+      "title": "Go-live refused without a demonstrated rollback",
       "given": [
-        "The new page is published in staging",
-        "The previous version is kept"
+        "The look is approved and checks pass",
+        "No rollback has been demonstrated for release 2.0"
       ],
       "when": [
-        "Operations run the rollback"
+        "The release owner requests go-live"
       ],
       "then": [
-        "Opening the page shows the previous version without the new greeting",
-        "An audit event records who returned it and when",
-        "The rehearsal record shows a time under 4 h"
+        "Go-live is refused with the reason r_rollback_proven",
+        "Only the named approver can override, with a recorded reason"
       ],
-      "notes": "Rule r_rollback_ready."
+      "notes": "Override case: an override without a reason is rejected."
     },
     {
       "id": "as8",
-      "task_id": "t9",
-      "title": "Release blocked without rollback and runbook",
+      "task_id": "t11",
+      "title": "Rollback restores the previous design",
       "given": [
-        "The rollback test record or the runbook is missing"
+        "Release 2.0 is deployed on staging and release 1.0 is the previous release"
       ],
       "when": [
-        "A staff member tries to start the staged release"
+        "Someone other than the author runs the rollback runbook"
       ],
       "then": [
-        "The release does not start",
-        "The reason names the missing rollback test or runbook"
+        "Staging shows the old design with the regression suite passing",
+        "e_release records the rollback and e_audit_event records who and when"
       ],
-      "notes": "Release gate; nobody may override."
+      "notes": "Covers the main audit-entry assertion."
     },
     {
       "id": "as9",
-      "task_id": "t6",
-      "title": "Outage raises an alert",
+      "task_id": "t8",
+      "title": "Failing check stops the pipeline",
       "given": [
-        "The availability check is active on the staging page"
+        "The pipeline is configured with blocking checks"
       ],
       "when": [
-        "The staging page is made to fail to load for 5 minutes"
+        "A change that breaks a link test is pushed"
       ],
       "then": [
-        "An alert reaches the responsible team",
-        "The dashboard shows availability against 99.9%"
+        "The pipeline stops before deploy",
+        "Nothing is deployed and the release record shows author, change and time"
       ],
-      "notes": "Assumed: 5 minutes is the test duration, not a customer promise."
+      "notes": null
     },
     {
       "id": "as10",
-      "task_id": "t6",
-      "title": "Plain HTTP is not served",
+      "task_id": "t12",
+      "title": "Live check after release keeps audit trail working",
       "given": [
-        "The index page is live in staging"
+        "The site is live in the refreshed look",
+        "The survey found an audit trail"
       ],
       "when": [
-        "A visitor requests the page over plain HTTP"
+        "A tester signs in as each role and performs the main audited action"
       ],
       "then": [
-        "The request is redirected to HTTPS or refused",
-        "No page content is returned over HTTP"
+        "A new audit entry is recorded with actor, action, target and time",
+        "The regression suite passes against the live site"
       ],
-      "notes": "Encryption in transit."
+      "notes": "Applies only if the survey found an audit trail."
     },
     {
       "id": "as11",
       "task_id": "t7",
-      "title": "Backup restores the page",
+      "title": "Missing browser result gives a warning, not a block",
       "given": [
-        "The latest backup of page content and configuration exists"
+        "docs/test-matrix.md lists Safari on iPhone at 390 px",
+        "No check result exists for it"
       ],
       "when": [
-        "The backup is restored into staging"
+        "The release owner views the report"
       ],
       "then": [
-        "The restored index page loads",
-        "The backup age is under 24 h",
-        "The backup is encrypted at rest"
+        "A warning names the missing combination",
+        "Release needs the owner's confirmation and is not blocked"
       ],
-      "notes": "Recovery point from the request assumption."
+      "notes": "Boundary twin: all combinations present shows no warning."
     },
     {
       "id": "as12",
-      "task_id": "t9",
-      "title": "Staged release then all visitors",
+      "task_id": "t10",
+      "title": "Restore passes regression suite",
       "given": [
-        "The new page is served to a small share of visitors"
+        "A backup from the last 24 hours exists"
       ],
       "when": [
-        "The team checks availability and then releases to all visitors"
+        "The latest backup is restored to a separate environment"
       ],
       "then": [
-        "The availability check shows no failure before the full release",
-        "All visitors see the green greeting and restyled layout",
-        "Going ahead without confirmation requires a recorded reason",
-        "The page source holds no secret and no personal data"
+        "The regression suite passes",
+        "The restore record shows time taken within the 4 h target"
       ],
-      "notes": "Rules r_staged_release and r_no_personal_data."
+      "notes": "Target of 4 h comes from task t10."
     }
   ],
   "contract_scenarios": [],
   "edge_cases": [
     {
       "id": "ec1",
-      "area": "Greeting contrast",
-      "scenario": "The site has a dark colour scheme and the green is checked only on the light one.",
-      "expected_behavior": "The greeting is checked in each scheme and the release is blocked if any ratio is below 4.5:1.",
+      "area": "Review access",
+      "scenario": "A user who is neither reviewer nor release owner opens the preview and report screens.",
+      "expected_behavior": "Access-denied is shown with no page data, per r_review_access.",
       "severity": "high"
     },
     {
       "id": "ec2",
-      "area": "Publish access",
-      "scenario": "A user whose single sign-on session expired mid-publish submits the change.",
-      "expected_behavior": "The publish is refused, no version changes and no audit event claims success.",
+      "area": "Audit records",
+      "scenario": "A user tries to edit or delete an existing e_audit_event record.",
+      "expected_behavior": "The change is refused and the original record stays unchanged.",
       "severity": "high"
     },
     {
       "id": "ec3",
-      "area": "Rollback",
-      "scenario": "Rollback is run when only one version exists and no previous version is kept.",
-      "expected_behavior": "The rollback reports that no previous version exists and the live page is unchanged.",
+      "area": "Approval",
+      "scenario": "The release owner tries to record the reviewer's approval or override a content block.",
+      "expected_behavior": "The action is refused and logged; only the reviewer can lift it.",
       "severity": "high"
     },
     {
       "id": "ec4",
-      "area": "Layout",
-      "scenario": "A browser width of 320 px with 200% text size shows the greeting and long link labels.",
-      "expected_behavior": "No text overlaps or is cut off; text wraps onto further lines.",
+      "area": "Pages",
+      "scenario": "A page missing from the inventory, such as an orphan 404 template, is refreshed.",
+      "expected_behavior": "The regression suite flags a page without an inventory row and the release is blocked until it is added.",
       "severity": "medium"
     },
     {
       "id": "ec5",
-      "area": "Audit trail",
-      "scenario": "Someone tries to edit or delete an existing audit event for a publish.",
-      "expected_behavior": "The change is refused and the original event is unchanged.",
-      "severity": "high"
+      "area": "Layout",
+      "scenario": "The page is viewed at 320 px width with browser text zoom at 200%.",
+      "expected_behavior": "No content is cut off, no horizontal scrolling for text, and all links stay usable.",
+      "severity": "medium"
     },
     {
       "id": "ec6",
-      "area": "Greeting wording",
-      "scenario": "The page is opened at 23:30 and at 06:00 local time by visitors in different time zones.",
-      "expected_behavior": "Both see the identical text 'Hi, Good Morning!' with no name or time logic.",
-      "severity": "low"
+      "area": "Performance",
+      "scenario": "A new hero image makes the home page LCP worse than baseline (baseline 2.1 s, new 3.0 s).",
+      "expected_behavior": "A warning shows and the release owner must confirm; the release is not blocked.",
+      "severity": "medium"
     },
     {
       "id": "ec7",
-      "area": "Staged release",
-      "scenario": "The team wants to go to all visitors without confirming availability.",
-      "expected_behavior": "The release goes ahead only with a recorded reason, which appears in the release record.",
+      "area": "Images",
+      "scenario": "A replaced image has no alt text, or an old image URL is referenced externally and now returns 404.",
+      "expected_behavior": "The accessibility scan and links test fail and the release is blocked.",
       "severity": "medium"
     },
     {
       "id": "ec8",
-      "area": "Secrets",
-      "scenario": "A search of the page source and built files looks for keys, tokens and visitor details.",
-      "expected_behavior": "No secret and no personal data is found; any hit blocks the release.",
-      "severity": "high"
+      "area": "Release",
+      "scenario": "The same release is deployed twice to staging from the procedure.",
+      "expected_behavior": "Both results are identical and only one release record per release id exists.",
+      "severity": "medium"
     }
   ],
   "non_functional": [
     {
       "id": "nf1",
       "category": "performance",
-      "requirement": "The restyled index page loads as fast as users expect on desktop and phone.",
-      "measurement": "Web-vitals measurement of the live page, at the 75th percentile.",
-      "threshold": "Assumed: largest paint 2.5 s or less, interaction 200 ms or less, layout shift 0.1 or less, at the 75th percentile."
+      "requirement": "Core Web Vitals on every page are no worse than the t2 baseline.",
+      "measurement": "Compare LCP, INP and CLS per page against docs/baseline.md at the 75th percentile.",
+      "threshold": "Assumed: LCP at most 2.5 s, INP at most 200 ms, CLS at most 0.1, or no worse than baseline for each page."
     },
     {
       "id": "nf2",
       "category": "security",
-      "requirement": "Only authorised people publish; the page is served over TLS with no secrets or personal data.",
-      "measurement": "Publish attempts by authorised and unauthorised users, an HTTP request, and a source search.",
-      "threshold": "0 unauthorised publishes succeed, 100% of HTTP requests are redirected or refused, 0 secrets found in the source."
+      "requirement": "Traffic encrypted, secrets out of code, and sign-in and role access unchanged.",
+      "measurement": "Scan the repository and pipeline logs for secrets, check HTTPS only, and run the role-by-page access checks.",
+      "threshold": "0 secrets found, 100% of requests over TLS, and 0 differences in role access against baseline."
     },
     {
       "id": "nf3",
       "category": "reliability",
-      "requirement": "The previous page returns after a bad release and backups restore.",
-      "measurement": "Timed rollback rehearsal and a restore test in staging.",
-      "threshold": "Rollback in under 4 h, backup age under 24 h at restore, availability 99.9% per month (assumed in the request)."
+      "requirement": "Backups and rollback work as stated.",
+      "measurement": "Restore the latest backup to a separate environment, and time one rollback on staging.",
+      "threshold": "Recovery point 24 hours, restore within 4 h, rollback demonstrated once before go-live, availability 99.9% per month."
     },
     {
       "id": "nf4",
       "category": "observability",
-      "requirement": "An outage is detected and alerted, and publishes and rollbacks are logged.",
-      "measurement": "Forced failure in staging and a check of the audit events.",
-      "threshold": "Assumed: alert reaches the team within 5 minutes of the page failing to load; 1 audit event per publish and per rollback."
+      "requirement": "Uptime monitoring alerts a named person.",
+      "measurement": "Take staging offline on purpose and measure time to alert, then time to recovery notice.",
+      "threshold": "Alert received within 5 minutes of the outage; recovery notice sent after the check turns green."
     },
     {
       "id": "nf5",
       "category": "accessibility",
-      "requirement": "The restyled page meets WCAG 2.2 AA on contrast, text resize and layout.",
-      "measurement": "Contrast checker, 200% text size test and an automated accessibility scan.",
-      "threshold": "Contrast 4.5:1 or higher for the greeting and body text, no overlap at 200% text size, 0 serious scan violations."
+      "requirement": "All pages meet WCAG 2.1 AA as stated in the plan.",
+      "measurement": "Run the accessibility scan on every inventory page and check keyboard use and focus manually.",
+      "threshold": "0 AA failures per page; text contrast at least 4.5:1, large text and controls at least 3:1."
     }
   ],
   "user_journeys": [
     {
       "id": "uj1",
-      "workflow_ref": "w_visit",
-      "persona": "Visitor on a phone",
+      "workflow_ref": "w_confirm_summary",
+      "persona": "Reviewer",
       "steps": [
-        "Open the index page address over HTTPS",
-        "Read the green greeting at the top",
-        "Select an existing link",
-        "Rotate the phone and read the page again"
+        "Open the page and check report",
+        "Compare the list of pages, behaviours and links with the known site",
+        "Mark it as matching or note a difference",
+        "Reopen the report"
       ],
-      "success_signal": "The greeting is green and readable, the link opens the same destination as before, and no text overlaps or is cut off."
+      "success_signal": "The report shows the summary as confirmed or lists the noted differences, and e_audit_event holds who and when."
     },
     {
       "id": "uj2",
-      "workflow_ref": "w_publish",
-      "persona": "Authorised staff member",
+      "workflow_ref": "w_approve_look",
+      "persona": "Reviewer and release owner",
       "steps": [
-        "Sign in with single sign-on and start a publish",
-        "Review runs the contrast, layout and nothing-lost checks",
-        "Operations confirm the rollback test and runbook exist",
-        "Release to a small share of visitors",
-        "Confirm availability and release to all visitors"
+        "Reviewer opens the design preview and picks a page",
+        "Reviewer sees before and after at compact and expanded widths",
+        "Reviewer chooses Approve and confirms in the dialog",
+        "Release owner opens the release"
       ],
-      "success_signal": "All visitors see the new page, the version shows as current, and audit events exist for the publish."
+      "success_signal": "The release shows Approved with who and when, and the decision is in e_audit_event."
     },
     {
       "id": "uj3",
-      "workflow_ref": "w_rollback",
-      "persona": "Operations engineer",
+      "workflow_ref": "w_release_checks",
+      "persona": "Release owner",
       "steps": [
-        "Receive the alert that the page is not loading",
-        "Follow the runbook to return to the previous version",
-        "Open the page and check the availability result"
+        "Start regression and accessibility checks on the stated browsers and sizes",
+        "Read results per page in the report",
+        "Fix a failing contrast check and rerun",
+        "Confirm the remaining warnings"
       ],
-      "success_signal": "The previous page loads, the availability check passes and an audit event records who returned it and when."
+      "success_signal": "The release shows Ready for go-live after all blocking checks pass."
+    },
+    {
+      "id": "uj4",
+      "workflow_ref": "w_go_live",
+      "persona": "Release owner",
+      "steps": [
+        "Demonstrate a rollback on staging",
+        "Request go-live",
+        "Open an existing page on the live site as a visitor"
+      ],
+      "success_signal": "The live page shows the refreshed look with the same content and links, and the rollback is in e_release and e_audit_event."
+    },
+    {
+      "id": "uj5",
+      "workflow_ref": "w_visitor_use",
+      "persona": "Visitor",
+      "steps": [
+        "Open a page and use the navigation",
+        "Use an existing function",
+        "Open a sign-in page without being signed in"
+      ],
+      "success_signal": "Destinations and function results match the baseline in the new look, and the existing sign-in or access-denied behaviour applies."
     }
   ]
 }
