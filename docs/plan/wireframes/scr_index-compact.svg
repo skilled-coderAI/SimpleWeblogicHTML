@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 760" width="390" height="760" role="img" aria-label="Index page (compact) wireframe">
+  <rect x="0" y="0" width="390" height="760" rx="16" fill="#FFFBFF" stroke="#CAC4D0" stroke-width="1.5"/>
+  <rect x="1" y="1" width="388" height="34" rx="15" fill="#F4E8ED"/>
+  <line x1="1" y1="34" x2="389" y2="34" stroke="#CAC4D0" stroke-width="1"/>
+  <text x="16" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#201A19">Index page (/)</text>
+  <rect x="310" y="7" width="68" height="20" rx="10" fill="#E9CED7"/>
+  <text x="344" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#491D24">COMPACT</text>
+  <text x="16.0" y="60.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#201A19">Greeting &quot;good morning&quot; in red, centred horizontally a…</text>
+</svg>

@@ -1,0 +1,66 @@
+{
+  "pricing": {
+    "model_label": "claude-sonnet-5-5",
+    "input_usd_per_mtok": 2.0,
+    "output_usd_per_mtok": 10.0
+  },
+  "iteration_multiplier": 2.5,
+  "line_items": [
+    {
+      "task_id": "t1",
+      "task_goal": "A valid, minimal index document exists at the site root that declares its document language and character encoding and has an empty body ready for the greeting.",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    },
+    {
+      "task_id": "t2",
+      "task_goal": "The index page shows exactly the lowercase text \"good morning\" in a red that reaches at least 4.5:1 contrast on the page background, and nothing else.",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    },
+    {
+      "task_id": "t3",
+      "task_goal": "Visitors can open the site's index address over HTTPS and see the red greeting, giving the mvp baseline control of encryption in transit that the architecture requires.",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    },
+    {
+      "task_id": "t4",
+      "task_goal": "Only the customer's named authorised staff can change the published page, as the request's assumption that changes are made only by authorised staff and the architecture's change-access control require.",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    },
+    {
+      "task_id": "t5",
+      "task_goal": "A saved source copy and DEPLOY.md let the page be republished within the 1-day recovery time the architecture states, with no secrets in the page or its notes, as the request's assumption that secrets stay out of the page's content requires.",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    }
+  ],
+  "total_input_tokens": 50000,
+  "total_output_tokens": 25000,
+  "total_usd_low": 0.24499997,
+  "total_usd_mid": 0.34999996,
+  "total_usd_high": 0.55999994,
+  "total_credits_low": 24.499998,
+  "total_credits_mid": 34.999996,
+  "total_credits_high": 55.999996,
+  "notes": [
+    "Estimate covers downstream coding-agent token usage only. Excludes the planning calls, human review, infrastructure, and third-party API costs. Iteration multiplier 2.5x reflects typical edit/test/repair rounds; the low band assumes a clean first pass, the high band assumes heavy debugging."
+  ]
+}

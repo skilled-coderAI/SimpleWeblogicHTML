@@ -1,0 +1,11 @@
+{
+  "id": "find-3",
+  "source": {
+    "kind": "web",
+    "url": "https://html.spec.whatwg.org/"
+  },
+  "title": "HTML Living Standard (WHATWG)",
+  "snippet": "Not from a listed source: this is the current HTML standard and defines the document structure for a minimal index page, including document language and character encoding. It supports requirements 1 and 2, and no framework or library is needed for a single static page.",
+  "retrieved_at": "2026-12-15T09:31:57.205656845Z",
+  "verified_at": "2026-12-15T09:31:57.205656908Z"
+}

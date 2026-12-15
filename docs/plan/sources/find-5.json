@@ -1,0 +1,11 @@
+{
+  "id": "find-5",
+  "source": {
+    "kind": "web",
+    "url": "https://letsencrypt.org/"
+  },
+  "title": "Let's Encrypt",
+  "snippet": "Not from a listed source: Let's Encrypt is a non-profit certificate authority that issues free TLS certificates, which covers the baseline requirement for encryption in transit (HTTPS) even for a static page. It is only needed if the chosen host does not already provide HTTPS; confirm the certificate validity period and renewal method on the site.",
+  "retrieved_at": "2026-12-15T09:31:57.205660282Z",
+  "verified_at": "2026-12-15T09:31:57.20566035Z"
+}

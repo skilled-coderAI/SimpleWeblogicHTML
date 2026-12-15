@@ -1,0 +1,64 @@
+{
+  "threshold": 0.95,
+  "sections": [
+    {
+      "section": "problem",
+      "score": 0.96,
+      "citation_ids": [],
+      "notes": ""
+    },
+    {
+      "section": "architecture",
+      "score": 0.95,
+      "citation_ids": [
+        "find-1",
+        "find-2",
+        "find-3",
+        "find-4",
+        "find-5"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "data_model",
+      "score": 0.95,
+      "citation_ids": [
+        "find-1",
+        "find-2",
+        "find-3"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "stack",
+      "score": 0.95,
+      "citation_ids": [
+        "find-1",
+        "find-2",
+        "find-3",
+        "find-4",
+        "find-5"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "tasks",
+      "score": 0.95,
+      "citation_ids": [
+        "find-1",
+        "find-4"
+      ],
+      "notes": ""
+    },
+    {
+      "section": "risks",
+      "score": 0.96,
+      "citation_ids": [
+        "find-1",
+        "find-4",
+        "find-5"
+      ],
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "find-4",
+  "source": {
+    "kind": "web",
+    "url": "https://validator.w3.org/nu/"
+  },
+  "title": "Nu Html Checker (W3C)",
+  "snippet": "Not from a listed source: this is W3C's free online checker for HTML conformance. It gives a reviewer an independent way to confirm that the index page is valid before release, which suits the thinnest proof-of-idea page.",
+  "retrieved_at": "2026-12-15T09:31:57.205659035Z",
+  "verified_at": "2026-12-15T09:31:57.205659124Z"
+}

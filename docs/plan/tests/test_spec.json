@@ -1,0 +1,190 @@
+{
+  "overview": "Mvp grade: the tests prove one public page shows exactly 'good morning' in a readable red over HTTPS, and that only authorised staff can change it. Risk is ranked by what a visitor or reviewer would notice: wrong text, a red that fails 4.5:1 contrast, extra content, or an unauthorised change. contract_scenarios is empty because the plan declares no endpoints. Document validity, the language declaration and the secret scan rest on the t1 and t3 task criteria alone. No audit-entry scenario is written because the audit trail is deferred until before staging. Before staging, add these: an automated check of the red greeting, uptime monitoring with an alert, an audit-entry test for page changes, a repeatable deployment test, and role-based change-access tests. Assumed: 'red' is a colour with a hue within 15 degrees of pure red, because the request names no shade.",
+  "acceptance_scenarios": [
+    {
+      "id": "AS1",
+      "task_id": "t3",
+      "title": "Visitor sees the red greeting over HTTPS",
+      "given": [
+        "index.html with the red greeting is published on the static host.",
+        "A current desktop browser has an empty cache."
+      ],
+      "when": [
+        "The visitor opens the site's index address with https:// in the browser."
+      ],
+      "then": [
+        "The response status is 200 and the browser shows a valid certificate.",
+        "The page shows exactly 'good morning' with a computed text colour in the red hue range.",
+        "The browser console shows 0 errors."
+      ],
+      "notes": "Traces wf_view_greeting steps 1 to 3, R1, R2 and R3."
+    },
+    {
+      "id": "AS2",
+      "task_id": "t2",
+      "title": "Page contains the greeting and nothing else",
+      "given": [
+        "The published index page is open in a browser with the network panel recording."
+      ],
+      "when": [
+        "The reviewer reloads the page and selects all visible text."
+      ],
+      "then": [
+        "The selected text is exactly 'good morning', all lowercase with one space and no punctuation.",
+        "The network panel shows the index document as the only request, apart from a browser-default favicon request.",
+        "The page shows no image, logo, link or other visible element."
+      ],
+      "notes": "Covers the reviewer success criterion and br_greeting_text."
+    },
+    {
+      "id": "AS3",
+      "task_id": "t2",
+      "title": "Pure red on white fails the contrast rule",
+      "given": [
+        "The greeting colour is set to #FF0000 on a #FFFFFF background."
+      ],
+      "when": [
+        "The reviewer enters both colours into a contrast checker."
+      ],
+      "then": [
+        "The checker reports about 4.0:1, which is below 4.5:1, so br_greeting_red fails and t2 is not done."
+      ],
+      "notes": "Negative twin of AS4. A plain 'red' keyword gives the same failing value."
+    },
+    {
+      "id": "AS4",
+      "task_id": "t2",
+      "title": "A darker red passes the contrast rule",
+      "given": [
+        "The greeting colour is set to #D00000 on a #FFFFFF background."
+      ],
+      "when": [
+        "The reviewer enters both colours into a contrast checker."
+      ],
+      "then": [
+        "The checker reports at least 4.5:1, about 5.7:1, and the text still looks clearly red."
+      ],
+      "notes": "Boundary partner of AS3. Any shade the customer confirms must reach 4.5:1 or more."
+    },
+    {
+      "id": "AS5",
+      "task_id": "t3",
+      "title": "Unauthorised account cannot change the page",
+      "given": [
+        "A host account that is not on the customer's authorised staff list exists.",
+        "The live page shows 'good morning' in red."
+      ],
+      "when": [
+        "That account tries to upload an index.html containing 'hello'."
+      ],
+      "then": [
+        "The host refuses the upload.",
+        "The live index address still shows 'good morning' in red."
+      ],
+      "notes": "Authorisation negative case. A matching allowed upload by named staff is proven in the t3 republish criterion."
+    }
+  ],
+  "contract_scenarios": [],
+  "edge_cases": [
+    {
+      "id": "EC1",
+      "area": "Colour and theme",
+      "scenario": "A visitor whose operating system prefers a dark colour scheme opens the page.",
+      "expected_behavior": "The greeting stays red on the declared background, with contrast of at least 4.5:1, because both colours are set explicitly.",
+      "severity": "medium"
+    },
+    {
+      "id": "EC2",
+      "area": "Greeting text",
+      "scenario": "The markup or styling changes the case or spacing of the greeting, for example through a capitalising text transform or a doubled space.",
+      "expected_behavior": "The rendered text is still exactly 'good morning' in lowercase with a single space.",
+      "severity": "medium"
+    },
+    {
+      "id": "EC3",
+      "area": "Layout",
+      "scenario": "A visitor opens the page on a viewport 320 CSS pixels wide.",
+      "expected_behavior": "The whole greeting is visible in red with no horizontal scrolling.",
+      "severity": "medium"
+    },
+    {
+      "id": "EC4",
+      "area": "Zoom",
+      "scenario": "A visitor zooms the browser to 200%.",
+      "expected_behavior": "The greeting stays fully visible, readable and red, with no clipped letters.",
+      "severity": "medium"
+    },
+    {
+      "id": "EC5",
+      "area": "Address variants",
+      "scenario": "A visitor opens the root address ending in '/' and then the same address ending in '/index.html'.",
+      "expected_behavior": "Both addresses show the same red greeting over HTTPS with status 200.",
+      "severity": "low"
+    },
+    {
+      "id": "EC6",
+      "area": "Recovery",
+      "scenario": "The live index.html is deleted from the host by mistake.",
+      "expected_behavior": "Staff follow DEPLOY.md, and the identical red greeting is live again within 1 day.",
+      "severity": "medium"
+    },
+    {
+      "id": "EC7",
+      "area": "Forced colours",
+      "scenario": "A visitor uses an operating-system high-contrast or forced-colours mode.",
+      "expected_behavior": "The greeting stays readable; the system colours replacing red is an accepted user choice, not a defect.",
+      "severity": "low"
+    }
+  ],
+  "non_functional": [
+    {
+      "id": "NF1",
+      "category": "performance",
+      "requirement": "The greeting appears quickly on a fresh visit.",
+      "measurement": "Run 20 fresh loads of the https index address in a browser with mobile network throttling and record largest contentful paint.",
+      "threshold": "Assumed: largest contentful paint is at most 2.5 s at the 75th percentile, and index.html is at most 2 KB."
+    },
+    {
+      "id": "NF2",
+      "category": "security",
+      "requirement": "The page is served only over HTTPS, and only authorised staff can change it.",
+      "measurement": "Request the http:// address, check the certificate, and review the host access list against the customer's named staff.",
+      "threshold": "0 plain-HTTP responses that serve the page without a redirect to https, 0 certificate warnings, and 0 accounts with write access outside the authorised list."
+    },
+    {
+      "id": "NF3",
+      "category": "reliability",
+      "requirement": "The page can be restored from its saved source after loss.",
+      "measurement": "Delete the live file in a drill and time how long republishing via DEPLOY.md takes until the greeting is visible.",
+      "threshold": "The page shows the identical red greeting again within 24 hours, the plan's 1-day recovery time, with nothing lost from the saved source."
+    },
+    {
+      "id": "NF4",
+      "category": "observability",
+      "requirement": "Each publish is checked by hand until monitoring is added before staging.",
+      "measurement": "After each publish, open the index address 5 times and record the status code and the browser console.",
+      "threshold": "Assumed: 5 of 5 loads return status 200 with 0 console errors."
+    },
+    {
+      "id": "NF5",
+      "category": "accessibility",
+      "requirement": "The page meets WCAG 2.2 AA.",
+      "measurement": "Run an automated accessibility checker on the published page and check text contrast, resizing to 200% and the language declaration by hand.",
+      "threshold": "0 automated WCAG 2.2 AA violations, text contrast of at least 4.5:1, and the greeting fully readable at 200% zoom."
+    }
+  ],
+  "user_journeys": [
+    {
+      "id": "UJ1",
+      "workflow_ref": "wf_view_greeting",
+      "persona": "A member of the public who opens the customer's site in a phone browser",
+      "steps": [
+        "The visitor types the site's index address and the browser opens it over HTTPS.",
+        "The host returns the index page with status 200 and no console errors.",
+        "The page shows exactly 'good morning' and nothing else.",
+        "The visitor sees the greeting in a red with at least 4.5:1 contrast on the background."
+      ],
+      "success_signal": "The visitor sees 'good morning' in red on a page with a valid certificate and no other content."
+    }
+  ]
+}
