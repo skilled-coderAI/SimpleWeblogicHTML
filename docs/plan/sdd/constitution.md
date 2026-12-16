@@ -24,8 +24,8 @@ Every line of production code must be traceable to a task, every task to a plan 
 
 ## Project Identity
 
-- **Problem**: When the owner and visitors of the customer's existing website find its look dated, the business wants the site modernized, mainly by refreshing its visual design, starting from an exploration of the repository to understand what exists, so the site looks current without losing what it already does. The domain is a public or business website refresh. No regulations or external systems are named; the repository is the source of what exists.
-- **Stack**: The existing site's language and framework, taken from the repository during exploration; CSS-based styling with named style values
-- **Storage**: The site's existing storage, unchanged; daily backups with a 24 h recovery point; no new backend service added. Audit and check records (e_audit_event, e_operations_check) are kept in it, append-only
-- **Runtime target**: The customer's current hosting and region, unchanged; one region with daily backups. Monitoring: an external uptime check plus OpenTelemetry-compatible logs and metrics, alerting a named person. Backup: the existing hosting's scheduled backup facility. Deployment: the existing hosting's deployment mechanism driven by a scripted, repeatable release with versioned rollback. Task t1 confirms each facility exists and can meet 99.9% availability and RTO 4 h; if not, the customer is told and the figures or tooling are corrected
-- **Plan id**: `db252d6c-5bd8-487b-9ce4-a06e110e7268`
+- **Problem**: When the customer wants a public web presence, they want a stylish personal landing page about themselves, so visitors get a good first impression. The page replaces the existing placeholder "Hello world" page in the existing static site that is deployed to a WebLogic server's document root, and it uses placeholder content rather than the customer's own data, accounts or content. The domain is a read-only static personal website on Oracle WebLogic; no regulation is named and no personal data is collected.
+- **Stack**: HTML and CSS (static files, no framework, no build step)
+- **Storage**: None: static files in the repository, served from the existing WebLogic web application. No backend service from the list is needed.
+- **Runtime target**: The customer's existing Oracle WebLogic Server, one region, deployed manually through the WebLogic Console. The WebLogic version is not known; the plan assumes any release that already runs the existing site, and no version-specific feature is used. The document root is the existing web application with context root '/' (repo-4).
+- **Plan id**: `a6f73cf7-9d5a-42ef-8fb7-06bbee9fcc0c`

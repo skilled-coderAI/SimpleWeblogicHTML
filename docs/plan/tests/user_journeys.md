@@ -2,91 +2,79 @@
 
 Persona-driven journeys that string multiple endpoints, screens, and business rules into a single executable scenario. Each journey is implemented as one end-to-end test.
 
-## `uj1` — Reviewer
+## `uj1` — Anonymous visitor on a phone or desktop
 
-- **Workflow ref**: `w_confirm_summary`
-- **Success signal**: The report shows the summary as confirmed or lists the noted differences, and e_audit_event holds who and when.
-
-**Steps**
-
-1. Open the page and check report
-2. Compare the list of pages, behaviours and links with the known site
-3. Mark it as matching or note a difference
-4. Reopen the report
-
-**Required automated check**
-
-- [ ] End-to-end test runs the steps above and asserts: The report shows the summary as confirmed or lists the noted differences, and e_audit_event holds who and when.
-
-## `uj2` — Reviewer and release owner
-
-- **Workflow ref**: `w_approve_look`
-- **Success signal**: The release shows Approved with who and when, and the decision is in e_audit_event.
+- **Workflow ref**: `wf_visit`
+- **Success signal**: The new placeholder landing page shows with no interaction offered and no warning.
 
 **Steps**
 
-1. Reviewer opens the design preview and picks a page
-2. Reviewer sees before and after at compact and expanded widths
-3. Reviewer chooses Approve and confirms in the dialog
-4. Release owner opens the release
+1. Open the site address over https://
+2. See the hero heading and short introduction
+3. Choose the About, Highlights and Contact links in the top bar and see each section with a visible focus ring
+4. Look for a sign-in or form and find none
 
 **Required automated check**
 
-- [ ] End-to-end test runs the steps above and asserts: The release shows Approved with who and when, and the decision is in e_audit_event.
+- [ ] End-to-end test runs the steps above and asserts: The new placeholder landing page shows with no interaction offered and no warning.
 
-## `uj3` — Release owner
+## `uj2` — Administrator with WebLogic server access, and a reviewer
 
-- **Workflow ref**: `w_release_checks`
-- **Success signal**: The release shows Ready for go-live after all blocking checks pass.
+- **Workflow ref**: `wf_deploy`
+- **Success signal**: The new page shows at the same address over HTTPS and the reviewer confirms it against the success criteria.
 
 **Steps**
 
-1. Start regression and accessibility checks on the stated browsers and sizes
-2. Read results per page in the report
-3. Fix a failing contrast check and rerun
-4. Confirm the remaining warnings
+1. Confirm the baseline tag exists and WEB-INF is unchanged
+2. Install the site in the WebLogic Console following the README steps
+3. See the deployment active and logged
+4. The reviewer checks the page on a desktop and a mobile browser
 
 **Required automated check**
 
-- [ ] End-to-end test runs the steps above and asserts: The release shows Ready for go-live after all blocking checks pass.
+- [ ] End-to-end test runs the steps above and asserts: The new page shows at the same address over HTTPS and the reviewer confirms it against the success criteria.
 
-## `uj4` — Release owner
+## `uj3` — Administrator and a reviewer
 
-- **Workflow ref**: `w_go_live`
-- **Success signal**: The live page shows the refreshed look with the same content and links, and the rollback is in e_release and e_audit_event.
+- **Workflow ref**: `wf_rollback`
+- **Success signal**: 'Hello world' shows at the same address within the target time and the rehearsal is recorded in docs/runbook.md.
 
 **Steps**
 
-1. Demonstrate a rollback on staging
-2. Request go-live
-3. Open an existing page on the live site as a visitor
+1. Take the baseline-hello-world tagged files
+2. Redeploy them through the Console following the README steps
+3. Open the site address
 
 **Required automated check**
 
-- [ ] End-to-end test runs the steps above and asserts: The live page shows the refreshed look with the same content and links, and the rollback is in e_release and e_audit_event.
+- [ ] End-to-end test runs the steps above and asserts: 'Hello world' shows at the same address within the target time and the rehearsal is recorded in docs/runbook.md.
 
-## `uj5` — Visitor
+## `uj4` — Operations contact
 
-- **Workflow ref**: `w_visitor_use`
-- **Success signal**: Destinations and function results match the baseline in the new look, and the existing sign-in or access-denied behaviour applies.
+- **Workflow ref**: `wf_outage`
+- **Success signal**: The external check passes again, the alert clears and the page opens at the site address.
 
 **Steps**
 
-1. Open a page and use the navigation
-2. Use an existing function
-3. Open a sign-in page without being signed in
+1. Receive the alert with the site address and failure time
+2. Follow docs/runbook.md to check the server and the deployment status
+3. Restart the deployment, or run the rollback if the new files are the cause
 
 **Required automated check**
 
-- [ ] End-to-end test runs the steps above and asserts: Destinations and function results match the baseline in the new look, and the existing sign-in or access-denied behaviour applies.
+- [ ] End-to-end test runs the steps above and asserts: The external check passes again, the alert clears and the page opens at the site address.
 
 ## Sources
 
-1. **[1]** WCAG 2.2 (W3C Recommendation) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-15)*
-2. **[2]** web.dev Learn: Responsive design — [https://web.dev/learn/design](https://web.dev/learn/design) *(page opened 2026-12-15)*
-3. **[3]** MDN Web Docs: CSS — [https://developer.mozilla.org/en-US/docs/Web/CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) *(page opened 2026-12-15)*
-4. **[4]** web.dev: Core Web Vitals — [https://web.dev/articles/vitals](https://web.dev/articles/vitals) *(page opened 2026-12-15)*
-5. **[5]** W3C Design Tokens Community Group — [https://www.w3.org/community/design-tokens/](https://www.w3.org/community/design-tokens/) *(page opened 2026-12-15)*
+1. **[1]** README.md — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/README.md#L1-L30](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/README.md#L1-L30)
+2. **[2]** index.html — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/index.html#L1-L6](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/index.html#L1-L6)
+3. **[3]** WEB-INF/web.xml — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/web.xml#L1-L7](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/web.xml#L1-L7)
+4. **[4]** WEB-INF/weblogic.xml — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/weblogic.xml#L1-L4](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/weblogic.xml#L1-L4)
+5. **[5]** Oracle WebLogic Server documentation — [https://docs.oracle.com/en/middleware/standalone/weblogic-server/](https://docs.oracle.com/en/middleware/standalone/weblogic-server/) *(page opened 2026-12-16)*
+6. **[6]** MDN Web Docs: HTML and CSS — [https://developer.mozilla.org/en-US/docs/Learn_web_development](https://developer.mozilla.org/en-US/docs/Learn_web_development) *(page opened 2026-12-16)*
+7. **[7]** W3C Web Content Accessibility Guidelines (WCAG) 2.2 — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-16)*
+8. **[8]** OWASP Secure Headers Project — [https://owasp.org/www-project-secure-headers/](https://owasp.org/www-project-secure-headers/) *(page opened 2026-12-16)*
+9. **[9]** web.dev Learn Performance — [https://web.dev/learn/performance](https://web.dev/learn/performance) *(page opened 2026-12-16)*
 
 > **Note:** 5 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
 

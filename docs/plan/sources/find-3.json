@@ -2,10 +2,10 @@
   "id": "find-3",
   "source": {
     "kind": "web",
-    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+    "url": "https://www.w3.org/TR/WCAG22/"
   },
-  "title": "MDN Web Docs: CSS",
-  "snippet": "Mozilla's reference for CSS features and browser support. It helps decide which modern layout and styling features the existing site's visitors' browsers can use. Not from a listed source; check support tables for each feature before relying on it.",
-  "retrieved_at": "2026-12-15T11:26:59.726047777Z",
-  "verified_at": "2026-12-15T11:26:59.726047845Z"
+  "title": "W3C Web Content Accessibility Guidelines (WCAG) 2.2",
+  "snippet": "The W3C Recommendation for accessible web content, covering colour contrast, text size and keyboard use. It gives a checkable standard for 'stylish' that still reads well for all visitors. No regulation is named in the request, so it is applied as good practice rather than a legal duty.",
+  "retrieved_at": "2026-12-16T04:30:21.510598677Z",
+  "verified_at": "2026-12-16T04:30:21.510598726Z"
 }

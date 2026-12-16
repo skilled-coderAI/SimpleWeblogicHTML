@@ -1,0 +1,14 @@
+{
+  "id": "repo-3",
+  "source": {
+    "kind": "repo",
+    "url": "https://github.com/cmoanz/SimpleWeblogicHTML",
+    "path": "WEB-INF/web.xml",
+    "start": 1,
+    "end": 7,
+    "commit": "08a3f6287947b4daa2b73d75d74de60364031576"
+  },
+  "title": "WEB-INF/web.xml",
+  "snippet": "1: <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n2: <web-app xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://java.sun.com/xml/ns/javaee\" xmlns:web=\"http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd\" xsi:schemaLocation=\"http://java.sun.com/xml/ns/javaee http://java.sun.com\n3:  <display-name>Portal</display-name>\n4:  <welcome-file-list>\n5:   <welcome-file>index.html</welcome-file>\n6:  <…",
+  "retrieved_at": "2026-12-16T04:30:03.933581115Z"
+}

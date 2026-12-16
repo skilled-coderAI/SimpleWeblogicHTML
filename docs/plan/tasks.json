@@ -2,57 +2,49 @@
   {
     "id": "t1",
     "order": 1,
-    "goal": "Produce a written summary of the existing site from the repository, so the customer's reviewer can confirm it matches the site they know (R1 asks for exploration first).",
+    "goal": "Capture the current 'Hello world' version as a tagged baseline so every later change has a proven way back (required by R6 production-grade rollback and R5 keep-deployment).",
     "component_refs": [
-      "c_site_survey"
+      "c_weblogic_deployment"
     ],
     "inputs": [
-      "Access to the customer's repository",
-      "Request requirements R1 to R3"
+      "Repository cmoanz/SimpleWeblogicHTML at commit 08a3f62 with index.html, README.md, WEB-INF/web.xml, WEB-INF/weblogic.xml"
     ],
     "outputs": [
-      "docs/site-survey.md listing stack, pages, content, links, main behaviours, sign-in and roles, personal data, visitor volumes and hosting",
-      "Page and link inventory in docs/site-inventory.md, one row per page and link"
+      "A repository tag named baseline-hello-world on the current commit",
+      "A recorded copy of the WEB-INF/web.xml and WEB-INF/weblogic.xml contents (context root '/') for later comparison; the files are only read, not changed"
     ],
-    "files_touched": [
-      "docs/site-survey.md (new)",
-      "docs/site-inventory.md (new)"
-    ],
+    "files_touched": [],
     "acceptance_criteria": [
-      "Open docs/site-inventory.md and check that every page route or file found in the repository has one row with its links",
-      "Open docs/site-survey.md and see sections for stack, behaviours, sign-in and roles, personal data (yes or no, GDPR noted), visitor volumes and hosting region",
-      "Open the brand guide section of docs/site-survey.md and see either the customer's answer to the brand guide or mockup question, or the recorded decision that no guide was supplied and a design direction will be proposed for approval",
-      "The customer's reviewer confirms in writing that the summary matches the site they know"
+      "List the repository tags and see baseline-hello-world pointing at the commit whose index.html contains only 'Hello world'",
+      "Check out the tag and confirm WEB-INF/weblogic.xml still shows context-root '/'"
     ],
-    "complexity": "m",
+    "complexity": "s",
     "depends_on": []
   },
   {
     "id": "t2",
     "order": 2,
-    "goal": "Capture a before-refresh baseline of the existing site so later checks can prove nothing regressed (the request requires every page, function and link to keep working).",
+    "goal": "Replace the 'Hello world' page with a responsive personal landing page of placeholder content so visitors see a landing page about the customer (R2, R3, R4).",
     "component_refs": [
-      "c_regression_check"
+      "c_landing_page"
     ],
     "inputs": [
-      "docs/site-inventory.md from t1",
-      "A running copy of the current site"
+      "Tag baseline-hello-world from t1",
+      "Existing index.html"
     ],
     "outputs": [
-      "Baseline record docs/baseline.md with a screenshot per page, Core Web Vitals per page, and an accessibility scan result",
-      "Stated browser and screen-size list in docs/test-matrix.md"
+      "Updated index.html with a heading with placeholder name, a short introduction, and about, highlights and contact-info sections in plain text, all placeholder, linking to css/styles.css",
+      "No forms, scripts, cookies, analytics or sign-in"
     ],
     "files_touched": [
-      "docs/baseline.md (new)",
-      "docs/test-matrix.md (new)",
-      "tests/baseline/ (new)"
+      "index.html"
     ],
     "acceptance_criteria": [
-      "Open docs/baseline.md and see a screenshot, LCP, INP and CLS values for every page in the inventory",
-      "Open docs/test-matrix.md and see named current desktop and mobile browsers and at least three screen widths",
-      "Accessibility scan results are recorded per page"
+      "Open index.html in a browser and see a placeholder name heading and a short introduction instead of 'Hello world'",
+      "Search index.html for form, input, script and external links to customer accounts and find none",
+      "Read every text on the page and confirm each is clearly placeholder wording"
     ],
-    "complexity": "m",
+    "complexity": "s",
     "depends_on": [
       "t1"
     ]
@@ -60,30 +52,26 @@
   {
     "id": "t3",
     "order": 3,
-    "goal": "Create the automated regression suite that proves every surveyed page, link, function and piece of content still works, so the refresh is checked before release (success criterion: everything still works).",
+    "goal": "Give the page a deliberate, consistent and accessible look with layout, colour palette and typography for desktop and mobile (R1).",
     "component_refs": [
-      "c_regression_check"
+      "c_site_styles"
     ],
     "inputs": [
-      "docs/site-inventory.md",
-      "docs/test-matrix.md",
-      "Existing site running locally"
+      "Updated index.html from t2"
     ],
     "outputs": [
-      "Automated tests covering each inventory page, link, content presence and main behaviour",
-      "Content snapshot of text and links before the refresh"
+      "New stylesheet css/styles.css with responsive layout, palette and typography, linked from index.html"
     ],
     "files_touched": [
-      "tests/regression/pages.spec (new)",
-      "tests/regression/links.spec (new)",
-      "tests/regression/content-snapshot (new)"
+      "css/styles.css (new)",
+      "index.html"
     ],
     "acceptance_criteria": [
-      "Run the regression suite against the unchanged site: all tests pass",
-      "The suite has one test per inventory row; deleting a link from a page makes the links test fail",
-      "Sign-in and role checks run where the survey found sign-in, and pass on the unchanged site"
+      "Open the page on a desktop browser and see a consistent layout, colours and fonts across all sections, not unstyled text",
+      "Narrow the window to phone width (or open on a phone) and see the text sections reflow with no horizontal scrolling",
+      "Check body text and heading contrast with a contrast checker and see at least 4.5:1 for normal text (WCAG 2.2 AA)"
     ],
-    "complexity": "m",
+    "complexity": "s",
     "depends_on": [
       "t2"
     ]
@@ -91,91 +79,85 @@
   {
     "id": "t4",
     "order": 4,
-    "goal": "Define the refreshed visual language as named style values within the existing brand, with a design direction shown for approval (the open question on a brand guide is unanswered, so direction is proposed).",
+    "goal": "Add lightweight placeholder images so the page looks finished without using any of the customer's own content (R1, R3).",
     "component_refs": [
-      "c_design_system"
+      "c_placeholder_images",
+      "c_landing_page"
     ],
     "inputs": [
-      "docs/site-survey.md",
-      "Existing logo, name and brand colours from the repository",
-      "Answer to the brand guide question, if any"
+      "index.html from t3 and css/styles.css"
     ],
     "outputs": [
-      "Named style values for colour, typography, spacing, layout and imagery in the site's stylesheet area",
-      "docs/design-direction.md with a sample of the new look for approval",
-      "Contrast table showing WCAG AA pass for each colour pair"
+      "New placeholder image files in images/ (a portrait placeholder and one banner placeholder), each under 200 KB",
+      "index.html referencing them with descriptive alt text, with image sizing rules added to css/styles.css"
     ],
     "files_touched": [
-      "styles/design-tokens (new, in the site's existing stylesheet format)",
-      "docs/design-direction.md (new)"
+      "images/portrait-placeholder.jpg (new)",
+      "images/banner-placeholder.jpg (new)",
+      "index.html",
+      "css/styles.css"
     ],
     "acceptance_criteria": [
-      "Open docs/design-direction.md and see the sample look with the existing logo, name and brand colours kept",
-      "Contrast table shows every text and background pair at or above 4.5:1 for body text and 3:1 for large text",
-      "The customer's reviewer approves the direction in writing before t5 starts"
+      "Open the page and see both images displayed and none broken",
+      "Check file sizes in images/ and see each under 200 KB",
+      "Confirm every img tag has non-empty alt text and the images are generic placeholders, not photos of the customer",
+      "Narrow the window to phone width and see both images scale down within the screen with no horizontal scrolling"
     ],
-    "complexity": "m",
+    "complexity": "s",
     "depends_on": [
-      "t1"
+      "t3"
     ]
   },
   {
     "id": "t5",
     "order": 5,
-    "goal": "Apply the design to the main page and the shared layout so one page shows the new look end to end on desktop and mobile (thin slice).",
+    "goal": "Write the rollout and rollback procedure and the backup statement with its recovery point, because production grade requires a documented way to deploy, return to 'Hello world' and recover the site files (R5, R6).",
     "component_refs": [
-      "c_site_presentation",
-      "c_design_system"
+      "c_weblogic_deployment"
     ],
     "inputs": [
-      "Approved style values from t4",
-      "Shared layout files listed in docs/site-inventory.md",
-      "Regression suite from t3"
+      "Tag baseline-hello-world from t1",
+      "Finished site files from t4",
+      "README.md deployment steps 1-6"
     ],
     "outputs": [
-      "Refreshed shared layout, header, footer and the home page",
-      "Responsive rules for desktop and mobile"
+      "New docs/rollout-rollback.md covering deploy through the WebLogic Console, the manual page check list, rollback to the tag, and the backup statement (the repository is the backup; RPO: last committed version; RTO: 1 hour assumed)"
     ],
     "files_touched": [
-      "Shared layout template (existing, named in survey)",
-      "Home page template (existing, named in survey)",
-      "styles/layout (existing or new)"
+      "docs/rollout-rollback.md (new)",
+      "README.md"
     ],
     "acceptance_criteria": [
-      "Open the home page on a desktop width and a 390 px mobile width and see the new colours, typography and layout with the original logo",
-      "Run the regression suite: all tests pass for the home page and links in the header and footer",
-      "Keyboard focus is visible on every interactive element of the home page"
+      "Read docs/rollout-rollback.md and find numbered sections for rollout, manual page check, rollback to baseline-hello-world, and backup with the stated recovery point (last committed version)",
+      "Read README.md and see a link to docs/rollout-rollback.md, with the existing deployment steps unchanged"
     ],
-    "complexity": "m",
+    "complexity": "s",
     "depends_on": [
-      "t3",
       "t4"
     ]
   },
   {
     "id": "t6",
     "order": 6,
-    "goal": "Apply the design to all remaining content pages so every surveyed content page shows the new look with content and links unchanged.",
+    "goal": "Write the short runbook and rehearse the way back to 'Hello world', because production grade requires proof that the previous version can be restored (R5, R6).",
     "component_refs": [
-      "c_site_presentation"
+      "c_weblogic_deployment"
     ],
     "inputs": [
-      "Refreshed layout from t5",
-      "docs/site-inventory.md"
+      "docs/rollout-rollback.md from t5",
+      "Tag baseline-hello-world from t1"
     ],
     "outputs": [
-      "Every remaining content page in the inventory refreshed",
-      "Refreshed imagery within the brand"
+      "New docs/runbook.md covering deploy, rollback, restore from repository, who deployed (repository history and WebLogic logs as audit trail), no secrets in site files, administrators using the customer's existing server sign-in",
+      "Rehearsal record (date and result) in docs/runbook.md"
     ],
     "files_touched": [
-      "Page templates for each remaining content page (existing, named in survey)",
-      "styles/pages (existing or new)",
-      "Image assets (existing, replaced or new)"
+      "docs/runbook.md (new)"
     ],
     "acceptance_criteria": [
-      "Open each content page in docs/site-inventory.md and see the new design; none keeps the old look",
-      "Run the regression suite: all tests pass for these pages, including content snapshot and links",
-      "The customer's reviewer approves the new look of these pages"
+      "Read docs/runbook.md and find sections for deploy, rollback, restore, audit trail and administrator access",
+      "Rehearse: deploy the new site, then redeploy the baseline-hello-world version through the Console, and see 'Hello world' served at the same address; the rehearsal date and result are noted in the document",
+      "After redeploying the new version, confirm the site starts and WEB-INF/web.xml and WEB-INF/weblogic.xml are byte-identical to the tag"
     ],
     "complexity": "m",
     "depends_on": [
@@ -183,28 +165,26 @@
     ]
   },
   {
-    "id": "t13",
+    "id": "t7",
     "order": 7,
-    "goal": "Apply the design to the sign-in screens and role-specific pages, only where the survey found sign-in, so the look is new while single sign-on and roles are unchanged (split from t6 as the Estimator flagged).",
+    "goal": "Set up an HTTP availability check with an alert to the operations contact, because production grade requires monitoring that alerts when the page stops responding (R6).",
     "component_refs": [
-      "c_site_presentation"
+      "c_availability_monitor"
     ],
     "inputs": [
-      "Refreshed layout from t5 and pages from t6",
-      "Sign-in and roles section of docs/site-survey.md"
+      "Deployed new site from t6",
+      "The customer's existing monitoring tool and operations contact"
     ],
     "outputs": [
-      "Refreshed sign-in screens and role-specific pages",
-      "A recorded note that the site has no sign-in, if the survey found none"
+      "An external HTTP check of the site address with an alert to the operations contact",
+      "New docs/monitoring.md stating the alert contact, check interval and verification steps"
     ],
     "files_touched": [
-      "Sign-in and role page templates (existing, named in survey)",
-      "styles/pages (existing)"
+      "docs/monitoring.md (new)"
     ],
     "acceptance_criteria": [
-      "Where the survey found sign-in, sign in through the customer's single sign-on as each role and see the new design with the same access as before",
-      "A user without a role is still refused the pages they were refused before",
-      "Run the regression suite sign-in and role tests: all pass; if the survey found no sign-in, docs/site-survey.md says so and no sign-in is added"
+      "Stop or block the page temporarily (or point the check at a missing path) and see an alert reach the operations contact within the stated interval",
+      "Read docs/monitoring.md and find the alert contact, check interval and verification steps"
     ],
     "complexity": "s",
     "depends_on": [
@@ -212,344 +192,67 @@
     ]
   },
   {
-    "id": "t7",
-    "order": 8,
-    "goal": "Prove the refreshed site displays correctly and keeps all content and links on the stated browsers and screen sizes (stated success criteria).",
-    "component_refs": [
-      "c_regression_check"
-    ],
-    "inputs": [
-      "Refreshed site from t6 and t13",
-      "docs/test-matrix.md",
-      "Content snapshot from t3"
-    ],
-    "outputs": [
-      "Compatibility tests in tests/compat/",
-      "docs/verification-report.md section on display and content",
-      "Fixes to any failing page"
-    ],
-    "files_touched": [
-      "docs/verification-report.md (new)",
-      "tests/compat/ (new)"
-    ],
-    "acceptance_criteria": [
-      "Run the suite on every browser and screen size in docs/test-matrix.md: all pass",
-      "Content snapshot diff shows no removed content or links except those the customer chose to change",
-      "Screenshots on a 390 px width show no horizontal scrolling on any page"
-    ],
-    "complexity": "m",
-    "depends_on": [
-      "t13"
-    ]
-  },
-  {
-    "id": "t14",
-    "order": 9,
-    "goal": "Prove the refreshed pages meet the accessibility target WCAG 2.1 level AA that Teksplan chose (split from t7 as the Estimator flagged).",
-    "component_refs": [
-      "c_regression_check"
-    ],
-    "inputs": [
-      "Refreshed site from t7",
-      "Accessibility baseline in docs/baseline.md"
-    ],
-    "outputs": [
-      "Accessibility section of docs/verification-report.md",
-      "Fixes to any failing page"
-    ],
-    "files_touched": [
-      "docs/verification-report.md (existing from t7)"
-    ],
-    "acceptance_criteria": [
-      "Accessibility scan shows no AA failures on any page in the inventory",
-      "Tab through the home page and one sign-in or key page: focus is visible and the order is logical",
-      "Report lists each page with its scan result next to the baseline"
-    ],
-    "complexity": "s",
-    "depends_on": [
-      "t7"
-    ]
-  },
-  {
-    "id": "t15",
-    "order": 10,
-    "goal": "Prove the refresh does not slow the site, by comparing Core Web Vitals with the baseline (split from t7 as the Estimator flagged).",
-    "component_refs": [
-      "c_regression_check"
-    ],
-    "inputs": [
-      "Refreshed site from t7",
-      "LCP, INP and CLS values in docs/baseline.md"
-    ],
-    "outputs": [
-      "Speed section of docs/verification-report.md",
-      "Fixes to fonts or images that slow a page"
-    ],
-    "files_touched": [
-      "docs/verification-report.md (existing from t7)"
-    ],
-    "acceptance_criteria": [
-      "Core Web Vitals per page are no worse than the baseline, or each difference is listed and accepted by the reviewer",
-      "Report shows before and after LCP, INP and CLS for every page in the inventory"
-    ],
-    "complexity": "s",
-    "depends_on": [
-      "t7"
-    ]
-  },
-  {
     "id": "t8",
-    "order": 11,
-    "goal": "Make the release repeatable with a pipeline that blocks on failing checks, a found secret or missing TLS, as the production grade requires.",
+    "order": 8,
+    "goal": "Confirm encryption in transit, the security headers and the availability target, and record them with the alert response in the runbook, because production grade requires HTTPS and a stated availability target (R6).",
     "component_refs": [
-      "c_release_pipeline"
+      "c_availability_monitor",
+      "c_weblogic_deployment"
     ],
     "inputs": [
-      "Regression suite from t3",
-      "Customer's hosting and secrets manager named in docs/site-survey.md"
+      "docs/monitoring.md from t7",
+      "docs/runbook.md from t6"
     ],
     "outputs": [
-      "Release pipeline running regression tests before deploy",
-      "Secrets read from the customer's secrets manager",
-      "docs/release-procedure.md"
+      "docs/monitoring.md stating the availability target (the existing WebLogic server's) and the outcome of the HTTPS and security-header check (to be confirmed with the customer)",
+      "An alert-response section in docs/runbook.md linking to docs/monitoring.md"
     ],
     "files_touched": [
-      "Pipeline definition file for the customer's CI (new)",
-      "docs/release-procedure.md (new)"
+      "docs/monitoring.md",
+      "docs/runbook.md"
     ],
     "acceptance_criteria": [
-      "Push a change that breaks a link test: the pipeline stops and nothing is deployed",
-      "Push a change containing a test secret: the pipeline stops; search the repository and pipeline logs for secrets: none found",
-      "Deploy to a version served without TLS in staging: the pipeline blocks the release",
-      "Deploy to a staging copy twice from the procedure with identical results"
-    ],
-    "complexity": "m",
-    "depends_on": [
-      "t3"
-    ]
-  },
-  {
-    "id": "t16",
-    "order": 12,
-    "goal": "Record who changed what and when for every release, rollback and setting change, because the production grade and Teksplan's baseline require an audit trail and the existing audit trail must be preserved (split from t8 as the Estimator flagged).",
-    "component_refs": [
-      "c_release_pipeline"
-    ],
-    "inputs": [
-      "Pipeline from t8",
-      "The site's existing storage named in docs/site-survey.md"
-    ],
-    "outputs": [
-      "Append-only e_audit_event records for each release, rollback and setting change",
-      "Retention of 7 years stated in docs/release-procedure.md"
-    ],
-    "files_touched": [
-      "Pipeline definition file (existing from t8)",
-      "docs/release-procedure.md (existing)"
-    ],
-    "acceptance_criteria": [
-      "Run a release to staging: a record lists the actor, the change and the time, and can be found by release id",
-      "Try to edit or delete a record: the attempt is refused",
-      "Where the survey found an existing audit trail, its entries are the same before and after the release"
+      "Open the site address in a browser and see https:// with a valid certificate and no warning",
+      "Inspect the response headers and see recorded which of the OWASP secure headers are present and who sets them",
+      "Read docs/monitoring.md and find the availability target, and see it linked from docs/runbook.md alert-response section"
     ],
     "complexity": "s",
     "depends_on": [
-      "t8"
+      "t7"
     ]
   },
   {
     "id": "t9",
-    "order": 13,
-    "goal": "Set up uptime monitoring with an alert to a named person, because the production grade sets a 99.9% monthly availability target.",
+    "order": 9,
+    "goal": "Release the finished site through the existing WebLogic Console steps and run the final manual check against every success criterion (R1-R6).",
     "component_refs": [
-      "c_ops_monitoring"
+      "c_landing_page",
+      "c_site_styles",
+      "c_placeholder_images",
+      "c_weblogic_deployment",
+      "c_availability_monitor"
     ],
     "inputs": [
-      "Live site address and hosting from the survey",
-      "Name and contact of the alert recipient from the customer"
+      "Runbook from t6, rollout document from t5 and monitoring from t8",
+      "Final index.html, css/styles.css, images/"
     ],
     "outputs": [
-      "Uptime check every minute on the home page and one sign-in or key page",
-      "Alert route to the named person",
-      "Monthly availability report against 99.9%",
-      "Logs and metrics in an OpenTelemetry-compatible form where the hosting allows"
+      "Live site at the same address as before",
+      "Short sign-off checklist in docs/runbook.md recording each check result"
     ],
     "files_touched": [
-      "ops/monitoring definition (new)",
-      "docs/runbook-incident.md (new)"
+      "docs/runbook.md"
     ],
     "acceptance_criteria": [
-      "Take the staging copy offline on purpose: the named person receives an alert within 5 minutes",
-      "Bring it back: a recovery notice is sent and the check turns green",
-      "docs/runbook-incident.md names the recipient and the first three steps",
-      "The monthly report shows availability as a percentage next to the 99.9% target"
-    ],
-    "complexity": "m",
-    "depends_on": [
-      "t8"
-    ]
-  },
-  {
-    "id": "t10",
-    "order": 14,
-    "goal": "Put daily backups in place with a stated 24 hour recovery point and show one restore working, because the production grade requires restore-checked backups.",
-    "component_refs": [
-      "c_ops_monitoring"
-    ],
-    "inputs": [
-      "Hosting and content locations from docs/site-survey.md",
-      "Customer confirmation of the 24 h recovery point"
-    ],
-    "outputs": [
-      "Daily backup of site files, content and audit records, encrypted at rest",
-      "docs/runbook-restore.md with the stated RPO 24 h and RTO 4 h",
-      "Restore test record"
-    ],
-    "files_touched": [
-      "ops/backup definition (new)",
-      "docs/runbook-restore.md (new)"
-    ],
-    "acceptance_criteria": [
-      "List backups: one exists for each of the last 2 days",
-      "Restore the latest backup to a separate environment and run the regression suite: all tests pass",
-      "The restore test record shows the time taken against the 4 h target",
-      "Backup storage shows encryption at rest enabled"
-    ],
-    "complexity": "m",
-    "depends_on": [
-      "t8"
-    ]
-  },
-  {
-    "id": "t18",
-    "order": 15,
-    "goal": "Verify and record encryption, secrets handling and GDPR handling before go-live, because Teksplan's baseline requires them and the survey may find personal data.",
-    "component_refs": [
-      "c_ops_monitoring"
-    ],
-    "inputs": [
-      "Personal-data finding in docs/site-survey.md",
-      "Monitoring from t9 and backups from t10",
-      "Pipeline secrets handling from t8"
-    ],
-    "outputs": [
-      "e_operations_check records for TLS validity, encryption at rest, secrets and GDPR handling",
-      "docs/security-checks.md summarising the results"
-    ],
-    "files_touched": [
-      "docs/security-checks.md (new)",
-      "ops/monitoring definition (existing from t9)"
-    ],
-    "acceptance_criteria": [
-      "Open docs/security-checks.md and see a dated pass or fail for TLS validity, encryption at rest of stored data and backups, and no secrets in code or logs",
-      "The TLS certificate check raises an alert to the named person when pointed at an expired test certificate",
-      "Where the survey found personal data, the record lists retention and access rules and the customer confirms them; where none, the record says so"
-    ],
-    "complexity": "m",
-    "depends_on": [
-      "t9",
-      "t10",
-      "t16"
-    ]
-  },
-  {
-    "id": "t11",
-    "order": 16,
-    "goal": "Demonstrate rollback to the previous version once before go-live, as the success criteria require.",
-    "component_refs": [
-      "c_release_pipeline"
-    ],
-    "inputs": [
-      "Pipeline from t8",
-      "Refreshed site verified in t7, t14 and t15",
-      "Monitoring from t9 and backups from t10"
-    ],
-    "outputs": [
-      "Rollback step in the pipeline",
-      "docs/rollback-demo.md with the rollback demonstration record"
-    ],
-    "files_touched": [
-      "Pipeline definition file (existing from t8)",
-      "docs/rollback-demo.md (new)"
-    ],
-    "acceptance_criteria": [
-      "On staging, deploy the refreshed site, run the rollback, and see the old design and a passing regression suite",
-      "docs/rollback-demo.md records who ran it, when, and the time taken",
-      "The rollback appears as an audit record with actor and time"
-    ],
-    "complexity": "m",
-    "depends_on": [
-      "t7",
-      "t14",
-      "t15",
-      "t9",
-      "t10",
-      "t16"
-    ]
-  },
-  {
-    "id": "t17",
-    "order": 17,
-    "goal": "Write the deployment and rollback runbooks so someone other than the author can release and reverse the site (split from t11 as the Estimator flagged; delivered with the release).",
-    "component_refs": [
-      "c_release_pipeline"
-    ],
-    "inputs": [
-      "Pipeline and rollback step from t11",
-      "docs/release-procedure.md",
-      "docs/runbook-incident.md from t9"
-    ],
-    "outputs": [
-      "docs/runbook-deploy.md",
-      "docs/runbook-rollback.md"
-    ],
-    "files_touched": [
-      "docs/runbook-deploy.md (new)",
-      "docs/runbook-rollback.md (new)"
-    ],
-    "acceptance_criteria": [
-      "Someone other than the author follows docs/runbook-deploy.md on staging and completes a release",
-      "The same person follows docs/runbook-rollback.md and returns staging to the previous version",
-      "Each runbook names who decides, the steps in order and how to confirm success"
+      "Deploy following README steps in the WebLogic Console and see the new landing page at the same address, not 'Hello world'",
+      "A person opens the page in a current desktop browser and a current mobile browser and sees correct layout in both",
+      "Confirm the page has no sign-in, forms or other interaction and all text and images are placeholders",
+      "Confirm WEB-INF folder is unchanged in the repository and the deployment starts without errors in the WebLogic log",
+      "Confirm the monitoring check reports the site up after release"
     ],
     "complexity": "s",
     "depends_on": [
-      "t11"
-    ]
-  },
-  {
-    "id": "t12",
-    "order": 18,
-    "goal": "Release the refreshed site to the live site with a go or no-go check and confirm that sign-in, roles, audit trail and data work unchanged afterwards.",
-    "component_refs": [
-      "c_release_pipeline",
-      "c_site_presentation",
-      "c_ops_monitoring"
-    ],
-    "inputs": [
-      "Rollback demonstration from t11 and runbooks from t17",
-      "Reviewer approval from t6 and t13",
-      "Monitoring from t9, backup from t10 and security checks from t18"
-    ],
-    "outputs": [
-      "Live refreshed site",
-      "docs/go-live-record.md with the go or no-go decision and post-release check"
-    ],
-    "files_touched": [
-      "docs/go-live-record.md (new)"
-    ],
-    "acceptance_criteria": [
-      "docs/go-live-record.md names who decided go and the time",
-      "After release, run the regression suite against the live site: all tests pass",
-      "Where the survey found sign-in, roles and an audit trail, sign in as each role and see the same access, and a new audit entry is recorded",
-      "The uptime check stays green for 24 hours after release"
-    ],
-    "complexity": "s",
-    "depends_on": [
-      "t11",
-      "t17",
-      "t18",
-      "t13"
+      "t8"
     ]
   }
 ]

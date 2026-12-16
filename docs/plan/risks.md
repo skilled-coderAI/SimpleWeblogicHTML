@@ -1,66 +1,52 @@
 # Risks
 
-## risk_1 (Medium)
+## risk-1 (Medium)
 
-When the visual refresh changes colours, type sizes, spacing or focus styles, text contrast, keyboard focus visibility or tap-target size can fall below the accessibility bar, so visitors who use assistive technology or have low vision can no longer read or use pages they could use before. The plan states WCAG 2.1 AA, but the listed source is WCAG 2.2, so the edition is not settled. [(1)](https://www.w3.org/TR/WCAG22/)
+When the new page is deployed through the manual WebLogic Console steps and something goes wrong (for example a changed WEB-INF file, a wrong document-root layout, or an untested restore), the site can fail to start or serve an error instead of the page, so every visitor sees a broken site until someone redeploys. The README after step 6 and the WebLogic version are unknown, so the rollback path is unproven. [(1)](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/README.md#L1-L30)[(3)](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/web.xml#L1-L7)[(4)](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/weblogic.xml#L1-L4)
 
-**Mitigation**: The customer confirms in writing the edition and level (2.1 AA or 2.2 AA) before task t4 starts; if no answer is given by that date, the coding agent proceeds with WCAG 2.2 AA, which also meets 2.1 AA, and the customer may relax it later. The coding agent adds contrast, focus-visibility and target-size checks for every page, and an automated accessibility scan plus a keyboard-only walkthrough must pass before release, shown by a tester tabbing through each page and the scan reporting no failures at the chosen level.
+**Mitigation**: The coding agent leaves WEB-INF/web.xml and WEB-INF/weblogic.xml unchanged and tags the current 'Hello world' commit before any change. The customer rehearses the rollout and rollback in the Console (or a non-live target) and records the steps and elapsed time in the runbook, shown by redeploying the tagged version and opening the address to see 'Hello world' again.
 
-## risk_2 (High)
+## risk-2 (Medium)
 
-When the refreshed styles or layout are released, a page, form, link or sign-in flow that worked before may break on some browsers or screen sizes (for example, hidden buttons, overlapping text, changed markup that scripts depend on), so visitors cannot complete tasks on the live site. There is no repository yet, so the number of pages and behaviours is unknown. [(2)](https://web.dev/learn/design)[(3)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+The plan assumes encryption in transit, availability and monitoring come from the customer's existing WebLogic server or network, but none is confirmed. If HTTPS is not terminated there, visitors load the page over plain HTTP, and if no external check exists, an outage goes unnoticed until someone complains. [(5)](https://docs.oracle.com/en/middleware/standalone/weblogic-server/)
 
-**Mitigation**: The coding agent builds the page and function inventory from the exploration and runs it before and after the refresh on the stated list of browsers and screen sizes, with a person checking anything not automated. The customer's reviewer signs off the inventory. Shown by every inventory item passing and every pre-refresh link still resolving.
+**Mitigation**: The customer confirms in writing who terminates HTTPS, the availability target, and the recovery point and recovery time targets (the 1-hour RTO is only an assumption). The customer sets up an external HTTP check of the site address that alerts a named contact, shown by opening the address over https and by taking the page down briefly to see the alert fire.
 
-## risk_3 (High)
+## risk-3 (Low)
 
-When a release to the live site goes wrong, the site stays broken or degraded for real customers until someone restores the old version. Production is chosen and a 99.9% monthly availability target is assumed, which leaves little room for a failed release with no tested rollback.
+Security headers (for example Content-Security-Policy and X-Content-Type-Options) may not be set by WebLogic or any front proxy. A public page loading style, fonts or images from outside sources could then be altered or blocked, and the page is open to clickjacking, so visitors could see a changed or broken page. [(8)](https://owasp.org/www-project-secure-headers/)
 
-**Mitigation**: The coding agent writes a repeatable deployment and rollback procedure and demonstrates one rollback in a non-live or pre-go-live environment before launch. The customer names who may approve a release and who runs a rollback. Default rollback time, unless the customer corrects it: the previous version serves again within 30 minutes of the decision to roll back. Shown by a tester deploying the refresh, rolling back, and confirming with a timer that the old version serves again within 30 minutes.
+**Mitigation**: The customer confirms which layer sets security headers. The coding agent serves all fonts, styles and images from the site's own new files with no third-party scripts, and a person checks the response headers and that the page loads with no external requests.
 
-## risk_4 (Medium)
+## risk-4 (Low)
 
-When the site is unreachable at night or at weekends and no one is alerted, visitors are locked out until someone notices. The request needs a named person to receive alerts, but no person or on-call arrangement is given.
+The site files are backed up only by the repository. If the repository is lost, or the WebLogic server's deployed copy is the only copy of what is live, the customer cannot restore the page within the stated recovery point. Repository access is also the only audit trail of who changed the site. [(1)](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/README.md#L1-L30)
 
-**Mitigation**: The customer names the alert recipient and a backup. The coding agent configures uptime checks and alerts to them, shown by a deliberate test outage producing an alert that the named person acknowledges.
+**Mitigation**: The customer confirms the repository host has its own backup or a second copy, and that only named administrators can push or deploy. The customer records the recovery point (last committed version) in the runbook, and a person verifies it by cloning the repository fresh and deploying from that clone.
 
-## risk_5 (Medium)
+## risk-5 (Low)
 
-When the hosting or content store fails or content is overwritten, site content and any stored data since the last daily backup are lost, and a restore that has never been tried may fail. The 24-hour recovery point and 4-hour recovery time are Teksplan assumptions, not customer targets.
+The 'stylish' requirement is subjective and the repository has no tests. A page with poor contrast, oversized images or a broken mobile layout could be accepted, so visitors on phones or with accessibility needs see a slow or unreadable page and the customer is unhappy with the result. [(7)](https://www.w3.org/TR/WCAG22/)[(9)](https://web.dev/learn/performance)
 
-**Mitigation**: The customer confirms or corrects the recovery point and recovery time targets before go-live; until then the defaults of 24 hours recovery point and 4 hours recovery time stand as the figures to test against. The coding agent restores a backup into a separate environment once before go-live, shown by the restored site matching the live site's pages and content and the restore finishing within 4 hours.
+**Mitigation**: The coding agent builds a responsive page with sized images and checks text contrast and keyboard use against WCAG 2.2 as good practice. The customer's reviewer signs off after viewing it in a current desktop browser and a mobile browser and comparing it against the success criteria.
 
-## risk_6 (Medium)
+## risk-6 (Low)
 
-When the new fonts, images and styles are heavier than the old ones, pages load slower or shift while loading, so mobile visitors on slow connections leave or struggle. Visitor volumes are unknown until the exploration, so capacity is also unsized. [(4)](https://web.dev/articles/vitals)
+If the customer later replaces the placeholder text and images with real personal content, the page would carry personal data and may need a privacy review and a changed scope. The request currently rules this out, so no regime is assumed here.
 
-**Mitigation**: The coding agent records Core Web Vitals for key pages before the refresh and again after, and sets image and font size limits. The customer decides whether any regression is acceptable. Shown by after-refresh results being no worse than the recorded baseline, or by a signed exception.
-
-## risk_7 (Medium)
-
-When the existing site uses sign-in, roles or an audit trail and the refresh touches templates, scripts or hosting configuration, a restyled login page, redirect or role-based view could stop working or expose pages to the wrong role, and audit entries could stop being written, so staff lose access, see data they should not, or actions go unrecorded. Whether such sign-in exists is not known until the exploration.
-
-**Mitigation**: The coding agent lists any sign-in, role and audit features found in the exploration and tests each role before and after the refresh, including that single sign-on still completes, restricted pages still refuse the wrong role and audit entries are still written with the same fields. The customer's reviewer confirms the list. Shown by a tester signing in as each role and getting the same access as before, and by a sample action producing the same audit entry as before.
-
-## risk_8 (Medium)
-
-When the exploration shows the site collects personal data (for example in enquiry forms, accounts, analytics or cookies), the refreshed forms, banners or third-party fonts and images could change what is collected or sent to outside providers, and a leaked secret or unencrypted traffic or backup could expose that data. GDPR is an assumption, not confirmed by a listed source, and the countries of visitors are not stated.
-
-**Mitigation**: The coding agent records in the site summary any personal data, forms, cookies and third-party calls found, and keeps them unchanged or flags any new third-party call. The release pipeline must block a release when a secret is found in code or the site is served without TLS, and the coding agent checks that stored data and backups are encrypted at rest. The customer confirms which privacy rules apply and whether any consent wording needs review. Shown by a before-and-after list of data fields and external requests that matches, a test secret in code failing the pipeline, and a TLS and encryption check recorded as passed.
-
-## risk_9 (Low)
-
-When the design direction is not agreed before work starts, the team may build a look the customer's reviewer rejects, causing rework and delay, or may drift into content or behaviour changes outside the confirmed scope. The open question about a brand guide or mockup is unanswered.
-
-**Mitigation**: The customer answers the brand-guide question or approves a design direction on a sample page before the full refresh. The coding agent builds the remaining pages only after that approval. Shown by a recorded approval of the sample page and a scope list of pages and unchanged content.
+**Mitigation**: The customer decides before adding real personal details or contact information whether a privacy review is needed, and the runbook notes that this request covers placeholder content only.
 
 ## Sources
 
-1. **[1]** WCAG 2.2 (W3C Recommendation) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-15)*
-2. **[2]** web.dev Learn: Responsive design — [https://web.dev/learn/design](https://web.dev/learn/design) *(page opened 2026-12-15)*
-3. **[3]** MDN Web Docs: CSS — [https://developer.mozilla.org/en-US/docs/Web/CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) *(page opened 2026-12-15)*
-4. **[4]** web.dev: Core Web Vitals — [https://web.dev/articles/vitals](https://web.dev/articles/vitals) *(page opened 2026-12-15)*
-5. **[5]** W3C Design Tokens Community Group — [https://www.w3.org/community/design-tokens/](https://www.w3.org/community/design-tokens/) *(page opened 2026-12-15)*
+1. **[1]** README.md — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/README.md#L1-L30](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/README.md#L1-L30)
+2. **[2]** index.html — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/index.html#L1-L6](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/index.html#L1-L6)
+3. **[3]** WEB-INF/web.xml — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/web.xml#L1-L7](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/web.xml#L1-L7)
+4. **[4]** WEB-INF/weblogic.xml — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/weblogic.xml#L1-L4](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/weblogic.xml#L1-L4)
+5. **[5]** Oracle WebLogic Server documentation — [https://docs.oracle.com/en/middleware/standalone/weblogic-server/](https://docs.oracle.com/en/middleware/standalone/weblogic-server/) *(page opened 2026-12-16)*
+6. **[6]** MDN Web Docs: HTML and CSS — [https://developer.mozilla.org/en-US/docs/Learn_web_development](https://developer.mozilla.org/en-US/docs/Learn_web_development) *(page opened 2026-12-16)*
+7. **[7]** W3C Web Content Accessibility Guidelines (WCAG) 2.2 — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-16)*
+8. **[8]** OWASP Secure Headers Project — [https://owasp.org/www-project-secure-headers/](https://owasp.org/www-project-secure-headers/) *(page opened 2026-12-16)*
+9. **[9]** web.dev Learn Performance — [https://web.dev/learn/performance](https://web.dev/learn/performance) *(page opened 2026-12-16)*
 
 > **Note:** 5 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
 

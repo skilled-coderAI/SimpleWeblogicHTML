@@ -1,363 +1,352 @@
 {
-  "overview": "Priorities: no regression of content, links, functions, sign-in, roles and audit trail; then reviewer approval gate, rollback proof, and WCAG contrast. Production grade. There are no API endpoints, so contract_scenarios is empty. Assumed: the site's real pages, roles and functions come from the t1 inventory; scenarios use placeholder values such as /about and /contact that the coding agent replaces with inventory rows. Assumed: sign-in scenarios apply only if the survey finds sign-in. Areas resting on task criteria alone: t1 survey content, t2 baseline capture, t4 design tokens, t9 monitoring alert timing, t10 backup listing and encryption. User journeys cover all 5 declared workflows.",
+  "overview": "Static placeholder landing page on an existing WebLogic site, production grade, with no API endpoints and no automated test harness in the repository. Priorities: (1) rollback proof and WEB-INF unchanged, since a failed release cannot be undone silently; (2) HTTPS and the outage alert; (3) the read-only and placeholder-only rules, which the customer made non-negotiable; (4) a person's visual and accessibility check on desktop and mobile. contract_scenarios is empty because there are no endpoints. Assumed: checks are run by a person or by simple scripted checks the coding agent adds, since the repository has no tests and automated tests were not requested. Left to the task criteria alone: the exact styling choices (t3), image file sizes (t4) and the wording of docs/monitoring.md (t6). The one audit-entry scenario relies on repository history and the WebLogic server log, because the page has no write path of its own. Journeys cover all four declared workflows.",
   "acceptance_scenarios": [
     {
       "id": "as1",
-      "task_id": "t3",
-      "title": "Removed link fails regression suite",
+      "task_id": "t2",
+      "title": "Visitor sees the landing page, not Hello world",
       "given": [
-        "The regression suite passes on the unchanged site",
-        "The /contact page has a footer link to /privacy"
+        "The new site is deployed at the same address as before",
+        "The visitor is anonymous and uses a current desktop browser"
       ],
       "when": [
-        "The footer link to /privacy is deleted from the refreshed /contact template",
-        "The release owner runs the regression suite"
+        "The visitor opens the site address over https://"
       ],
       "then": [
-        "The links test for /contact fails and names /privacy as missing",
-        "The release is marked blocked by r_content_preserved"
+        "The page shows a placeholder name heading and a short introduction",
+        "The text 'Hello world' is not the page content",
+        "The page title is no longer 'Portal Title'"
       ],
-      "notes": "Negative twin: restoring the link makes the test pass."
+      "notes": "Covers R2 and the first success criterion."
     },
     {
       "id": "as2",
-      "task_id": "t6",
-      "title": "Content snapshot catches changed text",
+      "task_id": "t2",
+      "title": "Page contains no interaction (negative twin)",
       "given": [
-        "A content snapshot was taken from the unchanged site",
-        "The reviewer has not approved any content change"
+        "The finished index.html and css/styles.css"
       ],
       "when": [
-        "One paragraph on /about is reworded during the refresh",
-        "The content snapshot test runs"
+        "The files are searched for form, input, button, script, iframe, cookie and analytics references"
       ],
       "then": [
-        "The test fails and shows the old and new paragraph",
-        "The release stays blocked until the reviewer chooses that change"
+        "No match is found",
+        "Opening the page in a browser sets no cookies and makes no request to a third-party host"
       ],
-      "notes": "Only the reviewer may lift this block."
+      "notes": "Enforces br_read_only. A rendered check in the browser network panel complements the text search."
     },
     {
       "id": "as3",
-      "task_id": "t6",
-      "title": "Single sign-on roles keep the same access",
+      "task_id": "t2",
+      "title": "Only placeholder text and no link to customer data",
       "given": [
-        "The survey found sign-in with roles member and admin",
-        "On the unchanged site, member is denied /admin and admin is allowed"
+        "The finished index.html"
       ],
       "when": [
-        "A tester signs in through the customer's single sign-on as member, then as admin, and opens /admin on the refreshed site"
+        "A reviewer reads every text and every link target"
       ],
       "then": [
-        "Member sees the existing access-denied behaviour in the new look",
-        "Admin sees /admin in the new look",
-        "Both results match the baseline"
+        "Every text is clearly placeholder wording such as 'Your Name Here'",
+        "Every link is an in-page anchor to About, Highlights or Contact, or a mailto or URL on the reserved example.com domain",
+        "No link points to the customer's accounts or real content"
       ],
-      "notes": "Applies only if the survey finds sign-in."
+      "notes": "Enforces br_placeholder_only. Assumed: the Contact section shows placeholder text only."
     },
     {
       "id": "as4",
-      "task_id": "t7",
-      "title": "Contrast below 4.5:1 blocks release",
+      "task_id": "t3",
+      "title": "Mobile layout reflows without horizontal scrolling",
       "given": [
-        "Body text on /pricing is set to a grey with contrast 4.2:1 against its background"
+        "The deployed page",
+        "A phone browser or a desktop window resized to 360 px wide"
       ],
       "when": [
-        "The accessibility scan runs on /pricing"
+        "The visitor scrolls through all sections"
       ],
       "then": [
-        "The scan reports an AA failure on /pricing",
-        "The release is blocked by r_contrast_wcag with no override available"
+        "No horizontal scrollbar appears",
+        "Text stays readable without zooming",
+        "The top bar section links remain reachable"
       ],
-      "notes": "Boundary twin: 4.5:1 passes, large text at 3:1 passes."
+      "notes": "Boundary twin: the same check at 1920 px wide shows a consistent layout with no stretched text lines."
     },
     {
       "id": "as5",
-      "task_id": "t5",
-      "title": "Keyboard focus and access on the home page",
+      "task_id": "t3",
+      "title": "Contrast and keyboard focus meet WCAG 2.2 AA",
       "given": [
-        "The refreshed home page is open at 1280 px width"
+        "The deployed page on desktop"
       ],
       "when": [
-        "A tester presses Tab through every interactive element"
+        "A reviewer checks body and heading colours with a contrast checker and tabs through the section links"
       ],
       "then": [
-        "Each element shows a visible focus indicator",
-        "Every control is reachable and operable by keyboard"
+        "Normal text contrast is at least 4.5:1",
+        "Each focused link shows a visible focus ring",
+        "At 200% text size no content is cut off or overlaps"
       ],
-      "notes": "Negative twin: an element with outline removed fails r_contrast_wcag."
+      "notes": "Enforces br_accessibility."
     },
     {
       "id": "as6",
-      "task_id": "t12",
-      "title": "Go-live refused without reviewer approval",
+      "task_id": "t4",
+      "title": "Placeholder images load and have alt text",
       "given": [
-        "Release 2.0 has passed all blocking checks",
-        "The reviewer has not approved the look"
+        "images/portrait-placeholder.jpg and images/banner-placeholder.jpg exist as new files"
       ],
       "when": [
-        "The release owner requests go-live"
+        "The page is opened and the image files are listed"
       ],
       "then": [
-        "Go-live is refused with the reason r_approval_before_release",
-        "The release shows Blocked and nothing is deployed"
+        "Both images display and none is broken",
+        "Each file is under 200 KB",
+        "Every img tag has non-empty alt text describing a generic placeholder"
       ],
-      "notes": "Positive twin: after the reviewer approves, the release shows Approved with who and when."
+      "notes": "Negative twin: temporarily renaming one image shows the alt text rather than a blank gap."
     },
     {
       "id": "as7",
-      "task_id": "t11",
-      "title": "Go-live refused without a demonstrated rollback",
+      "task_id": "t1",
+      "title": "Baseline tag restores the original Hello world version",
       "given": [
-        "The look is approved and checks pass",
-        "No rollback has been demonstrated for release 2.0"
+        "The repository before any page change"
       ],
       "when": [
-        "The release owner requests go-live"
+        "The tags are listed and baseline-hello-world is checked out"
       ],
       "then": [
-        "Go-live is refused with the reason r_rollback_proven",
-        "Only the named approver can override, with a recorded reason"
+        "The tag points at the commit whose index.html contains only 'Hello world'",
+        "WEB-INF/weblogic.xml in that commit still declares context-root '/'"
       ],
-      "notes": "Override case: an override without a reason is rejected."
+      "notes": "Enforces br_rollback_ready. Must run before the page changes are committed."
     },
     {
       "id": "as8",
-      "task_id": "t11",
-      "title": "Rollback restores the previous design",
+      "task_id": "t7",
+      "title": "WEB-INF stays byte-identical after the change",
       "given": [
-        "Release 2.0 is deployed on staging and release 1.0 is the previous release"
+        "The release commit and the baseline-hello-world tag"
       ],
       "when": [
-        "Someone other than the author runs the rollback runbook"
+        "WEB-INF/web.xml and WEB-INF/weblogic.xml are compared between the two"
       ],
       "then": [
-        "Staging shows the old design with the regression suite passing",
-        "e_release records the rollback and e_audit_event records who and when"
+        "Both files are byte-identical",
+        "The WebLogic log shows the deployment starting with no errors"
       ],
-      "notes": "Covers the main audit-entry assertion."
+      "notes": "Enforces br_keep_deployment. A deliberate edit would need the server administrator's recorded reason."
     },
     {
       "id": "as9",
-      "task_id": "t8",
-      "title": "Failing check stops the pipeline",
+      "task_id": "t5",
+      "title": "Rollback rehearsal restores Hello world at the same address",
       "given": [
-        "The pipeline is configured with blocking checks"
+        "The new site is deployed and active in the WebLogic Console"
       ],
       "when": [
-        "A change that breaks a link test is pushed"
+        "The administrator redeploys the baseline-hello-world files through the Console following the README steps"
       ],
       "then": [
-        "The pipeline stops before deploy",
-        "Nothing is deployed and the release record shows author, change and time"
+        "The Console shows the deployment as active",
+        "The site address shows 'Hello world'",
+        "docs/runbook.md records the rehearsal date and result",
+        "The restore takes about 1 hour or less (assumed target)"
       ],
-      "notes": null
+      "notes": "Redeploying the new version afterwards must start cleanly with WEB-INF unchanged."
     },
     {
       "id": "as10",
-      "task_id": "t12",
-      "title": "Live check after release keeps audit trail working",
+      "task_id": "t6",
+      "title": "Site is served over HTTPS with no warning",
       "given": [
-        "The site is live in the refreshed look",
-        "The survey found an audit trail"
+        "The released site"
       ],
       "when": [
-        "A tester signs in as each role and performs the main audited action"
+        "A person opens the site address in a current browser"
       ],
       "then": [
-        "A new audit entry is recorded with actor, action, target and time",
-        "The regression suite passes against the live site"
+        "The address uses https:// with a valid certificate and no warning",
+        "A plain http:// request is refused or redirected to https://"
       ],
-      "notes": "Applies only if the survey found an audit trail."
+      "notes": "Enforces br_encrypted. Release is held until a person confirms."
     },
     {
       "id": "as11",
-      "task_id": "t7",
-      "title": "Missing browser result gives a warning, not a block",
+      "task_id": "t6",
+      "title": "Outage alert reaches operations",
       "given": [
-        "docs/test-matrix.md lists Safari on iPhone at 390 px",
-        "No check result exists for it"
+        "The availability check is configured against the site address"
       ],
       "when": [
-        "The release owner views the report"
+        "The page is made unavailable, or the check is pointed at a missing path"
       ],
       "then": [
-        "A warning names the missing combination",
-        "Release needs the owner's confirmation and is not blocked"
+        "An alert reaches the operations contact within the stated interval",
+        "The alert includes the site address and the failure time",
+        "The alert clears when the page responds again"
       ],
-      "notes": "Boundary twin: all combinations present shows no warning."
+      "notes": "Enforces br_outage_alert."
     },
     {
       "id": "as12",
-      "task_id": "t10",
-      "title": "Restore passes regression suite",
+      "task_id": "t7",
+      "title": "Release is recorded in the audit trail",
       "given": [
-        "A backup from the last 24 hours exists"
+        "An administrator deploys the release through the WebLogic Console"
       ],
       "when": [
-        "The latest backup is restored to a separate environment"
+        "The repository history and the WebLogic server log are read"
       ],
       "then": [
-        "The regression suite passes",
-        "The restore record shows time taken within the 4 h target"
+        "The repository history shows who changed index.html, css/styles.css and images/ and when",
+        "The server log records the deployment event with its time",
+        "The deployment record names the administrator account"
       ],
-      "notes": "Target of 4 h comes from task t10."
+      "notes": "The audit trail is repository history plus the WebLogic log, as assumed in the plan."
     }
   ],
   "contract_scenarios": [],
   "edge_cases": [
     {
       "id": "ec1",
-      "area": "Review access",
-      "scenario": "A user who is neither reviewer nor release owner opens the preview and report screens.",
-      "expected_behavior": "Access-denied is shown with no page data, per r_review_access.",
+      "area": "Deployment",
+      "scenario": "A change accidentally modifies WEB-INF/weblogic.xml, for example the context root.",
+      "expected_behavior": "The release is blocked unless the server administrator records a reason; the site otherwise stays at the same address.",
       "severity": "high"
     },
     {
       "id": "ec2",
-      "area": "Audit records",
-      "scenario": "A user tries to edit or delete an existing e_audit_event record.",
-      "expected_behavior": "The change is refused and the original record stays unchanged.",
+      "area": "Rollback",
+      "scenario": "The baseline tag is missing or points to a commit that already has the new page.",
+      "expected_behavior": "The release is held, because Hello world cannot be restored without a valid tag.",
       "severity": "high"
     },
     {
       "id": "ec3",
-      "area": "Approval",
-      "scenario": "The release owner tries to record the reviewer's approval or override a content block.",
-      "expected_behavior": "The action is refused and logged; only the reviewer can lift it.",
-      "severity": "high"
+      "area": "Static files",
+      "scenario": "A new css or images file is missing from the deployed package, so a request returns 404.",
+      "expected_behavior": "The check finds the broken style or image and blocks release; alt text keeps the images understandable.",
+      "severity": "medium"
     },
     {
       "id": "ec4",
-      "area": "Pages",
-      "scenario": "A page missing from the inventory, such as an orphan 404 template, is refreshed.",
-      "expected_behavior": "The regression suite flags a page without an inventory row and the release is blocked until it is added.",
-      "severity": "medium"
+      "area": "Transport",
+      "scenario": "The page is requested over http:// instead of https://.",
+      "expected_behavior": "The request is refused or redirected to https://, and no content is served unencrypted.",
+      "severity": "high"
     },
     {
       "id": "ec5",
       "area": "Layout",
-      "scenario": "The page is viewed at 320 px width with browser text zoom at 200%.",
-      "expected_behavior": "No content is cut off, no horizontal scrolling for text, and all links stay usable.",
+      "scenario": "The page is viewed at 320 px wide with 200% text size and a very long placeholder name.",
+      "expected_behavior": "Text wraps without overlap or horizontal scrolling.",
       "severity": "medium"
     },
     {
       "id": "ec6",
-      "area": "Performance",
-      "scenario": "A new hero image makes the home page LCP worse than baseline (baseline 2.1 s, new 3.0 s).",
-      "expected_behavior": "A warning shows and the release owner must confirm; the release is not blocked.",
-      "severity": "medium"
+      "area": "Content",
+      "scenario": "A real photo of the customer or a real personal address is added to the page.",
+      "expected_behavior": "The placeholder check fails the release, because only generic placeholder content is allowed.",
+      "severity": "high"
     },
     {
       "id": "ec7",
-      "area": "Images",
-      "scenario": "A replaced image has no alt text, or an old image URL is referenced externally and now returns 404.",
-      "expected_behavior": "The accessibility scan and links test fail and the release is blocked.",
-      "severity": "medium"
+      "area": "Monitoring",
+      "scenario": "The monitor fails to reach the site for one interval because of a network blip, then recovers.",
+      "expected_behavior": "The alert and its clearing are both recorded, and the contact is not alerted again after recovery.",
+      "severity": "low"
     },
     {
       "id": "ec8",
-      "area": "Release",
-      "scenario": "The same release is deployed twice to staging from the procedure.",
-      "expected_behavior": "Both results are identical and only one release record per release id exists.",
-      "severity": "medium"
+      "area": "Browser",
+      "scenario": "The page is opened with images blocked and with JavaScript disabled.",
+      "expected_behavior": "All text and the section links still work, because the page needs no script.",
+      "severity": "low"
     }
   ],
   "non_functional": [
     {
       "id": "nf1",
       "category": "performance",
-      "requirement": "Core Web Vitals on every page are no worse than the t2 baseline.",
-      "measurement": "Compare LCP, INP and CLS per page against docs/baseline.md at the 75th percentile.",
-      "threshold": "Assumed: LCP at most 2.5 s, INP at most 200 ms, CLS at most 0.1, or no worse than baseline for each page."
+      "requirement": "The page loads quickly on desktop and mobile.",
+      "measurement": "Page load check from a desktop browser and a throttled mobile profile; total transfer size summed from the response.",
+      "threshold": "Assumed: largest paint at most 2.5 s at the 75th percentile, with total page weight under 600 KB, since each image is under 200 KB."
     },
     {
       "id": "nf2",
       "category": "security",
-      "requirement": "Traffic encrypted, secrets out of code, and sign-in and role access unchanged.",
-      "measurement": "Scan the repository and pipeline logs for secrets, check HTTPS only, and run the role-by-page access checks.",
-      "threshold": "0 secrets found, 100% of requests over TLS, and 0 differences in role access against baseline."
+      "requirement": "Public read-only static content served over HTTPS, with administrator access through the customer's existing WebLogic server access only.",
+      "measurement": "Browser certificate check, response header inspection, and a scan of the files for forms, scripts and cookies.",
+      "threshold": "HTTPS with a valid certificate on 100% of requests; zero forms, inputs, scripts or cookies; secure headers present or absent recorded in docs/monitoring.md with who sets each."
     },
     {
       "id": "nf3",
       "category": "reliability",
-      "requirement": "Backups and rollback work as stated.",
-      "measurement": "Restore the latest backup to a separate environment, and time one rollback on staging.",
-      "threshold": "Recovery point 24 hours, restore within 4 h, rollback demonstrated once before go-live, availability 99.9% per month."
+      "requirement": "The previous version can be restored and the site files are backed up.",
+      "measurement": "Timed rollback rehearsal from the baseline tag through the WebLogic Console; check that the last commit is the backup.",
+      "threshold": "Restore in at most 1 hour (assumed); recovery point is the last committed version; availability is the existing WebLogic server's, with no higher figure set."
     },
     {
       "id": "nf4",
       "category": "observability",
-      "requirement": "Uptime monitoring alerts a named person.",
-      "measurement": "Take staging offline on purpose and measure time to alert, then time to recovery notice.",
-      "threshold": "Alert received within 5 minutes of the outage; recovery notice sent after the check turns green."
+      "requirement": "An outage is detected and the deployment is traceable.",
+      "measurement": "External check of the site address with an alert to the operations contact; review of the server log after deployment.",
+      "threshold": "Assumed: check every 5 minutes, with an alert delivered within 10 minutes of the first failed check; every deployment appears in the server log."
     },
     {
       "id": "nf5",
       "category": "accessibility",
-      "requirement": "All pages meet WCAG 2.1 AA as stated in the plan.",
-      "measurement": "Run the accessibility scan on every inventory page and check keyboard use and focus manually.",
-      "threshold": "0 AA failures per page; text contrast at least 4.5:1, large text and controls at least 3:1."
+      "requirement": "The main page meets WCAG 2.2 AA.",
+      "measurement": "Contrast checker, keyboard-only walk-through, 200% text size check, and image alt text review by a person.",
+      "threshold": "Normal text contrast at least 4.5:1; every interactive link reachable by keyboard with visible focus; every image has non-empty alt text; touch targets at least 24 by 24 CSS pixels."
     }
   ],
   "user_journeys": [
     {
       "id": "uj1",
-      "workflow_ref": "w_confirm_summary",
-      "persona": "Reviewer",
+      "workflow_ref": "wf_visit",
+      "persona": "Anonymous visitor on a phone or desktop",
       "steps": [
-        "Open the page and check report",
-        "Compare the list of pages, behaviours and links with the known site",
-        "Mark it as matching or note a difference",
-        "Reopen the report"
+        "Open the site address over https://",
+        "See the hero heading and short introduction",
+        "Choose the About, Highlights and Contact links in the top bar and see each section with a visible focus ring",
+        "Look for a sign-in or form and find none"
       ],
-      "success_signal": "The report shows the summary as confirmed or lists the noted differences, and e_audit_event holds who and when."
+      "success_signal": "The new placeholder landing page shows with no interaction offered and no warning."
     },
     {
       "id": "uj2",
-      "workflow_ref": "w_approve_look",
-      "persona": "Reviewer and release owner",
+      "workflow_ref": "wf_deploy",
+      "persona": "Administrator with WebLogic server access, and a reviewer",
       "steps": [
-        "Reviewer opens the design preview and picks a page",
-        "Reviewer sees before and after at compact and expanded widths",
-        "Reviewer chooses Approve and confirms in the dialog",
-        "Release owner opens the release"
+        "Confirm the baseline tag exists and WEB-INF is unchanged",
+        "Install the site in the WebLogic Console following the README steps",
+        "See the deployment active and logged",
+        "The reviewer checks the page on a desktop and a mobile browser"
       ],
-      "success_signal": "The release shows Approved with who and when, and the decision is in e_audit_event."
+      "success_signal": "The new page shows at the same address over HTTPS and the reviewer confirms it against the success criteria."
     },
     {
       "id": "uj3",
-      "workflow_ref": "w_release_checks",
-      "persona": "Release owner",
+      "workflow_ref": "wf_rollback",
+      "persona": "Administrator and a reviewer",
       "steps": [
-        "Start regression and accessibility checks on the stated browsers and sizes",
-        "Read results per page in the report",
-        "Fix a failing contrast check and rerun",
-        "Confirm the remaining warnings"
+        "Take the baseline-hello-world tagged files",
+        "Redeploy them through the Console following the README steps",
+        "Open the site address"
       ],
-      "success_signal": "The release shows Ready for go-live after all blocking checks pass."
+      "success_signal": "'Hello world' shows at the same address within the target time and the rehearsal is recorded in docs/runbook.md."
     },
     {
       "id": "uj4",
-      "workflow_ref": "w_go_live",
-      "persona": "Release owner",
+      "workflow_ref": "wf_outage",
+      "persona": "Operations contact",
       "steps": [
-        "Demonstrate a rollback on staging",
-        "Request go-live",
-        "Open an existing page on the live site as a visitor"
+        "Receive the alert with the site address and failure time",
+        "Follow docs/runbook.md to check the server and the deployment status",
+        "Restart the deployment, or run the rollback if the new files are the cause"
       ],
-      "success_signal": "The live page shows the refreshed look with the same content and links, and the rollback is in e_release and e_audit_event."
-    },
-    {
-      "id": "uj5",
-      "workflow_ref": "w_visitor_use",
-      "persona": "Visitor",
-      "steps": [
-        "Open a page and use the navigation",
-        "Use an existing function",
-        "Open a sign-in page without being signed in"
-      ],
-      "success_signal": "Destinations and function results match the baseline in the new look, and the existing sign-in or access-denied behaviour applies."
+      "success_signal": "The external check passes again, the alert clears and the page opens at the site address."
     }
   ]
 }

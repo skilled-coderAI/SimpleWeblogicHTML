@@ -2,10 +2,10 @@
   "id": "find-4",
   "source": {
     "kind": "web",
-    "url": "https://web.dev/articles/vitals"
+    "url": "https://owasp.org/www-project-secure-headers/"
   },
-  "title": "web.dev: Core Web Vitals",
-  "snippet": "Google's description of the Core Web Vitals metrics for loading, interactivity and visual stability. New fonts, images and styles can slow a site, so these metrics give a before-and-after check for the refresh. Not from a listed source; thresholds are Google's and should be confirmed on the page.",
-  "retrieved_at": "2026-12-15T11:26:59.726050928Z",
-  "verified_at": "2026-12-15T11:26:59.726051003Z"
+  "title": "OWASP Secure Headers Project",
+  "snippet": "OWASP guidance on HTTP response headers such as Content-Security-Policy and X-Content-Type-Options, relevant to a public static page. Whether WebLogic or a front proxy sets them must be confirmed; headers are a baseline hardening step even for a read-only page.",
+  "retrieved_at": "2026-12-16T04:30:21.510601247Z",
+  "verified_at": "2026-12-16T04:30:21.510601316Z"
 }

@@ -3,47 +3,64 @@
   "sections": [
     {
       "section": "problem",
-      "score": 0.9,
-      "citation_ids": [],
-      "notes": "Two gaps. (1) The accessibility edition is unsettled: the assumption says WCAG 2.1 AA, while the stack says it uses WCAG 2.2 as the checkable bar and risk_1 defaults to 2.2 AA. Fix one edition in the assumptions and align the success criterion with it. (2) The assumptions list holds the estimator's note on oversized tasks t3, t8 and t18, which is plan-process text, not an assumption. Remove it or move it to the tasks. Also, the request is silent on the 4-hour recovery time, yet the stack and risk_5 rely on it. Add RTO 4 h as a stated assumption next to the 24 h recovery point."
+      "score": 0.96,
+      "citation_ids": [
+        "repo-1",
+        "repo-2",
+        "repo-3",
+        "repo-4"
+      ],
+      "notes": ""
     },
     {
       "section": "architecture",
-      "score": 0.9,
-      "citation_ids": [],
-      "notes": "Two gaps. (1) c_design_system says WCAG 2.1 AA while the stack and risk_1 move to 2.2 AA (target size). Align this component with the single edition chosen in the problem section. (2) The 4-hour recovery time and the 30-minute rollback time appear in the stack and risks but are not stated in c_ops_monitoring or c_release_pipeline. Add them to the matching component responsibilities so they can be checked."
+      "score": 0.95,
+      "citation_ids": [
+        "repo-2",
+        "repo-4",
+        "find-3"
+      ],
+      "notes": ""
     },
     {
       "section": "data_model",
-      "score": 0.9,
+      "score": 0.95,
       "citation_ids": [],
-      "notes": "Two gaps. (1) The audit retention rule (7 years, append-only) is written inside the notes of the id field of e_audit_event. Put it in the entity description, or add a named retention field, so a coding agent finds it. (2) e_audit_event has no outcome or detail field such as the previous and new value, so it cannot show what a setting change was. Add a field for it. e_check_result also has no link to a release, so a check cannot be tied to the release it gated. Add release_id."
+      "notes": ""
     },
     {
       "section": "stack",
-      "score": 0.8,
+      "score": 0.95,
       "citation_ids": [
-        "find-1",
-        "find-2",
+        "repo-1",
+        "repo-2",
+        "repo-3",
+        "repo-4",
         "find-3",
         "find-4"
       ],
-      "notes": "Gaps, most important first. (1) The accessibility edition is split across 2.1 AA (problem), 2.2 (find-1) and the customer's choice. Settle on one edition and state it. (2) The OpenTelemetry-compatible logs claim and the external uptime check have no source and no stated reason. Cite a source or mark them as assumptions. (3) The monitoring tool, backup facility and deployment mechanism are named only as 'existing hosting', so the plan is not specific. Say that the choice depends on t1 and fix a fallback category if the hosting lacks them. (4) find-5 is described as optional and a draft, and the rationale does not use it for any decision. Drop it from citation_ids or tie it to a choice. (5) The snippets of find-1 to find-4 say 'not from a listed source', so they are only thinly backed. The WCAG and Core Web Vitals threshold claims need a snippet that states the figures used (4.5:1, 3:1, LCP, INP, CLS limits)."
+      "notes": ""
     },
     {
       "section": "tasks",
-      "score": 0.85,
-      "citation_ids": [],
-      "notes": "Gaps, most important first. (1) The estimator flagged t3, t8 and t18 as oversized and the split is not done. Split each into separate deliverables with their own acceptance criteria (t3: pages and links, functions and forms, content, baseline run; t8: pipeline with test gate, secret-scan gate, TLS gate; t18: encryption checks, secrets check, GDPR record). (2) t4 sets contrast at 4.5:1 and 3:1 but does not mention focus visibility or target size, which the architecture and risk_1 require. Add checks for both. (3) The WCAG edition used in the t4 criteria must follow the one chosen in the problem section. (4) Add to the release and recovery tasks the criteria for the 30-minute rollback and the 4 h restore, as risk_3 and risk_5 state them."
+      "score": 0.95,
+      "citation_ids": [
+        "repo-1",
+        "repo-2",
+        "repo-3",
+        "repo-4",
+        "find-3"
+      ],
+      "notes": ""
     },
     {
       "section": "risks",
-      "score": 0.9,
+      "score": 0.95,
       "citation_ids": [
-        "find-1",
+        "find-3",
         "find-4"
       ],
-      "notes": "Gaps. (1) risk_1 mitigation tells the coding agent to proceed with WCAG 2.2 AA when no answer is given, which contradicts the problem section's 2.1 AA assumption. Resolve it with the problem section. (2) risk_2 and risk_3 say there is 'no repository yet' and a rollback demo in a 'non-live or pre-go-live environment', yet no risk covers a missing or inaccessible repository, which would block R1. Add a risk with an action: who obtains access, by when, and what the plan does if access is not given. (3) The risk list has no hazard for personal data (GDPR) found during the survey, although the plan assumes it may exist. Add a risk with an action. The text of the performance risk is cut, so it is not judged here."
+      "notes": ""
     }
   ]
 }

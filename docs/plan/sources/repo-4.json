@@ -1,0 +1,14 @@
+{
+  "id": "repo-4",
+  "source": {
+    "kind": "repo",
+    "url": "https://github.com/cmoanz/SimpleWeblogicHTML",
+    "path": "WEB-INF/weblogic.xml",
+    "start": 1,
+    "end": 4,
+    "commit": "08a3f6287947b4daa2b73d75d74de60364031576"
+  },
+  "title": "WEB-INF/weblogic.xml",
+  "snippet": "1: <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n2: <weblogic-web-app xmlns=\"http://www.bea.com/ns/weblogic/weblogic-web-app\">\n3:  <context-root>/</context-root>\n4: </weblogic-web-app>",
+  "retrieved_at": "2026-12-16T04:30:03.9335845Z"
+}

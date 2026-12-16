@@ -2,10 +2,10 @@
   "id": "find-2",
   "source": {
     "kind": "web",
-    "url": "https://web.dev/learn/design"
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
   },
-  "title": "web.dev Learn: Responsive design",
-  "snippet": "Google's web.dev course on responsive layout, typography and media for modern sites. It supports a refresh that must work on phones and desktops without losing existing function. Not from a listed source; the vendor's own guidance, so confirm the current content when the plan is used.",
-  "retrieved_at": "2026-12-15T11:26:59.726044672Z",
-  "verified_at": "2026-12-15T11:26:59.726044733Z"
+  "title": "MDN Web Docs: HTML and CSS",
+  "snippet": "Mozilla's reference and learning material for HTML, CSS and responsive layout, enough to build a stylish static page with no framework or build step. Not from a listed source; MDN is community-maintained, so check the page for its current edition.",
+  "retrieved_at": "2026-12-16T04:30:21.510597245Z",
+  "verified_at": "2026-12-16T04:30:21.510597332Z"
 }

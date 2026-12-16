@@ -2,10 +2,10 @@
   "id": "find-1",
   "source": {
     "kind": "web",
-    "url": "https://www.w3.org/TR/WCAG22/"
+    "url": "https://docs.oracle.com/en/middleware/standalone/weblogic-server/"
   },
-  "title": "WCAG 2.2 (W3C Recommendation)",
-  "snippet": "W3C's current web accessibility standard, with success criteria for contrast, focus visibility and target size. A visual refresh can break accessibility when colours, type and spacing change, so these criteria give the redesign a checkable bar. Not from a listed source; confirm the edition and conformance level (A, AA) the customer wants.",
-  "retrieved_at": "2026-12-15T11:26:59.726035819Z",
-  "verified_at": "2026-12-15T11:26:59.726036504Z"
+  "title": "Oracle WebLogic Server documentation",
+  "snippet": "Oracle's official documentation root for WebLogic Server; it covers deploying web applications and serving static content, which is how the page replaces the existing 'Hello world' page. Not from a listed source, so the exact WebLogic version in use and the document-root layout should be confirmed against the customer's installation.",
+  "retrieved_at": "2026-12-16T04:30:21.510592784Z",
+  "verified_at": "2026-12-16T04:30:21.510593291Z"
 }

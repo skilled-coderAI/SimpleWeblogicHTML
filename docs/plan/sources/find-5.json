@@ -2,10 +2,10 @@
   "id": "find-5",
   "source": {
     "kind": "web",
-    "url": "https://www.w3.org/community/design-tokens/"
+    "url": "https://web.dev/learn/performance"
   },
-  "title": "W3C Design Tokens Community Group",
-  "snippet": "A W3C community group working on a format for sharing design decisions such as colours, type and spacing. It is relevant if the refresh should be kept consistent through a small set of named style values. It is a community group draft, not a finished standard, so treat it as optional.",
-  "retrieved_at": "2026-12-15T11:26:59.726052675Z",
-  "verified_at": "2026-12-15T11:26:59.72605274Z"
+  "title": "web.dev Learn Performance",
+  "snippet": "Google's guidance on page speed, image sizing and font loading, which helps keep a visually rich landing page fast. It is vendor guidance, so treat it as practice rather than a standard.",
+  "retrieved_at": "2026-12-16T04:30:21.51060893Z",
+  "verified_at": "2026-12-16T04:30:21.510612323Z"
 }
