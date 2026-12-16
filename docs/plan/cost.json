@@ -8,7 +8,7 @@
   "line_items": [
     {
       "task_id": "t1",
-      "task_goal": "Capture the current 'Hello world' version as a tagged baseline so every later change has a proven way back (production grade requires rollback, and the request says the existing deployment must keep working).",
+      "task_goal": "A tagged baseline of the current site and a before-state archive exist, so the rollback has a known earlier version (production grade requires a tested way back).",
       "complexity": "s",
       "input_tokens": 10000,
       "output_tokens": 5000,
@@ -17,7 +17,7 @@
     },
     {
       "task_id": "t2",
-      "task_goal": "Deliver a working thin slice: the existing page shows a native country dropdown that displays the chosen country straight away (R2, R3, R4).",
+      "task_goal": "The modern visual style exists as one static stylesheet with self-hosted fonts, readable contrast, visible keyboard focus and a responsive layout, so R1 can be delivered without behaviour.",
       "complexity": "m",
       "input_tokens": 30000,
       "output_tokens": 15000,
@@ -26,34 +26,16 @@
     },
     {
       "task_id": "t3",
-      "task_goal": "Make the page stylish with the dropdown centred horizontally and vertically on desktop and phone-sized screens (R1, R2), against a design that a named person has agreed in writing before styling starts.",
-      "complexity": "m",
-      "input_tokens": 30000,
-      "output_tokens": 15000,
-      "usd": 0.21,
-      "credits": 21.0
+      "task_goal": "The existing home page shows the new look at the same address with the same content, by adding only a stylesheet link, a viewport setting and class names.",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
     },
     {
       "task_id": "t4",
-      "task_goal": "Prove the page can be used by keyboard and screen reader, as the success criteria require.",
-      "complexity": "s",
-      "input_tokens": 10000,
-      "output_tokens": 5000,
-      "usd": 0.06999999,
-      "credits": 6.9999995
-    },
-    {
-      "task_id": "t5",
-      "task_goal": "Add security response headers where WebLogic allows, as the production baseline asks, without changing how the page is served.",
-      "complexity": "s",
-      "input_tokens": 10000,
-      "output_tokens": 5000,
-      "usd": 0.06999999,
-      "credits": 6.9999995
-    },
-    {
-      "task_id": "t6",
-      "task_goal": "Set up availability monitoring because production grade requires an alert when the page stops responding, and show the alert fires.",
+      "task_goal": "The refreshed site installs on the existing WebLogic server through the same Console steps, unchanged descriptors and correct static caching, so visitors get the new look.",
       "complexity": "m",
       "input_tokens": 30000,
       "output_tokens": 15000,
@@ -61,8 +43,26 @@
       "credits": 21.0
     },
     {
+      "task_id": "t5",
+      "task_goal": "The refresh is proven visual only, readable and responsive in the visitors' browsers, by manual before/after comparison because the repository has no automated tests.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "t6",
+      "task_goal": "The customer approves the new look and the rollback is proven, so release can go ahead (the request gives rollback by redeploying the earlier version as a success criterion).",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    },
+    {
       "task_id": "t7",
-      "task_goal": "Back up the deployed site files with a 24-hour recovery point, show a backup restores, and write the restore runbook, as the success criteria require.",
+      "task_goal": "Operators are alerted if the site stops serving pages after release (the request requires monitoring and an alert).",
       "complexity": "s",
       "input_tokens": 10000,
       "output_tokens": 5000,
@@ -71,31 +71,31 @@
     },
     {
       "task_id": "t8",
-      "task_goal": "Release the change to WebLogic by the documented steps after a named test pass (the request requires deployment by documented steps and a test pass before release).",
-      "complexity": "m",
-      "input_tokens": 30000,
-      "output_tokens": 15000,
-      "usd": 0.21,
-      "credits": 21.0
-    },
-    {
-      "task_id": "t9",
-      "task_goal": "Prove rollback works by rehearsing a redeploy of the tagged baseline, as the production grade and the success criteria require a way back to the previous page.",
+      "task_goal": "The operators have a short runbook for the staged rollout and rollback, since the production grade calls for rollout, rollback and runbooks.",
       "complexity": "s",
       "input_tokens": 10000,
       "output_tokens": 5000,
       "usd": 0.06999999,
       "credits": 6.9999995
+    },
+    {
+      "task_id": "t9",
+      "task_goal": "The refreshed site is released to production in stages and verified, with monitoring live.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
     }
   ],
   "total_input_tokens": 170000,
   "total_output_tokens": 85000,
-  "total_usd_low": 0.8329999,
-  "total_usd_mid": 1.1899998,
-  "total_usd_high": 1.9039997,
-  "total_credits_low": 83.29999,
-  "total_credits_mid": 118.999985,
-  "total_credits_high": 190.39998,
+  "total_usd_low": 0.83299994,
+  "total_usd_mid": 1.1899999,
+  "total_usd_high": 1.9039999,
+  "total_credits_low": 83.299995,
+  "total_credits_mid": 119.0,
+  "total_credits_high": 190.4,
   "notes": [
     "Estimate covers downstream coding-agent token usage only. Excludes the planning calls, human review, infrastructure, and third-party API costs. Iteration multiplier 2.5x reflects typical edit/test/repair rounds; the low band assumes a clean first pass, the high band assumes heavy debugging."
   ]

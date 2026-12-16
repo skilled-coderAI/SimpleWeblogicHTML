@@ -2,10 +2,10 @@
   "id": "find-5",
   "source": {
     "kind": "web",
-    "url": "https://owasp.org/www-project-asvs/"
+    "url": "https://owasp.org/www-project-secure-headers/"
   },
-  "title": "OWASP Application Security Verification Standard (ASVS)",
-  "snippet": "OWASP's project page for ASVS, a checklist of web security controls. It matters here only for baseline items on a static page, such as security headers and no secrets in the code. It is not from a listed source; confirm which ASVS version and level apply, since the request names none.",
-  "retrieved_at": "2026-12-16T05:53:13.611869313Z",
-  "verified_at": "2026-12-16T05:53:13.611869432Z"
+  "title": "OWASP Secure Headers Project",
+  "snippet": "OWASP lists HTTP response headers such as Content-Security-Policy. It matters because new fonts, scripts or CDN assets in a refresh may need changes to such headers on the server. Not from a listed source; this is evidence for review and adds no scope.",
+  "retrieved_at": "2026-12-16T05:59:27.598314752Z",
+  "verified_at": "2026-12-16T05:59:27.598314818Z"
 }

@@ -2,10 +2,10 @@
   "id": "find-3",
   "source": {
     "kind": "web",
-    "url": "https://www.w3.org/TR/WCAG22/"
+    "url": "https://web.dev/learn/design"
   },
-  "title": "W3C Web Content Accessibility Guidelines (WCAG) 2.2",
-  "snippet": "The W3C Recommendation for accessible web content, covering colour contrast, text size and keyboard use. It gives a checkable standard for 'stylish' that still reads well for all visitors. No regulation is named in the request, so it is applied as good practice rather than a legal duty.",
-  "retrieved_at": "2026-12-16T04:30:21.510598677Z",
-  "verified_at": "2026-12-16T04:30:21.510598726Z"
+  "title": "web.dev Learn Responsive Design",
+  "snippet": "Google's guide covers responsive layout practice that is typical of a current-day look on phones and desktops. It matters because an old site often lacks mobile layouts; a refresh needs this without adding features. Vendor guidance, not from a listed source; confirm the page opens.",
+  "retrieved_at": "2026-12-16T05:59:27.598308555Z",
+  "verified_at": "2026-12-16T05:59:27.598308628Z"
 }

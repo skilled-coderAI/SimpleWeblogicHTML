@@ -2,10 +2,10 @@
   "id": "find-2",
   "source": {
     "kind": "web",
-    "url": "https://www.w3.org/TR/WCAG22/"
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
   },
-  "title": "WCAG 2.2 (W3C Recommendation)",
-  "snippet": "W3C's current accessibility standard. It requires a visible label or name for each form control, sufficient colour contrast and visible keyboard focus, so the styling must keep the dropdown usable. It is not from a listed source; the conformance level (AA is typical) is for the customer to choose, as the request does not state one.",
-  "retrieved_at": "2026-12-16T05:53:13.611864513Z",
-  "verified_at": "2026-12-16T05:53:13.611864575Z"
+  "title": "MDN Web Docs: CSS",
+  "snippet": "Mozilla's reference documents current CSS features such as custom properties, flexbox, grid and media queries, which can restyle a static site without changing its framework or behaviour. Not from a listed source; confirm browser support against the customer's visitors.",
+  "retrieved_at": "2026-12-16T05:59:27.598306405Z",
+  "verified_at": "2026-12-16T05:59:27.598306478Z"
 }

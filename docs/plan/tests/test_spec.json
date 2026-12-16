@@ -1,321 +1,300 @@
 {
-  "overview": "Production grade, static page, no endpoints, so contract_scenarios is empty. Priorities by risk: rollback and unchanged descriptors (silent breakage), the one-country-shown and no-storage rules, then accessibility, then monitoring and backup. Visual polish (R1) rests on t3 reviewer sign-off against the agreed design. Assumed: no visitor roles and no tenants, so no role or isolation tests. The only audit entry asserted is the deployment audit by the customer's WebLogic process. Areas resting on task criteria alone: security headers (t5) beyond the non_functional row, and the country list contents beyond the alphabetical order check. Assumed: the repository has no automated test runner, so the coding agent adds browser-level checks as documents in docs/release/test-pass.md.",
+  "overview": "Priorities: prove the refresh is visual only (R2), the home page works at the same address, WebLogic install and rollback succeed, contrast and keyboard use pass, and monitoring alerts. The repository has no automated tests, so checks are manual before/after comparison, a contrast checker and a console deployment. There are no endpoints, so contract_scenarios is empty. No workflows are declared, so user_journeys is empty. Assumed: the only page is index.html titled 'Portal Title' showing 'Hello world', as read from the repository. Assumed: the audit entry is the release-log.md decision record in t9, because e_audit_event has no write path in this change. Areas resting on task criteria alone: font self-hosting, caching headers on a second deployment, and the runbook walk-through by a second operator.",
   "acceptance_scenarios": [
     {
-      "id": "a1",
-      "task_id": "t2",
-      "title": "Page opens on the prompt with no country shown",
-      "given": [
-        "The restyled index.html is deployed at /",
-        "The visitor has never opened the page in this browser tab"
-      ],
-      "when": [
-        "The visitor opens the page"
-      ],
-      "then": [
-        "The dropdown labelled 'Country' shows 'Select a country'",
-        "The display reads 'No country selected yet'",
-        "No country name is displayed as selected"
-      ],
-      "notes": "Rule r_start_empty."
-    },
-    {
-      "id": "a2",
-      "task_id": "t2",
-      "title": "Selecting a country shows it at once",
-      "given": [
-        "The page is open on the prompt"
-      ],
-      "when": [
-        "The visitor selects 'France' in the dropdown"
-      ],
-      "then": [
-        "The dropdown shows 'France'",
-        "The page shows 'Selected country: France' with no reload"
-      ],
-      "notes": "Workflow w_select_country."
-    },
-    {
-      "id": "a3",
-      "task_id": "t2",
-      "title": "Changing the country replaces the previous one",
-      "given": [
-        "'France' is selected and shown"
-      ],
-      "when": [
-        "The visitor selects 'Japan'"
-      ],
-      "then": [
-        "The page shows 'Selected country: Japan'",
-        "The text 'France' appears nowhere on the page as a selection"
-      ],
-      "notes": "Rule r_one_country_shown."
-    },
-    {
-      "id": "a4",
-      "task_id": "t2",
-      "title": "Reload clears the choice and nothing is stored",
-      "given": [
-        "'Japan' is selected and shown"
-      ],
-      "when": [
-        "The visitor reloads the page"
-      ],
-      "then": [
-        "The dropdown is back on 'Select a country'",
-        "The display reads 'No country selected yet'",
-        "Browser local storage, session storage and cookies hold no country value",
-        "No network request is sent when the country is picked"
-      ],
-      "notes": "Rule r_no_storage, a Block rule. Negative twin of a2."
-    },
-    {
-      "id": "a5",
-      "task_id": "t2",
-      "title": "Returning to the prompt shows no country",
-      "given": [
-        "'Japan' is selected"
-      ],
-      "when": [
-        "The visitor picks the 'Select a country' option again, if it is selectable"
-      ],
-      "then": [
-        "The page shows no selected country",
-        "The prompt text is not displayed as a country name"
-      ],
-      "notes": "Rule r_prompt_not_a_country. If the prompt option is disabled, assert it cannot be chosen."
-    },
-    {
-      "id": "a6",
+      "id": "AS1",
       "task_id": "t3",
-      "title": "Dropdown is centred on desktop and phone",
+      "title": "Home page shows the new look with the same content",
       "given": [
-        "The page is open in a browser window"
+        "The refreshed site is deployed on staging",
+        "The baseline page shows 'Hello world' with the title 'Portal Title'"
       ],
       "when": [
-        "The window is 1280x800, then 390x844"
+        "A visitor opens / on a desktop browser at 1440 px width"
       ],
       "then": [
-        "The dropdown's centre is within 2% of the window's horizontal and vertical centre at both sizes",
-        "No horizontal scrollbar appears at 390 px width"
+        "The page shows the modern style from css/style.css",
+        "The text 'Hello world' and the title 'Portal Title' are unchanged",
+        "The stylesheet returns HTTP 200"
       ],
-      "notes": "Boundary twin: also check 320x568 stays usable."
+      "notes": "Compare with the screenshot in docs/release/before/."
     },
     {
-      "id": "a7",
+      "id": "AS2",
+      "task_id": "t3",
+      "title": "Only presentation markup was added to index.html",
+      "given": [
+        "The baseline tag index.html and the refreshed index.html"
+      ],
+      "when": [
+        "A reviewer diffs the two files"
+      ],
+      "then": [
+        "The only differences are one stylesheet link, one viewport meta tag and class attributes",
+        "No script element, event attribute or new link with behaviour is present"
+      ],
+      "notes": "Negative twin: any added script or element with behaviour fails R2."
+    },
+    {
+      "id": "AS3",
+      "task_id": "t2",
+      "title": "Responsive layout at phone width",
+      "given": [
+        "The refreshed home page is open"
+      ],
+      "when": [
+        "The browser width is set to 360 px, then 768 px, then 1440 px"
+      ],
+      "then": [
+        "There is no horizontal scrolling at any of the three widths",
+        "The text is readable without zooming at 360 px"
+      ],
+      "notes": "Boundary check at 320 px: still no sideways scroll."
+    },
+    {
+      "id": "AS4",
+      "task_id": "t2",
+      "title": "Contrast meets WCAG 2.2 AA",
+      "given": [
+        "The list of text and background colour pairs in css/style.css"
+      ],
+      "when": [
+        "A contrast checker is run on every pair"
+      ],
+      "then": [
+        "Every pair is at least 4.5:1"
+      ],
+      "notes": "Negative twin: a pair at 4.4:1 fails and must be fixed."
+    },
+    {
+      "id": "AS5",
+      "task_id": "t2",
+      "title": "Keyboard focus is visible",
+      "given": [
+        "The refreshed page is open and no mouse is used"
+      ],
+      "when": [
+        "The tester presses Tab through every focusable element"
+      ],
+      "then": [
+        "Each focused element shows a visible outline",
+        "Focus never disappears from view"
+      ],
+      "notes": "If the page has no focusable element, record this in review.md."
+    },
+    {
+      "id": "AS6",
+      "task_id": "t2",
+      "title": "Stylesheet has no external dependency",
+      "given": [
+        "css/style.css and css/fonts/ are present"
+      ],
+      "when": [
+        "The file is searched for script, import and http URLs, and the page is loaded with outside network access blocked"
+      ],
+      "then": [
+        "No script, no third-party CDN import and no external URL is found",
+        "Fonts load from css/fonts/ and the page renders in the new style"
+      ],
+      "notes": null
+    },
+    {
+      "id": "AS7",
       "task_id": "t4",
-      "title": "Keyboard-only use works",
+      "title": "Install through the WebLogic Console with unchanged descriptors",
       "given": [
-        "The mouse is unplugged and the page is open"
+        "The README install steps and the baseline tag"
       ],
       "when": [
-        "The visitor presses Tab, then the Down arrow twice, then Enter"
+        "The operator diffs WEB-INF/web.xml and WEB-INF/weblogic.xml against the baseline and installs through the Console"
       ],
       "then": [
-        "Focus lands on the dropdown with a visible outline",
-        "A country is selected and shown on the page"
+        "The diff shows no difference",
+        "The deployment shows the Active state",
+        "The staging address over HTTPS serves the styled page with the stylesheet and fonts returning HTTP 200"
       ],
-      "notes": "Rule r_accessible."
+      "notes": null
     },
     {
-      "id": "a8",
+      "id": "AS8",
       "task_id": "t4",
-      "title": "Screen reader announces label and choice",
+      "title": "A second deployment is not served from a stale cache",
       "given": [
-        "A screen reader is on"
+        "Version 1 of css/style.css is deployed and was loaded once in the browser"
       ],
       "when": [
-        "The visitor focuses the dropdown and picks 'Brazil'"
+        "Version 2 is deployed with a visible colour change and the page is reloaded"
       ],
       "then": [
-        "The dropdown is announced with the name 'Country'",
-        "'Selected country: Brazil' is announced from the live region"
+        "The page shows the new colour, not the old one"
       ],
-      "notes": "Automated WCAG 2.2 AA scan must report 0 errors."
+      "notes": "Silent failure: visitors would keep the old look."
     },
     {
-      "id": "a9",
-      "task_id": "t8",
-      "title": "Release deploys and rollback restores Hello world",
+      "id": "AS9",
+      "task_id": "t5",
+      "title": "Behaviour is identical before and after",
       "given": [
-        "test-pass.md records all checks passed with browser, tester name and result",
-        "The tag 'baseline-hello-world' exists"
+        "Each page address from the baseline list in review.md"
       ],
       "when": [
-        "The administrator deploys by deploy.md, then redeploys the baseline tag by rollback.md, then redeploys the release tag"
+        "The reviewer opens each address on the baseline and on staging"
       ],
       "then": [
-        "After deploy the page at / shows the dropdown",
-        "After rollback the same address shows 'Hello world'",
-        "After the second deploy the dropdown returns",
-        "The deployment audit records the administrator and time for each of the three deployments"
+        "The address, text and functions are the same",
+        "review.md records no behavioural difference"
       ],
-      "notes": "Workflow w_release_and_rollback; rules r_change_audit, r_descriptors_unchanged."
+      "notes": "Negative twin: a new element or page found on staging fails R2."
     },
     {
-      "id": "a10",
-      "task_id": "t8",
-      "title": "Release is stopped without a passed test pass",
+      "id": "AS10",
+      "task_id": "t5",
+      "title": "Display in the visitors' browsers",
       "given": [
-        "test-pass.md has one check marked failed, or no tester name"
+        "Staging is serving the refreshed site"
       ],
       "when": [
-        "The administrator prepares the release"
+        "The tester opens it in current Chrome, Firefox, Edge and Safari, on desktop and phone widths"
       ],
       "then": [
-        "The release is not deployed",
-        "Only a written reason from the release owner allows an override, and it is recorded in test-pass.md"
+        "No layout break occurs in any browser",
+        "Results are recorded in review.md"
       ],
-      "notes": "Rule r_release_pass. Negative twin of a9."
+      "notes": "Assumed: the customer has not named a browser list, so the current major browsers are used."
     },
     {
-      "id": "a11",
-      "task_id": "t1",
-      "title": "Baseline tag and descriptors match",
+      "id": "AS11",
+      "task_id": "t6",
+      "title": "Rollback by redeploying the baseline archive",
       "given": [
-        "The baseline tag is created before any change"
+        "Staging runs the refreshed version",
+        "The baseline archive from docs/release/before/ is available"
       ],
       "when": [
-        "WEB-INF/web.xml and WEB-INF/weblogic.xml are compared with the tag"
+        "The operator redeploys the baseline through the Console, then redeploys the refreshed version"
       ],
       "then": [
-        "The tag 'baseline-hello-world' points to the commit whose index.html body reads 'Hello world'",
-        "Both descriptor files are byte-identical to the tag"
+        "The old 'Hello world' page is served after the first redeploy",
+        "The new look is served after the second",
+        "The rollback time recorded in rollback-test.md is 1 hour or less"
       ],
-      "notes": "Rule r_descriptors_unchanged."
+      "notes": null
+    },
+    {
+      "id": "AS12",
+      "task_id": "t9",
+      "title": "Staged production release is verified and recorded",
+      "given": [
+        "Approval by the named customer reviewer is dated in review.md",
+        "Monitoring is live"
+      ],
+      "when": [
+        "The staged production step is completed"
+      ],
+      "then": [
+        "The production HTTPS address shows the new look with the same content",
+        "The monitor reports up",
+        "release-log.md records the go or no-go decision, its time and the decider's name",
+        "The baseline tag and rollback archive still exist"
+      ],
+      "notes": "This is the audit-entry check for the main write: the release."
     }
   ],
   "contract_scenarios": [],
   "edge_cases": [
     {
-      "id": "e1",
-      "area": "Dropdown content",
-      "scenario": "The list is checked for duplicates, blank names and order.",
-      "expected_behavior": "Every country name is unique, non-empty and in alphabetical order, and 'Select a country' is not among the names.",
+      "id": "EC1",
+      "area": "Fonts",
+      "scenario": "A self-hosted font file returns 404 on staging.",
+      "expected_behavior": "The text still shows in a fallback font and stays readable, and the missing file is caught in the staging check.",
       "severity": "medium"
     },
     {
-      "id": "e2",
-      "area": "Rapid input",
-      "scenario": "The visitor switches among 5 countries within 1 second by keyboard.",
-      "expected_behavior": "The page shows only the last country chosen and no earlier one.",
-      "severity": "medium"
-    },
-    {
-      "id": "e3",
-      "area": "Names with special characters",
-      "scenario": "The visitor selects 'Côte d'Ivoire' and a name containing an apostrophe or accent.",
-      "expected_behavior": "The name displays correctly with no broken markup and no double encoding.",
-      "severity": "medium"
-    },
-    {
-      "id": "e4",
-      "area": "Long names on small screens",
-      "scenario": "The visitor selects the longest country name at 320 px width and at 200% browser zoom.",
-      "expected_behavior": "The name wraps or fits, the dropdown stays centred and nothing is cut off.",
-      "severity": "medium"
-    },
-    {
-      "id": "e5",
-      "area": "Browser back and forward cache",
-      "scenario": "The visitor selects a country, opens another page, then presses Back.",
-      "expected_behavior": "The page does not show a stale country that the dropdown no longer holds; both show the prompt or both show the same country.",
+      "id": "EC2",
+      "area": "Cache",
+      "scenario": "A visitor loaded the old page and the new stylesheet is deployed under the same file name.",
+      "expected_behavior": "After a reload the visitor sees the new stylesheet, not the old one.",
       "severity": "high"
     },
     {
-      "id": "e6",
+      "id": "EC3",
+      "area": "Rollback",
+      "scenario": "The baseline is redeployed while the new css/style.css is still cached in the browser.",
+      "expected_behavior": "The old page is shown without broken styling after a reload.",
+      "severity": "high"
+    },
+    {
+      "id": "EC4",
       "area": "Descriptors",
-      "scenario": "A release is deployed where WEB-INF/web.xml was edited by accident.",
-      "expected_behavior": "The comparison with the baseline tag fails and the release is stopped.",
+      "scenario": "A change to WEB-INF/web.xml or WEB-INF/weblogic.xml slips into the release.",
+      "expected_behavior": "The diff against the baseline tag shows it and the release is a no-go.",
       "severity": "high"
     },
     {
-      "id": "e7",
-      "area": "JavaScript disabled",
-      "scenario": "The page is opened with scripts off.",
-      "expected_behavior": "The page still renders styled, with the dropdown visible; no error text or broken layout appears.",
+      "id": "EC5",
+      "area": "Layout",
+      "scenario": "The viewport is 320 px wide, or text is zoomed to 200%.",
+      "expected_behavior": "No content is cut off and there is no horizontal scrolling.",
+      "severity": "medium"
+    },
+    {
+      "id": "EC6",
+      "area": "Accessibility",
+      "scenario": "A visitor uses forced-colours mode or the browser's minimum font size.",
+      "expected_behavior": "Text stays readable and focus outlines stay visible.",
       "severity": "low"
     },
     {
-      "id": "e8",
-      "area": "Rollback during monitoring",
-      "scenario": "The baseline is redeployed while the monitoring probe runs.",
-      "expected_behavior": "The probe sees no failure longer than one check interval and no false outage alert is left open.",
+      "id": "EC7",
+      "area": "Transport",
+      "scenario": "The page is opened over plain HTTP on staging.",
+      "expected_behavior": "Assumed: it behaves as the current WebLogic setup does today, with no change from the baseline.",
       "severity": "medium"
+    },
+    {
+      "id": "EC8",
+      "area": "Monitoring",
+      "scenario": "The deployment is stopped for less than one check interval, then restarted.",
+      "expected_behavior": "No false alert remains open, and the check shows up again after recovery.",
+      "severity": "low"
     }
   ],
   "non_functional": [
     {
-      "id": "n1",
+      "id": "NF1",
       "category": "performance",
-      "requirement": "The page loads and the selection is shown quickly.",
-      "measurement": "Browser lab test on the deployed page, 75th percentile of 20 loads on a mobile profile.",
-      "threshold": "Assumed: largest paint at most 2.5 s, interaction response at most 200 ms, layout shift at most 0.1."
+      "requirement": "The refreshed home page loads as fast as users expect on the web.",
+      "measurement": "Measure largest paint on staging with a lab page-speed tool on a throttled mobile profile.",
+      "threshold": "Assumed: largest paint at most 2.5 s, layout shift at most 0.1, and the stylesheet plus fonts under 300 KB in total."
     },
     {
-      "id": "n2",
+      "id": "NF2",
       "category": "security",
-      "requirement": "Traffic is encrypted and the page sends the headers listed in hardening.md; http is refused or redirected.",
-      "measurement": "Request the page over https and http and compare response headers and status with hardening.md.",
-      "threshold": "Assumed: 100% of listed headers present on https; http answers a redirect or refusal on 100% of 10 requests; no external script or secret in index.html."
+      "requirement": "The refresh adds no script, no external request and no weakened access; public pages stay public and the descriptors are unchanged.",
+      "measurement": "Diff the descriptors against the baseline tag, inspect the network requests of the page, and confirm HTTPS.",
+      "threshold": "0 descriptor differences, 0 third-party requests, 0 script elements added, and all pages served over HTTPS."
     },
     {
-      "id": "n3",
+      "id": "NF3",
       "category": "reliability",
-      "requirement": "Site files are backed up and the page can be restored from the runbook.",
-      "measurement": "Check the backup log, then a second person restores on a test server using only runbook.md.",
-      "threshold": "Request-supported: recovery point 24 hours (assumed by Teksplan); Assumed: restore completes within 4 hours of the start."
+      "requirement": "The release can be reversed by redeploying the earlier version.",
+      "measurement": "Time the baseline redeploy on staging from the start of the Console steps to the old page being served.",
+      "threshold": "Rollback in 1 hour or less (RTO from t8), with the recovery point being the last tagged version."
     },
     {
-      "id": "n4",
+      "id": "NF4",
       "category": "observability",
-      "requirement": "Monitoring shows whether the page is served and alerts when it stops.",
-      "measurement": "Stop the deployment on a test server and time the alert to the named recipient; check page log entries appear in the logging tool.",
-      "threshold": "Assumed: check interval 1 minute; alert delivered within 5 minutes of the page failing 3 consecutive checks."
+      "requirement": "Monitoring shows the site is up and alerts when it stops serving pages.",
+      "measurement": "Stop the staging deployment and time the arrival of the alert to the operators.",
+      "threshold": "Alert arrives within one check interval; Assumed: interval of 1 minute, so within 2 minutes, and it clears within 2 minutes of restart."
     },
     {
-      "id": "n5",
+      "id": "NF5",
       "category": "accessibility",
-      "requirement": "The page meets WCAG 2.2 AA on its main flow.",
-      "measurement": "Automated scan plus a manual keyboard and screen reader pass on desktop and 390x844.",
-      "threshold": "0 scan errors; text contrast at least 4.5:1; touch target at least 24 by 24 CSS pixels."
+      "requirement": "The refreshed pages meet WCAG 2.2 AA on contrast, keyboard use and target size.",
+      "measurement": "Run a contrast checker, a keyboard-only pass and an automated accessibility scan on the page.",
+      "threshold": "Contrast at least 4.5:1 for normal text, a visible focus on 100% of focusable elements, and any interactive target at least 24 by 24 CSS pixels."
     }
   ],
-  "user_journeys": [
-    {
-      "id": "j1",
-      "workflow_ref": "w_select_country",
-      "persona": "Visitor",
-      "steps": [
-        "Open the page at its current address",
-        "See the centred dropdown on 'Select a country' and 'No country selected yet'",
-        "Open the dropdown and pick 'Spain'",
-        "Read the page"
-      ],
-      "success_signal": "The page shows 'Selected country: Spain' at once and nothing is saved or sent."
-    },
-    {
-      "id": "j2",
-      "workflow_ref": "w_change_country",
-      "persona": "Visitor",
-      "steps": [
-        "Pick 'Spain'",
-        "Open the dropdown again and pick 'Norway'",
-        "Read the page"
-      ],
-      "success_signal": "Only 'Norway' is shown and 'Spain' is gone."
-    },
-    {
-      "id": "j3",
-      "workflow_ref": "w_release_and_rollback",
-      "persona": "WebLogic administrator",
-      "steps": [
-        "Record the named test pass on desktop and phone sizes",
-        "Deploy by deploy.md and open the page at /",
-        "Redeploy 'baseline-hello-world' by rollback.md and check the page",
-        "Redeploy the release tag"
-      ],
-      "success_signal": "The page is served at the same address in each state, the monitoring probe stays up, and each deployment is audited with who and when."
-    }
-  ]
+  "user_journeys": []
 }

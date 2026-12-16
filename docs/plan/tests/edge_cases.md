@@ -4,25 +4,25 @@ Boundary, concurrency, malformed-input, and negative-path scenarios that the hap
 
 | ID | Area | Severity | Scenario | Expected behavior |
 |---|---|---|---|---|
-| `e1` | `Dropdown content` | Medium | The list is checked for duplicates, blank names and order. | Every country name is unique, non-empty and in alphabetical order, and 'Select a country' is not among the names. |
-| `e2` | `Rapid input` | Medium | The visitor switches among 5 countries within 1 second by keyboard. | The page shows only the last country chosen and no earlier one. |
-| `e3` | `Names with special characters` | Medium | The visitor selects 'Côte d'Ivoire' and a name containing an apostrophe or accent. | The name displays correctly with no broken markup and no double encoding. |
-| `e4` | `Long names on small screens` | Medium | The visitor selects the longest country name at 320 px width and at 200% browser zoom. | The name wraps or fits, the dropdown stays centred and nothing is cut off. |
-| `e5` | `Browser back and forward cache` | High | The visitor selects a country, opens another page, then presses Back. | The page does not show a stale country that the dropdown no longer holds; both show the prompt or both show the same country. |
-| `e6` | `Descriptors` | High | A release is deployed where WEB-INF/web.xml was edited by accident. | The comparison with the baseline tag fails and the release is stopped. |
-| `e7` | `JavaScript disabled` | Low | The page is opened with scripts off. | The page still renders styled, with the dropdown visible; no error text or broken layout appears. |
-| `e8` | `Rollback during monitoring` | Medium | The baseline is redeployed while the monitoring probe runs. | The probe sees no failure longer than one check interval and no false outage alert is left open. |
+| `EC1` | `Fonts` | Medium | A self-hosted font file returns 404 on staging. | The text still shows in a fallback font and stays readable, and the missing file is caught in the staging check. |
+| `EC2` | `Cache` | High | A visitor loaded the old page and the new stylesheet is deployed under the same file name. | After a reload the visitor sees the new stylesheet, not the old one. |
+| `EC3` | `Rollback` | High | The baseline is redeployed while the new css/style.css is still cached in the browser. | The old page is shown without broken styling after a reload. |
+| `EC4` | `Descriptors` | High | A change to WEB-INF/web.xml or WEB-INF/weblogic.xml slips into the release. | The diff against the baseline tag shows it and the release is a no-go. |
+| `EC5` | `Layout` | Medium | The viewport is 320 px wide, or text is zoomed to 200%. | No content is cut off and there is no horizontal scrolling. |
+| `EC6` | `Accessibility` | Low | A visitor uses forced-colours mode or the browser's minimum font size. | Text stays readable and focus outlines stay visible. |
+| `EC7` | `Transport` | Medium | The page is opened over plain HTTP on staging. | Assumed: it behaves as the current WebLogic setup does today, with no change from the baseline. |
+| `EC8` | `Monitoring` | Low | The deployment is stopped for less than one check interval, then restarted. | No false alert remains open, and the check shows up again after recovery. |
 
 ## Required automated checks
 
-- [ ] `e1` — assert that Every country name is unique, non-empty and in alphabetical order, and 'Select a country' is not among the names. when The list is checked for duplicates, blank names and order..
-- [ ] `e2` — assert that The page shows only the last country chosen and no earlier one. when The visitor switches among 5 countries within 1 second by keyboard..
-- [ ] `e3` — assert that The name displays correctly with no broken markup and no double encoding. when The visitor selects 'Côte d'Ivoire' and a name containing an apostrophe or accent..
-- [ ] `e4` — assert that The name wraps or fits, the dropdown stays centred and nothing is cut off. when The visitor selects the longest country name at 320 px width and at 200% browser zoom..
-- [ ] `e5` — assert that The page does not show a stale country that the dropdown no longer holds; both show the prompt or both show the same country. when The visitor selects a country, opens another page, then presses Back..
-- [ ] `e6` — assert that The comparison with the baseline tag fails and the release is stopped. when A release is deployed where WEB-INF/web.xml was edited by accident..
-- [ ] `e7` — assert that The page still renders styled, with the dropdown visible; no error text or broken layout appears. when The page is opened with scripts off..
-- [ ] `e8` — assert that The probe sees no failure longer than one check interval and no false outage alert is left open. when The baseline is redeployed while the monitoring probe runs..
+- [ ] `EC1` — assert that The text still shows in a fallback font and stays readable, and the missing file is caught in the staging check. when A self-hosted font file returns 404 on staging..
+- [ ] `EC2` — assert that After a reload the visitor sees the new stylesheet, not the old one. when A visitor loaded the old page and the new stylesheet is deployed under the same file name..
+- [ ] `EC3` — assert that The old page is shown without broken styling after a reload. when The baseline is redeployed while the new css/style.css is still cached in the browser..
+- [ ] `EC4` — assert that The diff against the baseline tag shows it and the release is a no-go. when A change to WEB-INF/web.xml or WEB-INF/weblogic.xml slips into the release..
+- [ ] `EC5` — assert that No content is cut off and there is no horizontal scrolling. when The viewport is 320 px wide, or text is zoomed to 200%..
+- [ ] `EC6` — assert that Text stays readable and focus outlines stay visible. when A visitor uses forced-colours mode or the browser's minimum font size..
+- [ ] `EC7` — assert that Assumed: it behaves as the current WebLogic setup does today, with no change from the baseline. when The page is opened over plain HTTP on staging..
+- [ ] `EC8` — assert that No false alert remains open, and the check shows up again after recovery. when The deployment is stopped for less than one check interval, then restarted..
 ## Sources
 
 1. **[1]** README.md — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/README.md#L1-L30](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/README.md#L1-L30)
@@ -31,10 +31,11 @@ Boundary, concurrency, malformed-input, and negative-path scenarios that the hap
 4. **[4]** WEB-INF/weblogic.xml — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/WEB-INF/weblogic.xml#L1-L4](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/WEB-INF/weblogic.xml#L1-L4)
 5. **[5]** docs/plan/plan.json — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/plan.json#L1-L25](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/plan.json#L1-L25)
 6. **[6]** docs/plan/tasks.json — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/tasks.json#L1-L25](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/tasks.json#L1-L25)
-7. **[7]** MDN Web Docs: the select element — [https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select) *(page opened 2026-12-16)*
-8. **[8]** WCAG 2.2 (W3C Recommendation) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-16)*
-9. **[9]** Oracle WebLogic Server documentation — [https://docs.oracle.com/en/middleware/standalone/weblogic-server/](https://docs.oracle.com/en/middleware/standalone/weblogic-server/) *(page opened 2026-12-16)*
-10. **[10]** OWASP Application Security Verification Standard (ASVS) — [https://owasp.org/www-project-asvs/](https://owasp.org/www-project-asvs/) *(page opened 2026-12-16)*
+7. **[7]** WCAG 2.2 (W3C Recommendation) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-16)*
+8. **[8]** MDN Web Docs: CSS — [https://developer.mozilla.org/en-US/docs/Web/CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) *(page opened 2026-12-16)*
+9. **[9]** web.dev Learn Responsive Design — [https://web.dev/learn/design](https://web.dev/learn/design) *(page opened 2026-12-16)*
+10. **[10]** Oracle WebLogic Server documentation — [https://docs.oracle.com/en/middleware/standalone/weblogic-server/](https://docs.oracle.com/en/middleware/standalone/weblogic-server/) *(page opened 2026-12-16)*
+11. **[11]** OWASP Secure Headers Project — [https://owasp.org/www-project-secure-headers/](https://owasp.org/www-project-secure-headers/) *(page opened 2026-12-16)*
 
-> **Note:** 4 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
+> **Note:** 5 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
 

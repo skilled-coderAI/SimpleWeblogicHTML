@@ -10,5 +10,5 @@
   },
   "title": "README.md",
   "snippet": "1: # SimpleWeblogicHTML\n2: Simple demo website example for deployment into Weblogic document Root\n3: \n4: >Oracle Weblogic is a common web application server for deploying Java based web applications. In many architectures a standard HTTP server (Apache, IIS) is used to serve static content “in front” of a Weblogic server. There are times when \n5: \n6: Checkout the Blog for more details:\n7: http://b…",
-  "retrieved_at": "2026-12-16T05:52:56.111936707Z"
+  "retrieved_at": "2026-12-16T05:59:12.024801159Z"
 }

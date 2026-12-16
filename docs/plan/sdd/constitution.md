@@ -24,8 +24,9 @@ Every line of production code must be traceable to a task, every task to a plan 
 
 ## Project Identity
 
-- **Problem**: When people visit the existing portal page, which today only shows 'Hello world' under the title 'Portal Title', they want a stylish page with a country dropdown list in the middle where they can pick a country, so they can see their chosen country shown on the page. The page is a static HTML site deployed in the document root of an Oracle WebLogic server. The request names no regulation and no company system to connect to, and it graded production.
-- **Stack**: HTML, CSS and JavaScript in the existing index.html, no framework or build step
-- **Storage**: None; static files on the WebLogic server's encrypted storage (assumed, to be confirmed by the customer), backed up with a 24 h recovery point
-- **Runtime target**: Existing Oracle WebLogic Server, document root, context root /, one region as today. Version not stated by the request: assumed to be a currently supported release that accepts the existing descriptors; the customer confirms the exact version before release.
-- **Plan id**: `1baa6195-dadf-403d-9b74-57d4482f03b7`
+- **Problem**: When the owner and visitors of the customer's existing website, a static site served from an Oracle WebLogic server, find its look very old, they want the user interface refreshed to a modern, current-day visual style, so the site feels up to date. Only the visual appearance changes: the current framework is kept, and existing screens, features and behaviour stay as they are. Domain: visual refresh of an existing static web site on Oracle WebLogic, delivered to production grade.
+- **Stack**: HTML and CSS (static site, no new language or framework)
+- **Frameworks**: Existing Java web application packaging for Oracle WebLogic (WEB-INF/web.xml, WEB-INF/weblogic.xml), unchanged
+- **Storage**: None: static files only; no database or backend service from the list is needed
+- **Runtime target**: The customer's existing Oracle WebLogic server, same region, installed through the WebLogic Console
+- **Plan id**: `a597fee3-3790-4619-b38a-78c72226bba7`

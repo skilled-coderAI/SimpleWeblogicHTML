@@ -10,5 +10,5 @@
   },
   "title": "WEB-INF/weblogic.xml",
   "snippet": "1: <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n2: <weblogic-web-app xmlns=\"http://www.bea.com/ns/weblogic/weblogic-web-app\">\n3:  <context-root>/</context-root>\n4: </weblogic-web-app>",
-  "retrieved_at": "2026-12-16T05:52:56.111972229Z"
+  "retrieved_at": "2026-12-16T05:59:12.024815675Z"
 }

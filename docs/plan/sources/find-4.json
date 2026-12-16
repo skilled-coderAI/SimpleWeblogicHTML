@@ -5,7 +5,7 @@
     "url": "https://docs.oracle.com/en/middleware/standalone/weblogic-server/"
   },
   "title": "Oracle WebLogic Server documentation",
-  "snippet": "Oracle's documentation root for WebLogic Server, where the static-content deployment and web application descriptor guidance for the document root can be confirmed. It is not from a listed source; the customer's WebLogic version is not stated, so confirm the matching documentation set and the behaviour of caching and content types.",
-  "retrieved_at": "2026-12-16T05:53:13.611866243Z",
-  "verified_at": "2026-12-16T05:53:13.611866299Z"
+  "snippet": "Oracle's documentation root for WebLogic Server covers how static content is packaged and deployed in a web application. It matters because the refreshed CSS, images and fonts must be redeployed to the existing server, and caching of static resources should be checked. Not from a listed source; confirm the version the customer runs and its support status.",
+  "retrieved_at": "2026-12-16T05:59:27.598312969Z",
+  "verified_at": "2026-12-16T05:59:27.598313058Z"
 }

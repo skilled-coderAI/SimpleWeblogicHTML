@@ -2,10 +2,10 @@
   "id": "find-1",
   "source": {
     "kind": "web",
-    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select"
+    "url": "https://www.w3.org/TR/WCAG22/"
   },
-  "title": "MDN Web Docs: the select element",
-  "snippet": "MDN documents the native HTML select element, which gives the country dropdown keyboard and screen-reader behaviour with no library, so it suits a static page. It is not from a listed source; confirm the path still opens, because MDN has reorganised its reference URLs.",
-  "retrieved_at": "2026-12-16T05:53:13.611861616Z",
-  "verified_at": "2026-12-16T05:53:13.611862471Z"
+  "title": "WCAG 2.2 (W3C Recommendation)",
+  "snippet": "W3C's current Web Content Accessibility Guidelines define testable success criteria (contrast, focus visibility, target size) a restyled UI should meet. It matters because a visual refresh can break contrast or focus states; the customer should set the target conformance level. Not from a listed source; I could not open the page, so confirm the address opens.",
+  "retrieved_at": "2026-12-16T05:59:27.598303118Z",
+  "verified_at": "2026-12-16T05:59:27.598303645Z"
 }

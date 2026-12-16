@@ -1,161 +1,126 @@
 {
   "schema_version": 1,
-  "id": "1baa6195-dadf-403d-9b74-57d4482f03b7",
+  "id": "a597fee3-3790-4619-b38a-78c72226bba7",
   "kind": "application",
   "grade": "production",
-  "created_at": "2026-12-16T05:52:41.770979666Z",
-  "user_request": "Objective: improve an existing page by making it stylish and adding a country dropdown list in the middle of the page.\nUsers: people who visit the page and select a country (no roles stated).\nRequirements:\n1. Make the page stylish.\n2. Add a country dropdown list in the middle of the page.\n3. The user can select a country name from the dropdown list.\nConstraints:\n- Confirmed decision: after a user picks a country, show the selected country on the page.",
+  "created_at": "2026-12-16T05:58:59.048699934Z",
+  "user_request": "Objective: modernize the look of the customer's existing user interface, which the customer describes as very old, so that it matches a current-day UI style.\nRequirements:\n1. Update the existing UI to a modern, current-date visual style.\nConstraints (confirmed by the customer, unchanged):\n- Modernization scope: visual refresh only.\n- Keep the current framework.\nAssumption: because the customer confirmed a visual refresh only, existing screens, features and behaviour stay as they are; no new functionality is requested.",
   "problem": {
-    "summary": "When people visit the existing portal page, which today only shows 'Hello world' under the title 'Portal Title', they want a stylish page with a country dropdown list in the middle where they can pick a country, so they can see their chosen country shown on the page. The page is a static HTML site deployed in the document root of an Oracle WebLogic server. The request names no regulation and no company system to connect to, and it graded production.",
+    "summary": "When the owner and visitors of the customer's existing website, a static site served from an Oracle WebLogic server, find its look very old, they want the user interface refreshed to a modern, current-day visual style, so the site feels up to date. Only the visual appearance changes: the current framework is kept, and existing screens, features and behaviour stay as they are. Domain: visual refresh of an existing static web site on Oracle WebLogic, delivered to production grade.",
     "success_criteria": [
-      "A visitor opening the existing page sees a restyled, visually polished layout instead of the plain 'Hello world' page, and a reviewer confirms the new look against the agreed design.",
-      "A visitor sees a country dropdown list placed in the middle of the page, horizontally and vertically centred, on a desktop and on a phone-sized screen.",
-      "A visitor can open the dropdown, see country names, and select one country name.",
-      "After a visitor picks a country, the selected country name appears on the page straight away.",
-      "If the visitor picks a different country, the page shows the new country and no longer shows the previous one.",
-      "The existing page still opens at its current address on WebLogic after the change, and the deployment descriptors are unchanged in behaviour.",
-      "The change can be deployed to WebLogic by the documented steps and rolled back to the previous page by redeploying the earlier version, and a named test pass confirms the dropdown and the display of the selected country before release.",
-      "The page and its dropdown can be reached and used with a keyboard alone, and the selected country is readable by a screen reader.",
-      "Monitoring shows whether the page is being served, and an alert is raised when it stops responding.",
-      "A written backup of the deployed site files exists with a stated recovery point, and a runbook describes how to restore the page."
+      "A visitor opening the site sees a modern, current-day visual style on every existing screen, and the customer's reviewer confirms the new look against a before and after comparison",
+      "Every existing screen is still reachable at the same address and shows the same content and functions as before the refresh",
+      "No new feature, screen or behaviour appears, and a comparison of behaviour before and after finds no difference",
+      "The site is still built on the current framework, and no replacement framework is introduced",
+      "The refreshed site installs on the existing WebLogic server through the same steps as today and serves its pages correctly",
+      "The refreshed site displays correctly in the browsers the customer's visitors use, on desktop and mobile screen sizes",
+      "The change can be rolled back to the previous look by redeploying the earlier version, and a test of this succeeds",
+      "Text stays readable, with sufficient colour contrast, on the refreshed pages",
+      "Monitoring shows the site is up after release, and an alert fires if it stops serving pages"
     ],
     "assumptions": [
       "Delivery grade: production, chosen by the customer",
-      "The page to improve is the existing index page in the repository, and it stays a single static page deployed on WebLogic; the existing deployment layout and descriptors stay unchanged.",
-      "The dropdown lists the countries of the world by their common English names, in alphabetical order; the customer gave no list.",
-      "Chosen by Teksplan: the dropdown starts with no country selected and shows a prompt such as 'Select a country'.",
-      "The selected country is only shown on the page; it is not saved, sent to a server or remembered after the visitor leaves or reloads the page, since the request asks for none of this.",
-      "The page is public and has no roles, as the request states no roles; visitors need no account to use it.",
-      "Chosen by Teksplan: the baseline of single sign-on, role-based access and an audit trail of who changes what applies to whoever changes and deploys the site (the WebLogic administrators), not to visitors, and is provided by the customer's server and deployment process.",
-      "Chosen by Teksplan: traffic to the page is encrypted in transit and the deployed files are stored on encrypted storage, configured at the WebLogic server.",
-      "Chosen by Teksplan: the site files are backed up with a recovery point of 24 hours, and the page is expected to be available during business hours at the same level as the current WebLogic server; the customer can correct these figures.",
-      "Chosen by Teksplan: no secrets or personal data are involved, since the page collects nothing; no personal-data regulation is therefore expected to apply.",
-      "Chosen by Teksplan: the page works in current versions of the common desktop and mobile browsers.",
-      "The generated planning files in the repository's docs folder are data, not requirements, and are not part of the deployed site.",
-      "Left out: no further pages, no sign-in for visitors, no storing of the chosen country, and no content other than the dropdown and the display of the choice.",
-      "Estimator flagged oversized tasks for split: t3, t7. Notes: t3: design agreement in writing by the named person; centred dropdown styling on desktop and phone-sized screens. t7: backup of deployed site files with 24-hour recovery point; restore test; restore runbook."
+      "Existing screens, features and behaviour stay as they are; no new functionality is requested",
+      "Existing sign-in, roles, content and data stay unchanged; the repository shows no sign-in, roles or database, and none are added",
+      "The existing deployment descriptors and the way the site is installed through the WebLogic Console stay unchanged",
+      "Chosen by Teksplan: the specific modern style (colours, fonts, layout) follows common current practice and is shown to the customer for approval before release",
+      "Chosen by Teksplan: the refreshed pages work on current versions of the major browsers and on phone, tablet and desktop widths",
+      "Chosen by Teksplan: basic accessibility (readable contrast, keyboard use) is met, as an enterprise buyer would expect",
+      "Chosen by Teksplan: the baseline controls (single sign-on, audit trail, encryption at rest, backups with a recovery point, monitoring) apply to the hosting environment and are not changed by this visual refresh; the public pages stay public as today",
+      "Chosen by Teksplan: transport is encrypted (HTTPS) as in the current WebLogic setup, and a backup of the current site is kept before release to allow rollback",
+      "Chosen by Teksplan: release happens in a staged rollout with a tested rollback and a short runbook for the operators",
+      "The repository has no automated tests, so checks are by comparison of pages before and after and by manual review"
     ],
     "clarifications": [],
     "requirements": [
       {
         "id": "R1",
-        "text": "Make the existing page stylish."
+        "text": "Update the existing user interface to a modern, current-day visual style"
       },
       {
         "id": "R2",
-        "text": "Add a country dropdown list in the middle of the page."
+        "text": "Make the refresh visual only, so existing screens, features and behaviour stay as they are"
       },
       {
         "id": "R3",
-        "text": "The user can select a country name from the dropdown list."
-      },
-      {
-        "id": "R4",
-        "text": "After a user picks a country, show the selected country on the page."
+        "text": "Keep the current framework"
       }
     ]
   },
   "architecture": {
-    "overview": "Delivery grade: production. This is a change to an existing single static page (index.html, repo-2) deployed in the WebLogic document root with context root / (repo-4). The existing architecture stays: one deployable unit with no server code, no database and no build step. The WEB-INF descriptors (repo-3, repo-4) stay unchanged in behaviour. Changes: index.html is restyled (R1), gets a native country select centred horizontally and vertically (R2, R3), and shows the chosen country on the page straight away, replacing any previous choice (R4). The select is a native HTML element so keyboard and screen-reader use come built in (find-1). It has a visible label, enough colour contrast and visible focus, and the selected country sits in a live region (find-2). The country list is the world's countries by common English names, alphabetical, starting on a 'Select a country' prompt (assumption). The choice is not stored, sent or remembered. Visitors are public, with no roles and no sign-in. Baseline controls, provided by the customer's WebLogic server and deployment process (an assumption: no listed source states that WebLogic provides them, so the customer must confirm each): SSO, role-based access and an audit trail for the administrators who deploy; TLS in transit; encrypted storage at rest; secrets: none exist, and any deployment credentials stay in the customer's secrets manager. Security headers such as content-type and framing headers are an assumption: find-5 is only a general checklist of web security controls and does not state that WebLogic sets them, so the customer confirms whether WebLogic or the deployment process applies them. Assumed WebLogic version: the request and repository do not state it, so the plan assumes a currently supported WebLogic Server release that accepts the existing web.xml (servlet 2.5 schema, repo-3) and weblogic.xml (repo-4); the customer must confirm the exact version before release, and the named test pass runs on that version. Backup of the deployed site files: RPO 24 h, RTO 4 h by redeploying from a tagged baseline (assumed, customer can correct). Rollback is by redeploying the earlier tagged version. Monitoring: an availability probe of the page URL plus WebLogic logs sent via OpenTelemetry, with an alert when it stops responding. One region, one WebLogic server as today; no extra redundancy since none is requested. No personal data is collected, so no data-protection regulation is expected (assumption). The docs folder is data, not part of the deployed site. The repository has no tests, so a named browser test pass is part of release.",
+    "overview": "Delivery grade: production. This is a visual refresh of an existing static site (repo-1, repo-2): index.html at the root and descriptors in WEB-INF (repo-3, repo-4), installed through the WebLogic Console with context root '/'. No backend, database, sign-in or roles exist, and none are added (R2). The current framework is kept: plain static HTML served by WebLogic, with CSS added as static files (R3). No new architecture is introduced. Components: a Stylesheet (new static CSS file, linked from index.html), the Page markup (existing index.html, same address and content, only class names and a stylesheet link added), the unchanged WebLogic Deployment, and a Release and Rollback procedure. Region and runtime: the customer's existing WebLogic server, no new region (assumed). Identity: no sign-in on the public pages, as today. The customer's single sign-on, role and audit controls belong to the hosting environment and are unchanged (assumed). Encryption: HTTPS in transit as in the current WebLogic setup; encryption at rest is a hosting-environment control (assumed). Secrets: none are introduced; any in the hosting environment stay in the customer's secrets manager. Fonts and assets are self-hosted so no third-party CDN or header change is needed (find-5). Backups and recovery: a tagged baseline of the current site and the previous deployable archive are kept before release; RPO is the last tagged version, and RTO is 1 hour, the time to redeploy the earlier version through the WebLogic Console (assumed). Monitoring: an OpenTelemetry-compatible or existing uptime probe on the home page, with an alert if it stops serving pages. Release is staged with a tested rollback and a short operator runbook. Quality checks are manual because the repository has no automated tests: a before/after screenshot comparison, a behaviour comparison, a contrast and keyboard check (find-1), and desktop, tablet and phone widths (find-3). The style follows common current practice with CSS (find-2) and is shown to the customer for approval before release. Data: the site stores none, so the data model holds only the audit event for release and approval actions.",
     "components": [
       {
-        "id": "c_portal_page",
-        "name": "Portal page (index.html, existing file, edited)",
-        "responsibility": "Serves the restyled page with the centred country dropdown and shows the selected country in the browser, with accessible markup, styling and the country list embedded in the one file.",
+        "id": "c_page_markup",
+        "name": "Page markup (index.html)",
+        "responsibility": "Existing pages keep the same address, content and functions; only a stylesheet link, a viewport setting and class names are added so the new look applies.",
         "depends_on": [
-          "c_weblogic_deployment"
+          "c_stylesheet"
         ]
       },
       {
-        "id": "c_weblogic_deployment",
-        "name": "WebLogic deployment (WEB-INF descriptors, unchanged)",
-        "responsibility": "Serves the page from the document root at context root / using the existing web.xml and weblogic.xml, with TLS, encrypted storage, and administrator SSO, roles and audit at the customer's server (assumed, to be confirmed by the customer).",
+        "id": "c_stylesheet",
+        "name": "Stylesheet and assets (new)",
+        "responsibility": "Holds the modern visual style: colours, self-hosted fonts, spacing, responsive layout for phone, tablet and desktop, readable contrast and visible keyboard focus. Contains no behaviour.",
         "depends_on": []
       },
       {
-        "id": "c_release_recovery",
-        "name": "Release, backup and rollback",
-        "responsibility": "Tags the current Hello world version as baseline, runs the named test pass (dropdown, selected-country display, keyboard, screen reader, phone and desktop), deploys by the documented steps, backs up the site files with a 24 h recovery point, and holds the restore runbook.",
+        "id": "c_weblogic_deployment",
+        "name": "WebLogic deployment",
+        "responsibility": "Serves the static files from the document root through the unchanged WEB-INF/web.xml and WEB-INF/weblogic.xml, context root '/', installed through the WebLogic Console as today over HTTPS. Static resource caching is checked so visitors get the new look.",
+        "depends_on": [
+          "c_page_markup",
+          "c_stylesheet"
+        ]
+      },
+      {
+        "id": "c_release_rollback",
+        "name": "Release and rollback",
+        "responsibility": "Keeps a tagged baseline of the current site, runs the before/after comparison and the customer's approval, performs the staged rollout, proves the rollback by redeploying the earlier version, and holds the operator runbook.",
         "depends_on": [
           "c_weblogic_deployment"
         ]
       },
       {
-        "id": "c_availability_monitor",
-        "name": "Availability monitoring",
-        "responsibility": "Probes the page address, records server logs and metrics through OpenTelemetry, and raises an alert when the page stops responding.",
+        "id": "c_monitoring",
+        "name": "Uptime monitoring and alert",
+        "responsibility": "Checks the home page after release and alerts the operators if the site stops serving pages.",
         "depends_on": [
           "c_weblogic_deployment"
         ]
       }
     ],
-    "mermaid_diagram": "graph TD\n  c_portal_page[Portal page]\n  c_weblogic_deployment[WebLogic deployment]\n  c_release_recovery[Release, backup and rollback]\n  c_availability_monitor[Availability monitoring]\n  c_portal_page --> c_weblogic_deployment\n  c_release_recovery --> c_weblogic_deployment\n  c_availability_monitor --> c_weblogic_deployment"
+    "mermaid_diagram": "graph TD\n c_page_markup[Page markup] --> c_stylesheet[Stylesheet and assets]\n c_weblogic_deployment[WebLogic deployment] --> c_page_markup\n c_weblogic_deployment --> c_stylesheet\n c_release_rollback[Release and rollback] --> c_weblogic_deployment\n c_monitoring[Uptime monitoring and alert] --> c_weblogic_deployment"
   },
   "data_model": {
     "entities": [
       {
-        "id": "e_country_option",
-        "name": "Country option (fixed list inside index.html, not stored)",
-        "fields": [
-          {
-            "name": "id",
-            "ty": "string",
-            "required": true,
-            "notes": "Stable value of the option, for example the country's common English name"
-          },
-          {
-            "name": "name",
-            "ty": "string",
-            "required": true,
-            "notes": "Common English country name shown in the dropdown; list is alphabetical"
-          }
-        ]
-      },
-      {
-        "id": "e_selected_country",
-        "name": "Selected country (in the browser only, not saved)",
-        "fields": [
-          {
-            "name": "id",
-            "ty": "string",
-            "required": true,
-            "notes": "Equals the chosen country option id; empty until a visitor picks; reset on reload; replaced when a different country is picked"
-          },
-          {
-            "name": "country_option_id",
-            "ty": "string",
-            "required": false,
-            "notes": "References e_country_option; shown on the page and announced by screen readers"
-          }
-        ]
-      },
-      {
         "id": "e_audit_event",
-        "name": "Audit event (kept by the customer's WebLogic and deployment process, not by the page)",
+        "name": "Audit event",
         "fields": [
           {
             "name": "id",
             "ty": "string",
             "required": true,
-            "notes": "Event identifier"
+            "notes": "Unique id"
           },
           {
             "name": "actor_id",
             "ty": "string",
             "required": true,
-            "notes": "Administrator who deployed or changed the site, from the customer's identity provider"
+            "notes": "Who released, approved or rolled back; taken from the customer's release records"
           },
           {
             "name": "action",
             "ty": "string",
             "required": true,
-            "notes": "For example deploy, rollback, restore"
+            "notes": "Allowed: style_approved, released, rolled_back"
           },
           {
             "name": "target",
             "ty": "string",
             "required": true,
-            "notes": "Deployment or file changed"
+            "notes": "Version tag of the site"
           },
           {
             "name": "occurred_at",
@@ -168,17 +133,21 @@
     ]
   },
   "stack": {
-    "language": "HTML, CSS and JavaScript in the existing index.html, no framework or build step",
-    "frameworks": [],
-    "storage": "None; static files on the WebLogic server's encrypted storage (assumed, to be confirmed by the customer), backed up with a 24 h recovery point",
-    "runtime_target": "Existing Oracle WebLogic Server, document root, context root /, one region as today. Version not stated by the request: assumed to be a currently supported release that accepts the existing descriptors; the customer confirms the exact version before release.",
-    "rationale": "The repository is a plain static page on WebLogic with unchanged descriptors (repo-2, repo-3, repo-4), so the stack stays: no framework, build, backend service or database is added since nothing is saved or sent. A native select gives keyboard and screen-reader behaviour without a library (find-1), and styling keeps contrast, labels and focus visible (find-2). Gives up: a framework or component library for richer styling, and a server-side record of choices, as the request asks for neither. Assumptions, not sourced claims: the enterprise baseline (SSO, roles, audit, TLS, encrypted storage) is provided by the customer's WebLogic server and deployment process, and security headers are applied there; no listed source states either, so the customer confirms them. find-4 is only the documentation root where WebLogic descriptor and static-content behaviour is checked, and find-5 is a general web security checklist to review against. The WebLogic version is also an assumption to be confirmed. A later grade or request could add a CDN and a second server if uptime needs it.",
+    "language": "HTML and CSS (static site, no new language or framework)",
+    "frameworks": [
+      "Existing Java web application packaging for Oracle WebLogic (WEB-INF/web.xml, WEB-INF/weblogic.xml), unchanged"
+    ],
+    "storage": "None: static files only; no database or backend service from the list is needed",
+    "runtime_target": "The customer's existing Oracle WebLogic server, same region, installed through the WebLogic Console",
+    "rationale": "The request fixes a visual refresh only and keeps the current framework, so the change is CSS and light markup edits on the existing static site (repo-1, repo-2), with descriptors unchanged (repo-3, repo-4). CSS custom properties, grid and media queries give a current look and responsive layout without scripts (find-2, find-3). Self-hosting fonts avoids new header or CDN changes (find-5). It gives up richer interactive styling that would need scripts or a new framework, which R2 and R3 rule out. A later grade needs nothing added. Rollback is by redeploying the tagged earlier version.",
     "citation_ids": [
+      "repo-1",
       "repo-2",
       "repo-3",
       "repo-4",
       "find-1",
       "find-2",
+      "find-3",
       "find-4",
       "find-5"
     ]
@@ -189,539 +158,43 @@
     "endpoints": []
   },
   "ui": {
-    "framework": "Plain HTML, CSS and JavaScript in the existing index.html (no framework, no build step). The Material 3 tokens are written as CSS custom properties (--md-sys-color-primary and so on) and used for all styles. A native select element is used for the dropdown.",
-    "state_management": "No state library. The selected country lives in one variable in the page and is written to a status element when the select changes. It is not saved, sent or remembered. Reloading the page returns to the 'Select a country' prompt.",
-    "design_notes": "Library: no framework. Material 3 is applied as a custom theme over CSS custom properties, not as a component library. @material/web is in maintenance mode and has no Expressive support, so it is not added; the native select is styled to follow the Material 3 outlined text field. This is baseline Material 3, not Expressive. Seed colour #1B5E91, scheme variant NEUTRAL, contrast level 0 (standard), light and dark schemes generated from the seed; the dark scheme follows the visitor's system setting. Assumed: a restrained blue seed because the request names no brand; the customer can replace it, and the roles are regenerated from the new seed. Accessibility target: WCAG 2.2 AA. (1) Perceivable: text contrast at least 4.5 to 1 and control borders at least 3 to 1, using paired roles (on_surface on surface, outline for the select border). The selected country is shown as text, not by colour alone. The layout works at 200% text size. (2) Operable: the select works by keyboard alone with a visible focus ring, focus is not hidden by any bar, and the touch target is at least 48 by 48 dp (larger than the WCAG 24 px minimum). (3) Understandable: the page language is set to English, the select has a visible label that stays in view (never a placeholder alone), and the first option is the prompt 'Select a country'. (4) Robust: the native select gives name, role and value to assistive technology, and the selected country sits in a polite live region, so a screen reader announces it. Checks before release: keyboard only, one screen reader on desktop and one on mobile, and a contrast scan. The countries of the world are listed by common English names in alphabetical order, as a fixed list inside index.html (the customer gave no list). Assumed: the European Accessibility Act probably does not reach a page with no commerce; recorded as a question for the customer. Assumed: no motion beyond a short fade of the selection result, which is turned off when the visitor asks the system to reduce motion. Assumed: the page works in current desktop and mobile browsers. Icons: Material Symbols outlined, one only, if used: 'public' (globe, decorative, hidden from assistive technology). Check the current browser support of any CSS feature used before release. Existing WEB-INF descriptors are not changed.",
-    "screens": [
-      {
-        "id": "s_country_page",
-        "name": "Country page",
-        "route": "/",
-        "purpose": "All visitors (public, no roles, no sign-in) open the existing index page and want to choose a country and see their choice. The restyled page has a heading, a short supporting line, a country dropdown centred horizontally and vertically, and the selected country shown below it. There is no other screen and no login. Staff who deploy the site do not use this screen differently from visitors.",
-        "component_refs": [
-          "c_page_shell",
-          "c_country_select",
-          "c_selected_country_display"
-        ],
-        "user_flow": [
-          "The visitor opens the page at its current address; the restyled page shows a heading, the labelled dropdown in the centre of the window and the prompt 'Select a country'. The selected-country area shows 'No country selected yet'.",
-          "The visitor opens the dropdown with a click, a tap, or the keyboard (Tab to focus it, then Enter, Space or the arrow keys); the alphabetical list of country names opens.",
-          "The visitor picks one country name; the dropdown closes and shows that name.",
-          "The page shows 'Selected country: <name>' straight away, and a screen reader announces it.",
-          "The visitor picks a different country; the page shows the new country and no longer shows the previous one.",
-          "Edge: the visitor reloads the page; the dropdown returns to the prompt and the display to 'No country selected yet' because nothing is saved.",
-          "Edge: the window is narrow (a phone) or text is enlarged to 200%; the dropdown stays centred, the label stays visible and nothing is clipped.",
-          "Error: if scripts are blocked or fail, the page still shows the label and the native dropdown, and a note 'The selected country cannot be shown on this page without JavaScript' appears in place of the display.",
-          "Forbidden: not applicable, there are no roles or restricted content; a visitor cannot reach anything else on the site from this page."
-        ],
-        "api_endpoint_refs": [],
-        "entity_refs": [
-          "e_country_option",
-          "e_selected_country"
-        ],
-        "layouts": [
-          {
-            "window_class": "compact",
-            "navigation": "",
-            "arrangement": "One pane with 16dp margins and no navigation, because there is only one page. The heading sits at the top; the card holding the label and dropdown is centred horizontally and vertically in the window and spans the width minus margins; the selected country shows directly below the dropdown inside the same card."
-          },
-          {
-            "window_class": "expanded",
-            "navigation": "",
-            "arrangement": "One pane with 24dp margins and no navigation. The card holding the label and dropdown is centred horizontally and vertically, with a readable maximum width of about 480dp; the selected country shows below the dropdown in the same card. The background uses a quiet surface fill so the card stands out."
-          }
-        ],
-        "wireframes": [
-          {
-            "size": "compact",
-            "root": {
-              "kind": "column",
-              "label": "Country page, compact, one pane, 16dp margins, no navigation",
-              "children": [
-                {
-                  "kind": "text",
-                  "label": "Heading"
-                },
-                {
-                  "kind": "text",
-                  "label": "Short supporting line"
-                },
-                {
-                  "kind": "card",
-                  "label": "Page shell, centred horizontally and vertically",
-                  "component_ref": "c_page_shell",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "label": "Country label"
-                    },
-                    {
-                      "kind": "text_field",
-                      "label": "Country dropdown, choose a country",
-                      "component_ref": "c_country_select",
-                      "entity_ref": "e_country_option"
-                    },
-                    {
-                      "kind": "text",
-                      "label": "Selected country shown below the dropdown, announced to screen readers; empty prompt until a choice is made",
-                      "component_ref": "c_selected_country_display",
-                      "entity_ref": "e_selected_country"
-                    }
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "size": "expanded",
-            "root": {
-              "kind": "row",
-              "label": "Country page, expanded, one pane, 24dp margins, no navigation",
-              "children": [
-                {
-                  "kind": "column",
-                  "label": "Quiet surface background, content centred, maximum width about 480dp",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "label": "Heading"
-                    },
-                    {
-                      "kind": "text",
-                      "label": "Short supporting line"
-                    },
-                    {
-                      "kind": "card",
-                      "label": "Page shell, centred horizontally and vertically",
-                      "component_ref": "c_page_shell",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "label": "Country label"
-                        },
-                        {
-                          "kind": "text_field",
-                          "label": "Country dropdown, choose a country",
-                          "component_ref": "c_country_select",
-                          "entity_ref": "e_country_option"
-                        },
-                        {
-                          "kind": "text",
-                          "label": "Selected country shown below the dropdown, announced to screen readers; empty prompt until a choice is made",
-                          "component_ref": "c_selected_country_display",
-                          "entity_ref": "e_selected_country"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        ]
-      }
-    ],
-    "shared_components": [
-      {
-        "id": "c_page_shell",
-        "name": "Page shell",
-        "kind": "layout",
-        "responsibility": "Gives the page its styled background, the heading and the centred card (filled card using surface_container_highest, shape medium) that holds the dropdown and the result. Keeps the content centred horizontally and vertically at compact and expanded sizes, and has a main landmark and one level-one heading. Difference from the catalog: it is a full-page container, not a small card.",
-        "props": [
-          {
-            "name": "heading",
-            "ty": "string",
-            "required": true
-          },
-          {
-            "name": "supporting_text",
-            "ty": "string",
-            "required": false
-          }
-        ],
-        "m3_component": "card"
-      },
-      {
-        "id": "c_country_select",
-        "name": "Country select",
-        "kind": "input",
-        "responsibility": "A native select styled like an outlined text field (outline border, extra_small corners, 56dp high, label that stays visible). Holds the fixed alphabetical country list from e_country_option and starts on the prompt 'Select a country'. The label is tied to the control; the focus ring is visible; the target is at least 48dp. Difference from the catalog: it is a native select, not a text input with a menu.",
-        "props": [
-          {
-            "name": "label",
-            "ty": "string",
-            "required": true
-          },
-          {
-            "name": "options",
-            "ty": "string[]",
-            "required": true
-          },
-          {
-            "name": "prompt",
-            "ty": "string",
-            "required": true
-          },
-          {
-            "name": "on_change",
-            "ty": "function",
-            "required": true
-          }
-        ],
-        "m3_component": "text_field"
-      },
-      {
-        "id": "c_selected_country_display",
-        "name": "Selected country display",
-        "kind": "output",
-        "responsibility": "Shows 'Selected country: <name>' or 'No country selected yet' as text in a polite live region (role status), so a screen reader announces each change. It replaces the previous value and is shown inline under the dropdown, not as a timed message, so nothing disappears. Uses on_surface text on surface_container_low with an icon-free text label. Difference from the catalog: it stays on the page and does not time out like a snackbar.",
-        "props": [
-          {
-            "name": "country_name",
-            "ty": "string",
-            "required": false
-          },
-          {
-            "name": "empty_text",
-            "ty": "string",
-            "required": true
-          }
-        ],
-        "m3_component": "snackbar"
-      }
-    ],
-    "design_system": "material3",
-    "theme": {
-      "source_color": "#1B5E91",
-      "color_scheme": "both",
-      "color_roles": [
-        {
-          "name": "primary",
-          "value": "#1B6AA5"
-        },
-        {
-          "name": "on_primary",
-          "value": "#FFFFFF"
-        },
-        {
-          "name": "primary_container",
-          "value": "#D2E4FF"
-        },
-        {
-          "name": "on_primary_container",
-          "value": "#001D36"
-        },
-        {
-          "name": "secondary_container",
-          "value": "#D6E4F6"
-        },
-        {
-          "name": "on_secondary_container",
-          "value": "#101C2B"
-        },
-        {
-          "name": "background",
-          "value": "#F8F9FF"
-        },
-        {
-          "name": "on_background",
-          "value": "#191C20"
-        },
-        {
-          "name": "surface",
-          "value": "#F8F9FF"
-        },
-        {
-          "name": "on_surface",
-          "value": "#191C20"
-        },
-        {
-          "name": "on_surface_variant",
-          "value": "#43474E"
-        },
-        {
-          "name": "surface_container_low",
-          "value": "#F2F3FA"
-        },
-        {
-          "name": "surface_container_highest",
-          "value": "#E0E2E9"
-        },
-        {
-          "name": "outline",
-          "value": "#73777F"
-        },
-        {
-          "name": "outline_variant",
-          "value": "#C3C6CF"
-        },
-        {
-          "name": "error",
-          "value": "#BA1A1A"
-        },
-        {
-          "name": "on_error",
-          "value": "#FFFFFF"
-        }
-      ],
-      "typography": [
-        {
-          "name": "headline_medium",
-          "value": "Roboto, 1.75rem (28px) / 36px, weight 400"
-        },
-        {
-          "name": "title_large",
-          "value": "Roboto, 1.375rem (22px) / 28px, weight 400"
-        },
-        {
-          "name": "body_large",
-          "value": "Roboto, 1rem (16px) / 24px, weight 400"
-        },
-        {
-          "name": "body_small",
-          "value": "Roboto, 0.75rem (12px) / 16px, weight 400"
-        },
-        {
-          "name": "label_large",
-          "value": "Roboto, 0.875rem (14px) / 20px, weight 500"
-        }
-      ],
-      "shape": [
-        {
-          "name": "extra_small",
-          "value": "4px"
-        },
-        {
-          "name": "medium",
-          "value": "12px"
-        },
-        {
-          "name": "extra_large",
-          "value": "28px"
-        }
-      ]
-    }
+    "framework": "",
+    "state_management": "",
+    "design_notes": "",
+    "screens": [],
+    "shared_components": [],
+    "design_system": "material3"
   },
   "business_logic": {
-    "overview": "The page has one task: a visitor picks a country and the page shows it. The data is a fixed list inside index.html and the choice stays in the browser. There are no roles, no sign-in, no server calls and no stored data. The baseline controls (single sign-on, roles and audit for the people who deploy, encryption, backup, monitoring) belong to the customer's WebLogic server and deployment process, not to the page; they appear here as rules only where they limit what the change may do.",
-    "rules": [
-      {
-        "id": "r_one_country_shown",
-        "name": "Only the latest country is shown",
-        "description": "When the visitor picks a country, then the page shows that country and no longer shows any previously chosen country.",
-        "severity": "info",
-        "entity_refs": [
-          "e_selected_country"
-        ],
-        "triggered_by": [
-          "c_country_select"
-        ]
-      },
-      {
-        "id": "r_no_storage",
-        "name": "The choice is not stored",
-        "description": "When a country is picked, then the page keeps it in the browser only and must not save it, send it to a server or restore it after a reload.",
-        "severity": "block",
-        "entity_refs": [
-          "e_selected_country"
-        ],
-        "triggered_by": [
-          "c_country_select"
-        ]
-      },
-      {
-        "id": "r_start_empty",
-        "name": "Start with no country",
-        "description": "When the page opens or reloads, then the dropdown shows the prompt 'Select a country' and the display shows 'No country selected yet'. Assumed: chosen by Teksplan.",
-        "severity": "info",
-        "entity_refs": [
-          "e_country_option",
-          "e_selected_country"
-        ],
-        "triggered_by": [
-          "c_country_select",
-          "c_selected_country_display"
-        ]
-      },
-      {
-        "id": "r_prompt_not_a_country",
-        "name": "The prompt is not a country",
-        "description": "When the prompt option is the current value, then the page shows no selected country and the prompt is not offered as a country name.",
-        "severity": "warn",
-        "entity_refs": [
-          "e_country_option"
-        ],
-        "triggered_by": [
-          "c_country_select"
-        ]
-      },
-      {
-        "id": "r_descriptors_unchanged",
-        "name": "Deployment descriptors keep their behaviour",
-        "description": "When the page is changed and deployed, then WEB-INF/web.xml and WEB-INF/weblogic.xml must keep their behaviour and the page must still open at its current address. Nobody may override this within this change; a descriptor change needs a separate request. Assumed: the descriptor text was not seen.",
-        "severity": "block",
-        "entity_refs": [],
-        "triggered_by": [
-          "c_page_shell"
-        ]
-      },
-      {
-        "id": "r_accessible",
-        "name": "Accessible to keyboard and screen reader",
-        "description": "When the page is released, then the dropdown must work by keyboard alone, have a visible label and focus, and the selected country must be in a live region; a release without a passed accessibility check is stopped, and the release owner may override only with a written reason.",
-        "severity": "block",
-        "entity_refs": [
-          "e_selected_country"
-        ],
-        "triggered_by": [
-          "c_country_select",
-          "c_selected_country_display"
-        ]
-      },
-      {
-        "id": "r_release_pass",
-        "name": "Named test pass before release",
-        "description": "When a release is prepared, then a named test pass of the dropdown and the display of the selected country, on desktop and phone-sized screens, must be recorded before deployment; the release owner may override only with a written reason. Assumed: the repository has no automated tests.",
-        "severity": "block",
-        "entity_refs": [
-          "e_selected_country"
-        ],
-        "triggered_by": [
-          "c_page_shell"
-        ]
-      },
-      {
-        "id": "r_change_audit",
-        "name": "Deployment changes are audited",
-        "description": "When an administrator deploys or rolls back the page, then the customer's WebLogic and deployment process records who did it and when. Assumed: provided by the customer, not by the page.",
-        "severity": "warn",
-        "entity_refs": [
-          "e_audit_event"
-        ],
-        "triggered_by": [
-          "c_page_shell"
-        ]
-      }
-    ],
-    "workflows": [
-      {
-        "id": "w_select_country",
-        "name": "Visitor selects a country",
-        "trigger": "A visitor opens the page and wants to choose a country.",
-        "steps": [
-          {
-            "order": 1,
-            "actor": "Visitor",
-            "action": "Opens the page at its current address.",
-            "system_response": "The restyled page shows the centred dropdown on the prompt 'Select a country' and 'No country selected yet' (rule r_start_empty)."
-          },
-          {
-            "order": 2,
-            "actor": "Visitor",
-            "action": "Opens the dropdown by click, tap or keyboard.",
-            "system_response": "The alphabetical list of country names is shown."
-          },
-          {
-            "order": 3,
-            "actor": "Visitor",
-            "action": "Picks one country name.",
-            "system_response": "The dropdown shows the name and the page shows 'Selected country: <name>' straight away; a screen reader announces it (rules r_one_country_shown, r_accessible)."
-          },
-          {
-            "order": 4,
-            "actor": "Nobody (system)",
-            "action": "Keeps the choice in the browser only.",
-            "system_response": "Nothing is saved or sent; a reload returns to the prompt (rule r_no_storage)."
-          }
-        ],
-        "rule_refs": [
-          "r_start_empty",
-          "r_one_country_shown",
-          "r_no_storage",
-          "r_accessible"
-        ]
-      },
-      {
-        "id": "w_change_country",
-        "name": "Visitor changes the country",
-        "trigger": "A visitor who has already picked a country picks a different one.",
-        "steps": [
-          {
-            "order": 1,
-            "actor": "Visitor",
-            "action": "Opens the dropdown again and picks another country.",
-            "system_response": "The dropdown shows the new name."
-          },
-          {
-            "order": 2,
-            "actor": "Visitor",
-            "action": "Reads the page.",
-            "system_response": "The page shows only the new country and no longer shows the previous one (rule r_one_country_shown)."
-          }
-        ],
-        "rule_refs": [
-          "r_one_country_shown"
-        ]
-      },
-      {
-        "id": "w_release_and_rollback",
-        "name": "Administrator releases and rolls back the page",
-        "trigger": "A WebLogic administrator prepares the restyled page for release.",
-        "steps": [
-          {
-            "order": 1,
-            "actor": "Tester",
-            "action": "Runs the named test pass for the dropdown, the display, keyboard use and screen reader on desktop and phone sizes.",
-            "system_response": "The pass result is recorded; release stops if a check fails (rules r_release_pass, r_accessible)."
-          },
-          {
-            "order": 2,
-            "actor": "WebLogic administrator",
-            "action": "Deploys the tagged version by the documented steps.",
-            "system_response": "The page opens at its current address with the new look, the descriptors behave as before and the deployment is audited (rules r_descriptors_unchanged, r_change_audit)."
-          },
-          {
-            "order": 3,
-            "actor": "WebLogic administrator",
-            "action": "If the page fails, redeploys the earlier tagged version.",
-            "system_response": "The previous 'Hello world' page is served at the same address and the rollback is audited (rule r_change_audit)."
-          }
-        ],
-        "rule_refs": [
-          "r_release_pass",
-          "r_accessible",
-          "r_descriptors_unchanged",
-          "r_change_audit"
-        ]
-      }
-    ]
+    "overview": "",
+    "rules": [],
+    "workflows": []
   },
   "tasks": [
     {
       "id": "t1",
       "order": 1,
-      "goal": "Capture the current 'Hello world' version as a tagged baseline so every later change has a proven way back (production grade requires rollback, and the request says the existing deployment must keep working).",
+      "goal": "A tagged baseline of the current site and a before-state archive exist, so the rollback has a known earlier version (production grade requires a tested way back).",
       "component_refs": [
-        "c_release_recovery",
+        "c_release_rollback",
         "c_weblogic_deployment"
       ],
       "inputs": [
-        "Repository at commit 67fd1b2 with index.html, WEB-INF/web.xml and WEB-INF/weblogic.xml",
-        "README.md deployment steps"
+        "Current repository at commit 67fd1b2",
+        "Current index.html, WEB-INF/web.xml and WEB-INF/weblogic.xml"
       ],
       "outputs": [
-        "A version tag named 'baseline-hello-world' on the current commit",
-        "A new file docs/release/rollback.md stating how to redeploy the tagged version"
+        "Tagged baseline of the current site in the repository",
+        "Deployable archive of the current site kept as the rollback version (new, outside the repository)",
+        "Before screenshots of index.html at desktop, tablet and phone widths (new, docs/release/before/)"
       ],
       "files_touched": [
-        "docs/release/rollback.md (new)",
-        "WEB-INF/web.xml (read only)",
-        "WEB-INF/weblogic.xml (read only)"
+        "docs/release/before/ (new)"
       ],
       "acceptance_criteria": [
-        "List the repository tags and see 'baseline-hello-world' pointing at the commit whose index.html body reads 'Hello world'",
-        "Open docs/release/rollback.md and see the steps to redeploy the tagged version in the WebLogic Console and the check that the page opens at / afterwards",
-        "Compare WEB-INF/web.xml and WEB-INF/weblogic.xml with the tag: they are identical (context root stays /)"
+        "List the repository tags and see the baseline tag pointing at the current commit",
+        "Open the archived version's index.html and see the same 'Hello world' page as the live site",
+        "Open docs/release/before/ and find one screenshot per width: desktop, tablet and phone"
       ],
       "complexity": "s",
       "depends_on": []
@@ -729,25 +202,27 @@
     {
       "id": "t2",
       "order": 2,
-      "goal": "Deliver a working thin slice: the existing page shows a native country dropdown that displays the chosen country straight away (R2, R3, R4).",
+      "goal": "The modern visual style exists as one static stylesheet with self-hosted fonts, readable contrast, visible keyboard focus and a responsive layout, so R1 can be delivered without behaviour.",
       "component_refs": [
-        "c_portal_page"
+        "c_stylesheet"
       ],
       "inputs": [
-        "Existing index.html, baseline tagged in t1",
-        "Country list of the world by common English names, alphabetical, embedded in the page"
+        "Baseline from t1",
+        "Existing index.html content as the only content to style"
       ],
       "outputs": [
-        "index.html with a labelled native select starting on 'Select a country', the embedded alphabetical country options, and a live region showing the selected country, replacing any previous choice"
+        "Stylesheet with colours, spacing, responsive layout and focus styles (new, css/style.css)",
+        "Self-hosted font files (new, css/fonts/)"
       ],
       "files_touched": [
-        "index.html"
+        "css/style.css (new)",
+        "css/fonts/ (new)"
       ],
       "acceptance_criteria": [
-        "Open the page: a dropdown labelled 'Country' shows 'Select a country' and no selected country is displayed",
-        "Open the dropdown: country names are listed in alphabetical order and one can be selected",
-        "Select 'France': the page shows 'France' at once; then select 'Japan': the page shows 'Japan' and no longer shows 'France'",
-        "Reload the page: the dropdown is back on the prompt and no country is shown (nothing is stored)"
+        "Open css/style.css and find no script, no external URL and no import from a third-party CDN",
+        "Run a contrast checker on the text and background colour pairs and see every pair at least 4.5:1 (WCAG 2.2 AA)",
+        "Press Tab on a test page using the stylesheet and see a visible focus outline on each focusable element",
+        "Resize a test page to phone, tablet and desktop widths and see no horizontal scrolling"
       ],
       "complexity": "m",
       "depends_on": [
@@ -757,30 +232,27 @@
     {
       "id": "t3",
       "order": 3,
-      "goal": "Make the page stylish with the dropdown centred horizontally and vertically on desktop and phone-sized screens (R1, R2), against a design that a named person has agreed in writing before styling starts.",
+      "goal": "The existing home page shows the new look at the same address with the same content, by adding only a stylesheet link, a viewport setting and class names.",
       "component_refs": [
-        "c_portal_page"
+        "c_page_markup"
       ],
       "inputs": [
-        "index.html from t2",
-        "Design direction (colours, typography, mood) agreed in writing by the customer's named design approver before this task starts, recorded with approver name and date in docs/release/design-approval.md (new)"
+        "css/style.css from t2",
+        "Existing index.html"
       ],
       "outputs": [
-        "docs/release/design-approval.md (new) naming the approver, the approval date and the agreed look",
-        "index.html with embedded CSS: polished layout, typography and colours, responsive viewport setting, dropdown centred both ways, visible focus style and sufficient colour contrast"
+        "index.html linked to the stylesheet with a viewport setting and class names, text unchanged"
       ],
       "files_touched": [
-        "index.html",
-        "docs/release/design-approval.md (new)"
+        "index.html"
       ],
       "acceptance_criteria": [
-        "Open docs/release/design-approval.md: it names the approver, the approval date (earlier than the styling work) and the agreed look",
-        "Open the page at desktop width: it no longer looks like the plain 'Hello world' page and the named approver confirms the look matches docs/release/design-approval.md",
-        "At 1280x800 and at 390x844 the dropdown sits in the middle of the window both horizontally and vertically",
-        "Press Tab: a visible focus outline appears on the dropdown",
-        "Run a colour contrast check on the label, dropdown and selected-country text: all meet WCAG 2.2 AA ratios (4.5:1 for normal text)"
+        "Open / and see the modern style applied with the text 'Hello world' unchanged",
+        "Compare the old and new index.html and see only a stylesheet link, a viewport meta tag and class attributes added; no script and no new link or element with behaviour",
+        "Open the page at phone width and see readable text with no sideways scrolling",
+        "Confirm the page title is still 'Portal Title'"
       ],
-      "complexity": "m",
+      "complexity": "s",
       "depends_on": [
         "t2"
       ]
@@ -788,27 +260,30 @@
     {
       "id": "t4",
       "order": 4,
-      "goal": "Prove the page can be used by keyboard and screen reader, as the success criteria require.",
+      "goal": "The refreshed site installs on the existing WebLogic server through the same Console steps, unchanged descriptors and correct static caching, so visitors get the new look.",
       "component_refs": [
-        "c_portal_page"
+        "c_weblogic_deployment"
       ],
       "inputs": [
-        "Styled index.html from t3"
+        "Refreshed index.html from t3",
+        "css/style.css and fonts from t2",
+        "Unchanged WEB-INF/web.xml and WEB-INF/weblogic.xml",
+        "A staging WebLogic server"
       ],
       "outputs": [
-        "Accessibility fixes in index.html if needed (label tied to the select, live region announcing the choice, language attribute set)",
-        "A recorded result in docs/release/test-pass.md (new) for the keyboard and screen-reader checks"
+        "Refreshed site deployed to staging through the WebLogic Console",
+        "Note of the static caching check (new, docs/release/staging-check.md)"
       ],
       "files_touched": [
-        "index.html",
-        "docs/release/test-pass.md (new)"
+        "docs/release/staging-check.md (new)"
       ],
       "acceptance_criteria": [
-        "With the mouse unplugged, Tab reaches the dropdown, arrow keys change the country and the selected country appears on the page",
-        "With a screen reader on, the dropdown is announced with the name 'Country' and a newly chosen country is read out",
-        "An automated WCAG 2.2 AA scan of the page reports no errors"
+        "Run a diff of WEB-INF/web.xml and WEB-INF/weblogic.xml against the baseline tag and see no difference",
+        "Install through the WebLogic Console using the README steps and see the deployment in the Active state",
+        "Open the staging address over HTTPS and see the styled page, with the stylesheet and font files returning HTTP 200",
+        "Reload after a second deployment and see the new stylesheet, not a cached old one"
       ],
-      "complexity": "s",
+      "complexity": "m",
       "depends_on": [
         "t3"
       ]
@@ -816,127 +291,119 @@
     {
       "id": "t5",
       "order": 5,
-      "goal": "Add security response headers where WebLogic allows, as the production baseline asks, without changing how the page is served.",
+      "goal": "The refresh is proven visual only, readable and responsive in the visitors' browsers, by manual before/after comparison because the repository has no automated tests.",
       "component_refs": [
-        "c_weblogic_deployment"
+        "c_release_rollback",
+        "c_page_markup",
+        "c_stylesheet"
       ],
       "inputs": [
-        "Existing WEB-INF/weblogic.xml and web.xml",
-        "Customer's WebLogic version (to be confirmed)"
+        "Before screenshots from t1",
+        "Staging deployment from t4"
       ],
       "outputs": [
-        "A documented list in docs/release/hardening.md (new) of the headers applied at the WebLogic server or in front of it, and those not possible, with reasons",
-        "Confirmation that TLS and encrypted storage are in place at the server"
+        "After screenshots at three widths (new, docs/release/after/)",
+        "Signed comparison and accessibility record (new, docs/release/review.md)"
       ],
       "files_touched": [
-        "docs/release/hardening.md (new)",
-        "WEB-INF/web.xml (read only)",
-        "WEB-INF/weblogic.xml (read only)"
+        "docs/release/after/ (new)",
+        "docs/release/review.md (new)"
       ],
       "acceptance_criteria": [
-        "Request the page address over https and see the headers listed in hardening.md in the response",
-        "Request the page over http and see it refused or redirected to https",
-        "Confirm with the administrators in hardening.md that the file storage is encrypted at rest",
-        "Compare WEB-INF/web.xml and WEB-INF/weblogic.xml with the baseline tag: behaviour is unchanged"
+        "Open docs/release/review.md and see a before/after pair for each of desktop, tablet and phone widths",
+        "Check each page address before and after and see the same address, the same text and the same functions, with no difference in behaviour",
+        "Open the staging site in current Chrome, Firefox, Edge and Safari and see no layout break in any",
+        "Complete a keyboard-only pass and a contrast check and see both recorded as passed in review.md"
       ],
-      "complexity": "s",
+      "complexity": "m",
       "depends_on": [
-        "t1"
+        "t4"
       ]
     },
     {
       "id": "t6",
       "order": 6,
-      "goal": "Set up availability monitoring because production grade requires an alert when the page stops responding, and show the alert fires.",
+      "goal": "The customer approves the new look and the rollback is proven, so release can go ahead (the request gives rollback by redeploying the earlier version as a success criterion).",
       "component_refs": [
-        "c_availability_monitor"
+        "c_release_rollback",
+        "c_weblogic_deployment"
       ],
       "inputs": [
-        "Page URL on WebLogic",
-        "Customer's monitoring and alerting tool and OpenTelemetry collector (to be named by the customer)"
+        "Review record from t5",
+        "Rollback archive from t1",
+        "Staging server from t4"
       ],
       "outputs": [
-        "An availability probe of the page URL",
-        "WebLogic logs and metrics sent through OpenTelemetry",
-        "An alert rule with a named recipient, written up in docs/release/monitoring.md (new) together with the result of a forced-failure test"
+        "Customer approval recorded in docs/release/review.md",
+        "Rollback test record (new, docs/release/rollback-test.md)"
       ],
       "files_touched": [
-        "docs/release/monitoring.md (new)"
+        "docs/release/review.md",
+        "docs/release/rollback-test.md (new)"
       ],
       "acceptance_criteria": [
-        "The monitoring dashboard shows the page URL as up with a recent check time",
-        "Stop the deployment on a test server: an alert reaches the named recipient within the stated interval, and monitoring.md records the time of the stop and of the alert",
-        "Restart the deployment: the dashboard shows the page URL as up again and the alert clears",
-        "Server log entries for the page appear in the logging tool"
+        "Open review.md and see the customer reviewer's named approval of the before/after comparison with a date",
+        "On staging redeploy the baseline archive through the Console and see the old 'Hello world' page served",
+        "Redeploy the refreshed version again and see the new look, with the rollback time recorded at or under 1 hour"
       ],
-      "complexity": "m",
+      "complexity": "s",
       "depends_on": [
-        "t1"
+        "t5"
       ]
     },
     {
       "id": "t7",
       "order": 7,
-      "goal": "Back up the deployed site files with a 24-hour recovery point, show a backup restores, and write the restore runbook, as the success criteria require.",
+      "goal": "Operators are alerted if the site stops serving pages after release (the request requires monitoring and an alert).",
       "component_refs": [
-        "c_release_recovery"
+        "c_monitoring"
       ],
       "inputs": [
-        "Baseline tag from t1",
-        "Customer's backup facility"
+        "Customer's existing uptime probe or OpenTelemetry-compatible monitoring",
+        "Staging address from t4"
       ],
       "outputs": [
-        "A scheduled backup of the deployed site files at least every 24 hours",
-        "docs/release/runbook.md (new) with restore steps, RPO 24 h and RTO 4 h"
+        "Uptime check on the home page",
+        "Alert to the operators' contact",
+        "Record of the alert test (new, docs/release/monitoring.md)"
       ],
       "files_touched": [
-        "docs/release/runbook.md (new)"
+        "docs/release/monitoring.md (new)"
       ],
       "acceptance_criteria": [
-        "The backup log shows a successful backup within the last 24 hours",
-        "Restore the latest backup onto a test server: index.html and WEB-INF files match the deployed ones and the page opens at /",
-        "Following only runbook.md, someone other than the author restores the page on a test server and the page opens at / within 4 hours",
-        "runbook.md states the recovery point of 24 hours and who to call"
+        "Open the monitoring dashboard and see the home page check reporting up",
+        "Stop the staging deployment and see an alert reach the operators within the stated check interval",
+        "Restart the deployment and see the check recover and the alert clear"
       ],
       "complexity": "s",
       "depends_on": [
-        "t1"
+        "t4"
       ]
     },
     {
       "id": "t8",
       "order": 8,
-      "goal": "Release the change to WebLogic by the documented steps after a named test pass (the request requires deployment by documented steps and a test pass before release).",
+      "goal": "The operators have a short runbook for the staged rollout and rollback, since the production grade calls for rollout, rollback and runbooks.",
       "component_refs": [
-        "c_release_recovery",
-        "c_weblogic_deployment",
-        "c_portal_page"
+        "c_release_rollback"
       ],
       "inputs": [
-        "Finished index.html from t4",
-        "Hardening from t5, monitoring from t6, runbook from t7",
-        "Browser list: current desktop and mobile browsers"
+        "Rollback record from t6",
+        "Monitoring record from t7",
+        "README.md Console install steps"
       ],
       "outputs": [
-        "docs/release/test-pass.md completed with a named pass of dropdown, selected-country display, keyboard, screen reader, phone and desktop",
-        "docs/release/deploy.md (new) with the deployment steps",
-        "A release tag 'release-country-dropdown'"
+        "Operator runbook (new, docs/release/runbook.md)"
       ],
       "files_touched": [
-        "docs/release/test-pass.md",
-        "docs/release/deploy.md (new)",
-        "index.html (read only)"
+        "docs/release/runbook.md (new)"
       ],
       "acceptance_criteria": [
-        "test-pass.md lists each check, the browser, the tester's name and a pass result, all passing",
-        "After deploying by deploy.md, the page opens at its current address and shows the dropdown",
-        "Pick a country on the deployed page: it is shown at once; the tag 'release-country-dropdown' exists on the deployed commit",
-        "The monitoring probe stays up throughout the release"
+        "Open runbook.md and find steps for staged rollout, go or no-go check, rollback with RPO as the last tagged version and RTO of 1 hour, and who to alert",
+        "Have an operator who did not write it follow the rollback steps on staging and see the earlier look restored"
       ],
-      "complexity": "m",
+      "complexity": "s",
       "depends_on": [
-        "t4",
-        "t5",
         "t6",
         "t7"
       ]
@@ -944,30 +411,32 @@
     {
       "id": "t9",
       "order": 9,
-      "goal": "Prove rollback works by rehearsing a redeploy of the tagged baseline, as the production grade and the success criteria require a way back to the previous page.",
+      "goal": "The refreshed site is released to production in stages and verified, with monitoring live.",
       "component_refs": [
-        "c_release_recovery",
-        "c_weblogic_deployment"
+        "c_release_rollback",
+        "c_weblogic_deployment",
+        "c_monitoring"
       ],
       "inputs": [
-        "Release deployed in t8 and tag 'release-country-dropdown'",
-        "Tag 'baseline-hello-world' and docs/release/rollback.md from t1"
+        "Approval from t6",
+        "Runbook from t8",
+        "Monitoring from t7",
+        "Production WebLogic server"
       ],
       "outputs": [
-        "docs/release/rollback.md updated with the rehearsal date, the person who ran it and the time taken"
+        "Refreshed site live on production",
+        "Release record (new, docs/release/release-log.md)"
       ],
       "files_touched": [
-        "docs/release/rollback.md",
-        "WEB-INF/web.xml (read only)",
-        "WEB-INF/weblogic.xml (read only)"
+        "docs/release/release-log.md (new)"
       ],
       "acceptance_criteria": [
-        "Redeploy 'baseline-hello-world' by rollback.md: the page opens at the same address showing 'Hello world'",
-        "Redeploy 'release-country-dropdown': the page opens at the same address and the dropdown returns",
-        "WEB-INF/web.xml and WEB-INF/weblogic.xml are identical in both deployments and the context root stays /",
-        "rollback.md records the rehearsal date, the person and the time taken, and the monitoring probe shows the page up after each redeploy"
+        "After the staged step, open the production address over HTTPS and see the new look with the same content and function",
+        "Open the monitoring dashboard and see the home page check up after release",
+        "Open release-log.md and see the go or no-go decision, its time, and the name of the decider",
+        "Confirm the rollback archive is still available and the baseline tag exists"
       ],
-      "complexity": "s",
+      "complexity": "m",
       "depends_on": [
         "t8"
       ]
@@ -976,18 +445,18 @@
   "phases": [
     {
       "number": 1,
-      "title": "Stylish page with working country dropdown",
+      "title": "Refreshed site working on staging",
       "tasks": [
         "t1",
         "t2",
-        "t3"
+        "t3",
+        "t4"
       ]
     },
     {
       "number": 2,
-      "title": "Accessibility, hardening, monitoring and backup",
+      "title": "Verified, approved and monitored",
       "tasks": [
-        "t4",
         "t5",
         "t6",
         "t7"
@@ -995,57 +464,14 @@
     },
     {
       "number": 3,
-      "title": "Release and rollback rehearsal",
+      "title": "Runbook and production release",
       "tasks": [
         "t8",
         "t9"
       ]
     }
   ],
-  "risks": [
-    {
-      "id": "r1",
-      "description": "When the restyled index.html is deployed over the current page, a mistake in the page or in the WEB-INF descriptors can leave the site blank or unreachable at its current address, so every visitor loses the page. The repository has no tests, no CI and no build step, so nothing checks the change before release. The text of web.xml and weblogic.xml was read, but behaviour on the customer's WebLogic version is unconfirmed.",
-      "severity": "medium",
-      "mitigation": "The coding agent changes only index.html and leaves WEB-INF untouched. Before release the customer's test owner runs a named browser pass on a staging WebLogic: the page opens at the root address, the dropdown works, and the selected country shows. The coding agent tags the current 'Hello world' version first, and the customer's administrator rehearses the redeploy of that tag once, shown by the old page returning."
-    },
-    {
-      "id": "r2",
-      "description": "When the tagged baseline or the site backup is missing or untested, a bad deployment cannot be reversed within the target, so the page stays down for visitors. The 24-hour recovery point and 4-hour recovery time are Teksplan's assumptions, not customer targets.",
-      "severity": "medium",
-      "mitigation": "The customer's named service owner confirms or corrects the recovery point and recovery time targets in writing before the staging test pass starts, and no later than the release go/no-go decision; the release does not proceed while they stay unconfirmed. The customer's administrator restores the site from backup in a test run before release and records the time, shown by the page serving again from the restored files and the recorded time being within the confirmed recovery time. The coding agent writes the restore and rollback runbook."
-    },
-    {
-      "id": "r3",
-      "description": "When the page stops being served, for example WebLogic is down or the deployment is stopped, nobody is told, so visitors see an error until someone notices. The overview names a single server in one region, with no redundancy.",
-      "severity": "medium",
-      "mitigation": "The customer sets up an availability probe on the page URL with an alert to a named on-call contact. The coding agent documents the probe in the runbook. A tester stops the deployment in staging and confirms the alert arrives. The customer decides whether one server is acceptable for the promised hours."
-    },
-    {
-      "id": "r4",
-      "description": "When the dropdown is styled for looks, the select can lose its visible label, colour contrast or keyboard focus, or the selected country may not be announced. Keyboard and screen-reader visitors then cannot use the page. The conformance level is not stated in the request.",
-      "severity": "medium",
-      "mitigation": "The customer chooses the accessibility level, with WCAG 2.2 AA as the usual choice. The coding agent keeps the native select with a visible label, visible focus and a live region for the chosen country. The tester completes the pick with the keyboard alone and with a screen reader, then repeats it on a phone-sized screen."
-    },
-    {
-      "id": "r5",
-      "description": "When the static page is served without security headers or over plain HTTP, browsers get no protection against framing or content sniffing, and visitors may be exposed to injected content. WebLogic may not allow every header to be set, and the baseline TLS and encrypted storage are assumed rather than confirmed.",
-      "severity": "low",
-      "mitigation": "The customer's administrator confirms that HTTPS is enforced (plain HTTP requests are redirected or refused) and sets the security headers WebLogic allows, then reports in writing any that it cannot. The coding agent keeps the page free of inline secrets and third-party scripts. Before release a tester requests the deployed page and checks the response for: Content-Type with a charset, X-Content-Type-Options set to nosniff, a framing control (X-Frame-Options or a Content-Security-Policy frame-ancestors rule), and Strict-Transport-Security. Any missing header is either fixed or recorded by the customer as an accepted gap. Which ASVS version and level apply is the customer's decision."
-    },
-    {
-      "id": "r6",
-      "description": "When the country list is typed by hand, names can be missing, misspelled or politically contested, and a visitor may not find their country. The customer gave no list.",
-      "severity": "low",
-      "mitigation": "The customer approves the country list and its naming policy before release. The coding agent keeps the list in alphabetical order and a tester checks that a sample of countries appears and selects correctly."
-    },
-    {
-      "id": "r7",
-      "description": "When the stale generated files in docs are read as requirements, they describe a different goal, a personal landing page. They could pull the build away from this request or be published with the site, where visitors could read internal planning files.",
-      "severity": "low",
-      "mitigation": "The coding agent treats docs as data and does not build from it, and the release steps in the runbook package only index.html and WEB-INF, excluding docs. Before release the customer's administrator confirms the deployed package excludes docs, shown by a request to the docs path on the deployed site returning not found."
-    }
-  ],
+  "risks": [],
   "citations": [
     {
       "id": "repo-1",
@@ -1059,7 +485,7 @@
       },
       "title": "README.md",
       "snippet": "1: # SimpleWeblogicHTML\n2: Simple demo website example for deployment into Weblogic document Root\n3: \n4: >Oracle Weblogic is a common web application server for deploying Java based web applications. In many architectures a standard HTTP server (Apache, IIS) is used to serve static content “in front” of a Weblogic server. There are times when \n5: \n6: Checkout the Blog for more details:\n7: http://b…",
-      "retrieved_at": "2026-12-16T05:52:56.111936707Z"
+      "retrieved_at": "2026-12-16T05:59:12.024801159Z"
     },
     {
       "id": "repo-2",
@@ -1073,7 +499,7 @@
       },
       "title": "index.html",
       "snippet": "1: <html>\n2: <header><title>Portal Title</title></header>\n3: <body>\n4: Hello world\n5: </body>\n6: </html>",
-      "retrieved_at": "2026-12-16T05:52:56.111961491Z"
+      "retrieved_at": "2026-12-16T05:59:12.02480484Z"
     },
     {
       "id": "repo-3",
@@ -1087,7 +513,7 @@
       },
       "title": "WEB-INF/web.xml",
       "snippet": "1: <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n2: <web-app xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://java.sun.com/xml/ns/javaee\" xmlns:web=\"http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd\" xsi:schemaLocation=\"http://java.sun.com/xml/ns/javaee http://java.sun.com\n3:  <display-name>Portal</display-name>\n4:  <welcome-file-list>\n5:   <welcome-file>index.html</welcome-file>\n6:  <…",
-      "retrieved_at": "2026-12-16T05:52:56.111968672Z"
+      "retrieved_at": "2026-12-16T05:59:12.024812391Z"
     },
     {
       "id": "repo-4",
@@ -1101,7 +527,7 @@
       },
       "title": "WEB-INF/weblogic.xml",
       "snippet": "1: <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n2: <weblogic-web-app xmlns=\"http://www.bea.com/ns/weblogic/weblogic-web-app\">\n3:  <context-root>/</context-root>\n4: </weblogic-web-app>",
-      "retrieved_at": "2026-12-16T05:52:56.111972229Z"
+      "retrieved_at": "2026-12-16T05:59:12.024815675Z"
     },
     {
       "id": "repo-5",
@@ -1115,7 +541,7 @@
       },
       "title": "docs/plan/plan.json",
       "snippet": "1: {\n2:   \"schema_version\": 1,\n3:   \"id\": \"a6f73cf7-9d5a-42ef-8fb7-06bbee9fcc0c\",\n4:   \"kind\": \"application\",\n5:   \"grade\": \"production\",\n6:   \"created_at\": \"2026-12-16T04:29:51.054730759Z\",\n7:   \"user_request\": \"Objective: a stylish personal landing page about the customer.\\nRequirements:\\n1. Provide a page that is stylish.\\n2. The page is a personal landing page about the customer.\\n3. The page …",
-      "retrieved_at": "2026-12-16T05:52:56.111979893Z"
+      "retrieved_at": "2026-12-16T05:59:12.024824529Z"
     },
     {
       "id": "repo-6",
@@ -1129,29 +555,40 @@
       },
       "title": "docs/plan/tasks.json",
       "snippet": "1: [\n2:   {\n3:     \"id\": \"t1\",\n4:     \"order\": 1,\n5:     \"goal\": \"Capture the current 'Hello world' version as a tagged baseline so every later change has a proven way back (required by R6 production-grade rollback and R5 keep-deployment).\",\n6:     \"component_refs\": [\n7:       \"c_weblogic_deployment\"\n8:     ],",
-      "retrieved_at": "2026-12-16T05:52:56.111985335Z"
+      "retrieved_at": "2026-12-16T05:59:12.024829971Z"
     },
     {
       "id": "find-1",
       "source": {
         "kind": "web",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select"
+        "url": "https://www.w3.org/TR/WCAG22/"
       },
-      "title": "MDN Web Docs: the select element",
-      "snippet": "MDN documents the native HTML select element, which gives the country dropdown keyboard and screen-reader behaviour with no library, so it suits a static page. It is not from a listed source; confirm the path still opens, because MDN has reorganised its reference URLs.",
-      "retrieved_at": "2026-12-16T05:53:13.611861616Z",
-      "verified_at": "2026-12-16T05:53:13.611862471Z"
+      "title": "WCAG 2.2 (W3C Recommendation)",
+      "snippet": "W3C's current Web Content Accessibility Guidelines define testable success criteria (contrast, focus visibility, target size) a restyled UI should meet. It matters because a visual refresh can break contrast or focus states; the customer should set the target conformance level. Not from a listed source; I could not open the page, so confirm the address opens.",
+      "retrieved_at": "2026-12-16T05:59:27.598303118Z",
+      "verified_at": "2026-12-16T05:59:27.598303645Z"
     },
     {
       "id": "find-2",
       "source": {
         "kind": "web",
-        "url": "https://www.w3.org/TR/WCAG22/"
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
       },
-      "title": "WCAG 2.2 (W3C Recommendation)",
-      "snippet": "W3C's current accessibility standard. It requires a visible label or name for each form control, sufficient colour contrast and visible keyboard focus, so the styling must keep the dropdown usable. It is not from a listed source; the conformance level (AA is typical) is for the customer to choose, as the request does not state one.",
-      "retrieved_at": "2026-12-16T05:53:13.611864513Z",
-      "verified_at": "2026-12-16T05:53:13.611864575Z"
+      "title": "MDN Web Docs: CSS",
+      "snippet": "Mozilla's reference documents current CSS features such as custom properties, flexbox, grid and media queries, which can restyle a static site without changing its framework or behaviour. Not from a listed source; confirm browser support against the customer's visitors.",
+      "retrieved_at": "2026-12-16T05:59:27.598306405Z",
+      "verified_at": "2026-12-16T05:59:27.598306478Z"
+    },
+    {
+      "id": "find-3",
+      "source": {
+        "kind": "web",
+        "url": "https://web.dev/learn/design"
+      },
+      "title": "web.dev Learn Responsive Design",
+      "snippet": "Google's guide covers responsive layout practice that is typical of a current-day look on phones and desktops. It matters because an old site often lacks mobile layouts; a refresh needs this without adding features. Vendor guidance, not from a listed source; confirm the page opens.",
+      "retrieved_at": "2026-12-16T05:59:27.598308555Z",
+      "verified_at": "2026-12-16T05:59:27.598308628Z"
     },
     {
       "id": "find-4",
@@ -1160,64 +597,67 @@
         "url": "https://docs.oracle.com/en/middleware/standalone/weblogic-server/"
       },
       "title": "Oracle WebLogic Server documentation",
-      "snippet": "Oracle's documentation root for WebLogic Server, where the static-content deployment and web application descriptor guidance for the document root can be confirmed. It is not from a listed source; the customer's WebLogic version is not stated, so confirm the matching documentation set and the behaviour of caching and content types.",
-      "retrieved_at": "2026-12-16T05:53:13.611866243Z",
-      "verified_at": "2026-12-16T05:53:13.611866299Z"
+      "snippet": "Oracle's documentation root for WebLogic Server covers how static content is packaged and deployed in a web application. It matters because the refreshed CSS, images and fonts must be redeployed to the existing server, and caching of static resources should be checked. Not from a listed source; confirm the version the customer runs and its support status.",
+      "retrieved_at": "2026-12-16T05:59:27.598312969Z",
+      "verified_at": "2026-12-16T05:59:27.598313058Z"
     },
     {
       "id": "find-5",
       "source": {
         "kind": "web",
-        "url": "https://owasp.org/www-project-asvs/"
+        "url": "https://owasp.org/www-project-secure-headers/"
       },
-      "title": "OWASP Application Security Verification Standard (ASVS)",
-      "snippet": "OWASP's project page for ASVS, a checklist of web security controls. It matters here only for baseline items on a static page, such as security headers and no secrets in the code. It is not from a listed source; confirm which ASVS version and level apply, since the request names none.",
-      "retrieved_at": "2026-12-16T05:53:13.611869313Z",
-      "verified_at": "2026-12-16T05:53:13.611869432Z"
+      "title": "OWASP Secure Headers Project",
+      "snippet": "OWASP lists HTTP response headers such as Content-Security-Policy. It matters because new fonts, scripts or CDN assets in a refresh may need changes to such headers on the server. Not from a listed source; this is evidence for review and adds no scope.",
+      "retrieved_at": "2026-12-16T05:59:27.598314752Z",
+      "verified_at": "2026-12-16T05:59:27.598314818Z"
     }
   ],
   "claim_sources": {
-    "c_portal_page": [
-      "repo-2",
-      "find-1",
-      "find-2"
+    "c_page_markup": [
+      "repo-2"
     ],
-    "c_release_recovery": [
-      "repo-1"
+    "c_release_rollback": [
+      "repo-6"
+    ],
+    "c_stylesheet": [
+      "find-1",
+      "find-2",
+      "find-3"
     ],
     "c_weblogic_deployment": [
       "repo-3",
-      "repo-4"
-    ],
-    "r4": [
-      "find-1",
-      "find-2"
-    ],
-    "r5": [
-      "find-5"
+      "repo-4",
+      "find-4"
     ],
     "t1": [
       "repo-1",
-      "repo-3",
-      "repo-4"
+      "repo-2"
     ],
     "t2": [
       "find-1",
-      "repo-2"
+      "find-2",
+      "find-3",
+      "find-5"
     ],
     "t3": [
+      "repo-2",
       "find-2"
     ],
     "t4": [
-      "find-1",
-      "find-2"
+      "find-4",
+      "repo-3",
+      "repo-4"
     ],
     "t5": [
-      "find-5",
+      "find-1",
+      "find-3"
+    ],
+    "t6": [
       "find-4"
     ],
     "t8": [
-      "find-4"
+      "repo-1"
     ],
     "t9": [
       "find-4"
@@ -1225,85 +665,36 @@
   },
   "requirement_tasks": {
     "R1": [
-      "t3",
-      "t8"
-    ],
-    "R2": [
       "t2",
       "t3",
-      "t8"
+      "t4",
+      "t5",
+      "t6",
+      "t9"
+    ],
+    "R2": [
+      "t1",
+      "t3",
+      "t4",
+      "t5",
+      "t6",
+      "t8",
+      "t9"
     ],
     "R3": [
       "t2",
+      "t3",
       "t4",
-      "t8"
-    ],
-    "R4": [
-      "t2",
-      "t4",
-      "t8"
+      "t5",
+      "t9"
     ]
   },
+  "skipped_stages": [
+    "risk_reviewer"
+  ],
   "confidence": {
     "threshold": 0.95,
-    "sections": [
-      {
-        "section": "problem",
-        "score": 0.95,
-        "citation_ids": [
-          "repo-2"
-        ],
-        "notes": ""
-      },
-      {
-        "section": "architecture",
-        "score": 0.95,
-        "citation_ids": [
-          "repo-2",
-          "repo-3",
-          "repo-4",
-          "find-1",
-          "find-2"
-        ],
-        "notes": ""
-      },
-      {
-        "section": "data_model",
-        "score": 0.95,
-        "citation_ids": [],
-        "notes": ""
-      },
-      {
-        "section": "stack",
-        "score": 0.9,
-        "citation_ids": [
-          "repo-2",
-          "repo-3",
-          "repo-4",
-          "find-1",
-          "find-2"
-        ],
-        "notes": "The find-1 snippet says it is not from a listed source and that the MDN path should be confirmed. Either cite a source whose snippet states that a native select gives keyboard and screen-reader behaviour, or mark the claim as an assumption. find-4 and find-5 are cited only as general references and back no specific claim; remove them from citation_ids, or tie each to the claim it supports."
-      },
-      {
-        "section": "tasks",
-        "score": 0.9,
-        "citation_ids": [
-          "repo-2",
-          "repo-3",
-          "repo-4"
-        ],
-        "notes": "The digest shows t3 and t7 flagged as oversized, and the tasks section is cut after t3. Check that the t3 split leaves one checkable deliverable per task. Add an acceptance criterion to t3 stating who confirms the design approval and what happens if the approver does not respond. Each of the monitoring, backup and restore, runbook and release tasks needs criteria a reviewer can check, such as the alert arriving after the deployment is stopped in staging, the restore time recorded against the confirmed recovery time, and the security-header check from r5."
-      },
-      {
-        "section": "risks",
-        "score": 0.9,
-        "citation_ids": [
-          "find-5"
-        ],
-        "notes": "The r1 to r5 risks use WebLogic and header behaviour as assumptions, but r5 asserts that browsers give no protection without headers and gives no source. Cite a listed source that states this, or mark it as an assumption. Add a risk, or an assumption in problem, for the unconfirmed WebLogic version (the risk r1 mentions it only in passing). Severity is medium on all five risks, including a total outage and missing accessibility. Give each its own severity and reason."
-      }
-    ]
+    "sections": []
   },
   "cost": {
     "pricing": {
@@ -1315,7 +706,7 @@
     "line_items": [
       {
         "task_id": "t1",
-        "task_goal": "Capture the current 'Hello world' version as a tagged baseline so every later change has a proven way back (production grade requires rollback, and the request says the existing deployment must keep working).",
+        "task_goal": "A tagged baseline of the current site and a before-state archive exist, so the rollback has a known earlier version (production grade requires a tested way back).",
         "complexity": "s",
         "input_tokens": 10000,
         "output_tokens": 5000,
@@ -1324,7 +715,7 @@
       },
       {
         "task_id": "t2",
-        "task_goal": "Deliver a working thin slice: the existing page shows a native country dropdown that displays the chosen country straight away (R2, R3, R4).",
+        "task_goal": "The modern visual style exists as one static stylesheet with self-hosted fonts, readable contrast, visible keyboard focus and a responsive layout, so R1 can be delivered without behaviour.",
         "complexity": "m",
         "input_tokens": 30000,
         "output_tokens": 15000,
@@ -1333,34 +724,16 @@
       },
       {
         "task_id": "t3",
-        "task_goal": "Make the page stylish with the dropdown centred horizontally and vertically on desktop and phone-sized screens (R1, R2), against a design that a named person has agreed in writing before styling starts.",
-        "complexity": "m",
-        "input_tokens": 30000,
-        "output_tokens": 15000,
-        "usd": 0.21,
-        "credits": 21.0
+        "task_goal": "The existing home page shows the new look at the same address with the same content, by adding only a stylesheet link, a viewport setting and class names.",
+        "complexity": "s",
+        "input_tokens": 10000,
+        "output_tokens": 5000,
+        "usd": 0.06999999,
+        "credits": 6.9999995
       },
       {
         "task_id": "t4",
-        "task_goal": "Prove the page can be used by keyboard and screen reader, as the success criteria require.",
-        "complexity": "s",
-        "input_tokens": 10000,
-        "output_tokens": 5000,
-        "usd": 0.06999999,
-        "credits": 6.9999995
-      },
-      {
-        "task_id": "t5",
-        "task_goal": "Add security response headers where WebLogic allows, as the production baseline asks, without changing how the page is served.",
-        "complexity": "s",
-        "input_tokens": 10000,
-        "output_tokens": 5000,
-        "usd": 0.06999999,
-        "credits": 6.9999995
-      },
-      {
-        "task_id": "t6",
-        "task_goal": "Set up availability monitoring because production grade requires an alert when the page stops responding, and show the alert fires.",
+        "task_goal": "The refreshed site installs on the existing WebLogic server through the same Console steps, unchanged descriptors and correct static caching, so visitors get the new look.",
         "complexity": "m",
         "input_tokens": 30000,
         "output_tokens": 15000,
@@ -1368,8 +741,26 @@
         "credits": 21.0
       },
       {
+        "task_id": "t5",
+        "task_goal": "The refresh is proven visual only, readable and responsive in the visitors' browsers, by manual before/after comparison because the repository has no automated tests.",
+        "complexity": "m",
+        "input_tokens": 30000,
+        "output_tokens": 15000,
+        "usd": 0.21,
+        "credits": 21.0
+      },
+      {
+        "task_id": "t6",
+        "task_goal": "The customer approves the new look and the rollback is proven, so release can go ahead (the request gives rollback by redeploying the earlier version as a success criterion).",
+        "complexity": "s",
+        "input_tokens": 10000,
+        "output_tokens": 5000,
+        "usd": 0.06999999,
+        "credits": 6.9999995
+      },
+      {
         "task_id": "t7",
-        "task_goal": "Back up the deployed site files with a 24-hour recovery point, show a backup restores, and write the restore runbook, as the success criteria require.",
+        "task_goal": "Operators are alerted if the site stops serving pages after release (the request requires monitoring and an alert).",
         "complexity": "s",
         "input_tokens": 10000,
         "output_tokens": 5000,
@@ -1378,355 +769,334 @@
       },
       {
         "task_id": "t8",
-        "task_goal": "Release the change to WebLogic by the documented steps after a named test pass (the request requires deployment by documented steps and a test pass before release).",
-        "complexity": "m",
-        "input_tokens": 30000,
-        "output_tokens": 15000,
-        "usd": 0.21,
-        "credits": 21.0
-      },
-      {
-        "task_id": "t9",
-        "task_goal": "Prove rollback works by rehearsing a redeploy of the tagged baseline, as the production grade and the success criteria require a way back to the previous page.",
+        "task_goal": "The operators have a short runbook for the staged rollout and rollback, since the production grade calls for rollout, rollback and runbooks.",
         "complexity": "s",
         "input_tokens": 10000,
         "output_tokens": 5000,
         "usd": 0.06999999,
         "credits": 6.9999995
+      },
+      {
+        "task_id": "t9",
+        "task_goal": "The refreshed site is released to production in stages and verified, with monitoring live.",
+        "complexity": "m",
+        "input_tokens": 30000,
+        "output_tokens": 15000,
+        "usd": 0.21,
+        "credits": 21.0
       }
     ],
     "total_input_tokens": 170000,
     "total_output_tokens": 85000,
-    "total_usd_low": 0.8329999,
-    "total_usd_mid": 1.1899998,
-    "total_usd_high": 1.9039997,
-    "total_credits_low": 83.29999,
-    "total_credits_mid": 118.999985,
-    "total_credits_high": 190.39998,
+    "total_usd_low": 0.83299994,
+    "total_usd_mid": 1.1899999,
+    "total_usd_high": 1.9039999,
+    "total_credits_low": 83.299995,
+    "total_credits_mid": 119.0,
+    "total_credits_high": 190.4,
     "notes": [
       "Estimate covers downstream coding-agent token usage only. Excludes the planning calls, human review, infrastructure, and third-party API costs. Iteration multiplier 2.5x reflects typical edit/test/repair rounds; the low band assumes a clean first pass, the high band assumes heavy debugging."
     ]
   },
   "test_spec": {
-    "overview": "Production grade, static page, no endpoints, so contract_scenarios is empty. Priorities by risk: rollback and unchanged descriptors (silent breakage), the one-country-shown and no-storage rules, then accessibility, then monitoring and backup. Visual polish (R1) rests on t3 reviewer sign-off against the agreed design. Assumed: no visitor roles and no tenants, so no role or isolation tests. The only audit entry asserted is the deployment audit by the customer's WebLogic process. Areas resting on task criteria alone: security headers (t5) beyond the non_functional row, and the country list contents beyond the alphabetical order check. Assumed: the repository has no automated test runner, so the coding agent adds browser-level checks as documents in docs/release/test-pass.md.",
+    "overview": "Priorities: prove the refresh is visual only (R2), the home page works at the same address, WebLogic install and rollback succeed, contrast and keyboard use pass, and monitoring alerts. The repository has no automated tests, so checks are manual before/after comparison, a contrast checker and a console deployment. There are no endpoints, so contract_scenarios is empty. No workflows are declared, so user_journeys is empty. Assumed: the only page is index.html titled 'Portal Title' showing 'Hello world', as read from the repository. Assumed: the audit entry is the release-log.md decision record in t9, because e_audit_event has no write path in this change. Areas resting on task criteria alone: font self-hosting, caching headers on a second deployment, and the runbook walk-through by a second operator.",
     "acceptance_scenarios": [
       {
-        "id": "a1",
-        "task_id": "t2",
-        "title": "Page opens on the prompt with no country shown",
-        "given": [
-          "The restyled index.html is deployed at /",
-          "The visitor has never opened the page in this browser tab"
-        ],
-        "when": [
-          "The visitor opens the page"
-        ],
-        "then": [
-          "The dropdown labelled 'Country' shows 'Select a country'",
-          "The display reads 'No country selected yet'",
-          "No country name is displayed as selected"
-        ],
-        "notes": "Rule r_start_empty."
-      },
-      {
-        "id": "a2",
-        "task_id": "t2",
-        "title": "Selecting a country shows it at once",
-        "given": [
-          "The page is open on the prompt"
-        ],
-        "when": [
-          "The visitor selects 'France' in the dropdown"
-        ],
-        "then": [
-          "The dropdown shows 'France'",
-          "The page shows 'Selected country: France' with no reload"
-        ],
-        "notes": "Workflow w_select_country."
-      },
-      {
-        "id": "a3",
-        "task_id": "t2",
-        "title": "Changing the country replaces the previous one",
-        "given": [
-          "'France' is selected and shown"
-        ],
-        "when": [
-          "The visitor selects 'Japan'"
-        ],
-        "then": [
-          "The page shows 'Selected country: Japan'",
-          "The text 'France' appears nowhere on the page as a selection"
-        ],
-        "notes": "Rule r_one_country_shown."
-      },
-      {
-        "id": "a4",
-        "task_id": "t2",
-        "title": "Reload clears the choice and nothing is stored",
-        "given": [
-          "'Japan' is selected and shown"
-        ],
-        "when": [
-          "The visitor reloads the page"
-        ],
-        "then": [
-          "The dropdown is back on 'Select a country'",
-          "The display reads 'No country selected yet'",
-          "Browser local storage, session storage and cookies hold no country value",
-          "No network request is sent when the country is picked"
-        ],
-        "notes": "Rule r_no_storage, a Block rule. Negative twin of a2."
-      },
-      {
-        "id": "a5",
-        "task_id": "t2",
-        "title": "Returning to the prompt shows no country",
-        "given": [
-          "'Japan' is selected"
-        ],
-        "when": [
-          "The visitor picks the 'Select a country' option again, if it is selectable"
-        ],
-        "then": [
-          "The page shows no selected country",
-          "The prompt text is not displayed as a country name"
-        ],
-        "notes": "Rule r_prompt_not_a_country. If the prompt option is disabled, assert it cannot be chosen."
-      },
-      {
-        "id": "a6",
+        "id": "AS1",
         "task_id": "t3",
-        "title": "Dropdown is centred on desktop and phone",
+        "title": "Home page shows the new look with the same content",
         "given": [
-          "The page is open in a browser window"
+          "The refreshed site is deployed on staging",
+          "The baseline page shows 'Hello world' with the title 'Portal Title'"
         ],
         "when": [
-          "The window is 1280x800, then 390x844"
+          "A visitor opens / on a desktop browser at 1440 px width"
         ],
         "then": [
-          "The dropdown's centre is within 2% of the window's horizontal and vertical centre at both sizes",
-          "No horizontal scrollbar appears at 390 px width"
+          "The page shows the modern style from css/style.css",
+          "The text 'Hello world' and the title 'Portal Title' are unchanged",
+          "The stylesheet returns HTTP 200"
         ],
-        "notes": "Boundary twin: also check 320x568 stays usable."
+        "notes": "Compare with the screenshot in docs/release/before/."
       },
       {
-        "id": "a7",
+        "id": "AS2",
+        "task_id": "t3",
+        "title": "Only presentation markup was added to index.html",
+        "given": [
+          "The baseline tag index.html and the refreshed index.html"
+        ],
+        "when": [
+          "A reviewer diffs the two files"
+        ],
+        "then": [
+          "The only differences are one stylesheet link, one viewport meta tag and class attributes",
+          "No script element, event attribute or new link with behaviour is present"
+        ],
+        "notes": "Negative twin: any added script or element with behaviour fails R2."
+      },
+      {
+        "id": "AS3",
+        "task_id": "t2",
+        "title": "Responsive layout at phone width",
+        "given": [
+          "The refreshed home page is open"
+        ],
+        "when": [
+          "The browser width is set to 360 px, then 768 px, then 1440 px"
+        ],
+        "then": [
+          "There is no horizontal scrolling at any of the three widths",
+          "The text is readable without zooming at 360 px"
+        ],
+        "notes": "Boundary check at 320 px: still no sideways scroll."
+      },
+      {
+        "id": "AS4",
+        "task_id": "t2",
+        "title": "Contrast meets WCAG 2.2 AA",
+        "given": [
+          "The list of text and background colour pairs in css/style.css"
+        ],
+        "when": [
+          "A contrast checker is run on every pair"
+        ],
+        "then": [
+          "Every pair is at least 4.5:1"
+        ],
+        "notes": "Negative twin: a pair at 4.4:1 fails and must be fixed."
+      },
+      {
+        "id": "AS5",
+        "task_id": "t2",
+        "title": "Keyboard focus is visible",
+        "given": [
+          "The refreshed page is open and no mouse is used"
+        ],
+        "when": [
+          "The tester presses Tab through every focusable element"
+        ],
+        "then": [
+          "Each focused element shows a visible outline",
+          "Focus never disappears from view"
+        ],
+        "notes": "If the page has no focusable element, record this in review.md."
+      },
+      {
+        "id": "AS6",
+        "task_id": "t2",
+        "title": "Stylesheet has no external dependency",
+        "given": [
+          "css/style.css and css/fonts/ are present"
+        ],
+        "when": [
+          "The file is searched for script, import and http URLs, and the page is loaded with outside network access blocked"
+        ],
+        "then": [
+          "No script, no third-party CDN import and no external URL is found",
+          "Fonts load from css/fonts/ and the page renders in the new style"
+        ],
+        "notes": null
+      },
+      {
+        "id": "AS7",
         "task_id": "t4",
-        "title": "Keyboard-only use works",
+        "title": "Install through the WebLogic Console with unchanged descriptors",
         "given": [
-          "The mouse is unplugged and the page is open"
+          "The README install steps and the baseline tag"
         ],
         "when": [
-          "The visitor presses Tab, then the Down arrow twice, then Enter"
+          "The operator diffs WEB-INF/web.xml and WEB-INF/weblogic.xml against the baseline and installs through the Console"
         ],
         "then": [
-          "Focus lands on the dropdown with a visible outline",
-          "A country is selected and shown on the page"
+          "The diff shows no difference",
+          "The deployment shows the Active state",
+          "The staging address over HTTPS serves the styled page with the stylesheet and fonts returning HTTP 200"
         ],
-        "notes": "Rule r_accessible."
+        "notes": null
       },
       {
-        "id": "a8",
+        "id": "AS8",
         "task_id": "t4",
-        "title": "Screen reader announces label and choice",
+        "title": "A second deployment is not served from a stale cache",
         "given": [
-          "A screen reader is on"
+          "Version 1 of css/style.css is deployed and was loaded once in the browser"
         ],
         "when": [
-          "The visitor focuses the dropdown and picks 'Brazil'"
+          "Version 2 is deployed with a visible colour change and the page is reloaded"
         ],
         "then": [
-          "The dropdown is announced with the name 'Country'",
-          "'Selected country: Brazil' is announced from the live region"
+          "The page shows the new colour, not the old one"
         ],
-        "notes": "Automated WCAG 2.2 AA scan must report 0 errors."
+        "notes": "Silent failure: visitors would keep the old look."
       },
       {
-        "id": "a9",
-        "task_id": "t8",
-        "title": "Release deploys and rollback restores Hello world",
+        "id": "AS9",
+        "task_id": "t5",
+        "title": "Behaviour is identical before and after",
         "given": [
-          "test-pass.md records all checks passed with browser, tester name and result",
-          "The tag 'baseline-hello-world' exists"
+          "Each page address from the baseline list in review.md"
         ],
         "when": [
-          "The administrator deploys by deploy.md, then redeploys the baseline tag by rollback.md, then redeploys the release tag"
+          "The reviewer opens each address on the baseline and on staging"
         ],
         "then": [
-          "After deploy the page at / shows the dropdown",
-          "After rollback the same address shows 'Hello world'",
-          "After the second deploy the dropdown returns",
-          "The deployment audit records the administrator and time for each of the three deployments"
+          "The address, text and functions are the same",
+          "review.md records no behavioural difference"
         ],
-        "notes": "Workflow w_release_and_rollback; rules r_change_audit, r_descriptors_unchanged."
+        "notes": "Negative twin: a new element or page found on staging fails R2."
       },
       {
-        "id": "a10",
-        "task_id": "t8",
-        "title": "Release is stopped without a passed test pass",
+        "id": "AS10",
+        "task_id": "t5",
+        "title": "Display in the visitors' browsers",
         "given": [
-          "test-pass.md has one check marked failed, or no tester name"
+          "Staging is serving the refreshed site"
         ],
         "when": [
-          "The administrator prepares the release"
+          "The tester opens it in current Chrome, Firefox, Edge and Safari, on desktop and phone widths"
         ],
         "then": [
-          "The release is not deployed",
-          "Only a written reason from the release owner allows an override, and it is recorded in test-pass.md"
+          "No layout break occurs in any browser",
+          "Results are recorded in review.md"
         ],
-        "notes": "Rule r_release_pass. Negative twin of a9."
+        "notes": "Assumed: the customer has not named a browser list, so the current major browsers are used."
       },
       {
-        "id": "a11",
-        "task_id": "t1",
-        "title": "Baseline tag and descriptors match",
+        "id": "AS11",
+        "task_id": "t6",
+        "title": "Rollback by redeploying the baseline archive",
         "given": [
-          "The baseline tag is created before any change"
+          "Staging runs the refreshed version",
+          "The baseline archive from docs/release/before/ is available"
         ],
         "when": [
-          "WEB-INF/web.xml and WEB-INF/weblogic.xml are compared with the tag"
+          "The operator redeploys the baseline through the Console, then redeploys the refreshed version"
         ],
         "then": [
-          "The tag 'baseline-hello-world' points to the commit whose index.html body reads 'Hello world'",
-          "Both descriptor files are byte-identical to the tag"
+          "The old 'Hello world' page is served after the first redeploy",
+          "The new look is served after the second",
+          "The rollback time recorded in rollback-test.md is 1 hour or less"
         ],
-        "notes": "Rule r_descriptors_unchanged."
+        "notes": null
+      },
+      {
+        "id": "AS12",
+        "task_id": "t9",
+        "title": "Staged production release is verified and recorded",
+        "given": [
+          "Approval by the named customer reviewer is dated in review.md",
+          "Monitoring is live"
+        ],
+        "when": [
+          "The staged production step is completed"
+        ],
+        "then": [
+          "The production HTTPS address shows the new look with the same content",
+          "The monitor reports up",
+          "release-log.md records the go or no-go decision, its time and the decider's name",
+          "The baseline tag and rollback archive still exist"
+        ],
+        "notes": "This is the audit-entry check for the main write: the release."
       }
     ],
     "contract_scenarios": [],
     "edge_cases": [
       {
-        "id": "e1",
-        "area": "Dropdown content",
-        "scenario": "The list is checked for duplicates, blank names and order.",
-        "expected_behavior": "Every country name is unique, non-empty and in alphabetical order, and 'Select a country' is not among the names.",
+        "id": "EC1",
+        "area": "Fonts",
+        "scenario": "A self-hosted font file returns 404 on staging.",
+        "expected_behavior": "The text still shows in a fallback font and stays readable, and the missing file is caught in the staging check.",
         "severity": "medium"
       },
       {
-        "id": "e2",
-        "area": "Rapid input",
-        "scenario": "The visitor switches among 5 countries within 1 second by keyboard.",
-        "expected_behavior": "The page shows only the last country chosen and no earlier one.",
-        "severity": "medium"
-      },
-      {
-        "id": "e3",
-        "area": "Names with special characters",
-        "scenario": "The visitor selects 'Côte d'Ivoire' and a name containing an apostrophe or accent.",
-        "expected_behavior": "The name displays correctly with no broken markup and no double encoding.",
-        "severity": "medium"
-      },
-      {
-        "id": "e4",
-        "area": "Long names on small screens",
-        "scenario": "The visitor selects the longest country name at 320 px width and at 200% browser zoom.",
-        "expected_behavior": "The name wraps or fits, the dropdown stays centred and nothing is cut off.",
-        "severity": "medium"
-      },
-      {
-        "id": "e5",
-        "area": "Browser back and forward cache",
-        "scenario": "The visitor selects a country, opens another page, then presses Back.",
-        "expected_behavior": "The page does not show a stale country that the dropdown no longer holds; both show the prompt or both show the same country.",
+        "id": "EC2",
+        "area": "Cache",
+        "scenario": "A visitor loaded the old page and the new stylesheet is deployed under the same file name.",
+        "expected_behavior": "After a reload the visitor sees the new stylesheet, not the old one.",
         "severity": "high"
       },
       {
-        "id": "e6",
+        "id": "EC3",
+        "area": "Rollback",
+        "scenario": "The baseline is redeployed while the new css/style.css is still cached in the browser.",
+        "expected_behavior": "The old page is shown without broken styling after a reload.",
+        "severity": "high"
+      },
+      {
+        "id": "EC4",
         "area": "Descriptors",
-        "scenario": "A release is deployed where WEB-INF/web.xml was edited by accident.",
-        "expected_behavior": "The comparison with the baseline tag fails and the release is stopped.",
+        "scenario": "A change to WEB-INF/web.xml or WEB-INF/weblogic.xml slips into the release.",
+        "expected_behavior": "The diff against the baseline tag shows it and the release is a no-go.",
         "severity": "high"
       },
       {
-        "id": "e7",
-        "area": "JavaScript disabled",
-        "scenario": "The page is opened with scripts off.",
-        "expected_behavior": "The page still renders styled, with the dropdown visible; no error text or broken layout appears.",
+        "id": "EC5",
+        "area": "Layout",
+        "scenario": "The viewport is 320 px wide, or text is zoomed to 200%.",
+        "expected_behavior": "No content is cut off and there is no horizontal scrolling.",
+        "severity": "medium"
+      },
+      {
+        "id": "EC6",
+        "area": "Accessibility",
+        "scenario": "A visitor uses forced-colours mode or the browser's minimum font size.",
+        "expected_behavior": "Text stays readable and focus outlines stay visible.",
         "severity": "low"
       },
       {
-        "id": "e8",
-        "area": "Rollback during monitoring",
-        "scenario": "The baseline is redeployed while the monitoring probe runs.",
-        "expected_behavior": "The probe sees no failure longer than one check interval and no false outage alert is left open.",
+        "id": "EC7",
+        "area": "Transport",
+        "scenario": "The page is opened over plain HTTP on staging.",
+        "expected_behavior": "Assumed: it behaves as the current WebLogic setup does today, with no change from the baseline.",
         "severity": "medium"
+      },
+      {
+        "id": "EC8",
+        "area": "Monitoring",
+        "scenario": "The deployment is stopped for less than one check interval, then restarted.",
+        "expected_behavior": "No false alert remains open, and the check shows up again after recovery.",
+        "severity": "low"
       }
     ],
     "non_functional": [
       {
-        "id": "n1",
+        "id": "NF1",
         "category": "performance",
-        "requirement": "The page loads and the selection is shown quickly.",
-        "measurement": "Browser lab test on the deployed page, 75th percentile of 20 loads on a mobile profile.",
-        "threshold": "Assumed: largest paint at most 2.5 s, interaction response at most 200 ms, layout shift at most 0.1."
+        "requirement": "The refreshed home page loads as fast as users expect on the web.",
+        "measurement": "Measure largest paint on staging with a lab page-speed tool on a throttled mobile profile.",
+        "threshold": "Assumed: largest paint at most 2.5 s, layout shift at most 0.1, and the stylesheet plus fonts under 300 KB in total."
       },
       {
-        "id": "n2",
+        "id": "NF2",
         "category": "security",
-        "requirement": "Traffic is encrypted and the page sends the headers listed in hardening.md; http is refused or redirected.",
-        "measurement": "Request the page over https and http and compare response headers and status with hardening.md.",
-        "threshold": "Assumed: 100% of listed headers present on https; http answers a redirect or refusal on 100% of 10 requests; no external script or secret in index.html."
+        "requirement": "The refresh adds no script, no external request and no weakened access; public pages stay public and the descriptors are unchanged.",
+        "measurement": "Diff the descriptors against the baseline tag, inspect the network requests of the page, and confirm HTTPS.",
+        "threshold": "0 descriptor differences, 0 third-party requests, 0 script elements added, and all pages served over HTTPS."
       },
       {
-        "id": "n3",
+        "id": "NF3",
         "category": "reliability",
-        "requirement": "Site files are backed up and the page can be restored from the runbook.",
-        "measurement": "Check the backup log, then a second person restores on a test server using only runbook.md.",
-        "threshold": "Request-supported: recovery point 24 hours (assumed by Teksplan); Assumed: restore completes within 4 hours of the start."
+        "requirement": "The release can be reversed by redeploying the earlier version.",
+        "measurement": "Time the baseline redeploy on staging from the start of the Console steps to the old page being served.",
+        "threshold": "Rollback in 1 hour or less (RTO from t8), with the recovery point being the last tagged version."
       },
       {
-        "id": "n4",
+        "id": "NF4",
         "category": "observability",
-        "requirement": "Monitoring shows whether the page is served and alerts when it stops.",
-        "measurement": "Stop the deployment on a test server and time the alert to the named recipient; check page log entries appear in the logging tool.",
-        "threshold": "Assumed: check interval 1 minute; alert delivered within 5 minutes of the page failing 3 consecutive checks."
+        "requirement": "Monitoring shows the site is up and alerts when it stops serving pages.",
+        "measurement": "Stop the staging deployment and time the arrival of the alert to the operators.",
+        "threshold": "Alert arrives within one check interval; Assumed: interval of 1 minute, so within 2 minutes, and it clears within 2 minutes of restart."
       },
       {
-        "id": "n5",
+        "id": "NF5",
         "category": "accessibility",
-        "requirement": "The page meets WCAG 2.2 AA on its main flow.",
-        "measurement": "Automated scan plus a manual keyboard and screen reader pass on desktop and 390x844.",
-        "threshold": "0 scan errors; text contrast at least 4.5:1; touch target at least 24 by 24 CSS pixels."
+        "requirement": "The refreshed pages meet WCAG 2.2 AA on contrast, keyboard use and target size.",
+        "measurement": "Run a contrast checker, a keyboard-only pass and an automated accessibility scan on the page.",
+        "threshold": "Contrast at least 4.5:1 for normal text, a visible focus on 100% of focusable elements, and any interactive target at least 24 by 24 CSS pixels."
       }
     ],
-    "user_journeys": [
-      {
-        "id": "j1",
-        "workflow_ref": "w_select_country",
-        "persona": "Visitor",
-        "steps": [
-          "Open the page at its current address",
-          "See the centred dropdown on 'Select a country' and 'No country selected yet'",
-          "Open the dropdown and pick 'Spain'",
-          "Read the page"
-        ],
-        "success_signal": "The page shows 'Selected country: Spain' at once and nothing is saved or sent."
-      },
-      {
-        "id": "j2",
-        "workflow_ref": "w_change_country",
-        "persona": "Visitor",
-        "steps": [
-          "Pick 'Spain'",
-          "Open the dropdown again and pick 'Norway'",
-          "Read the page"
-        ],
-        "success_signal": "Only 'Norway' is shown and 'Spain' is gone."
-      },
-      {
-        "id": "j3",
-        "workflow_ref": "w_release_and_rollback",
-        "persona": "WebLogic administrator",
-        "steps": [
-          "Record the named test pass on desktop and phone sizes",
-          "Deploy by deploy.md and open the page at /",
-          "Redeploy 'baseline-hello-world' by rollback.md and check the page",
-          "Redeploy the release tag"
-        ],
-        "success_signal": "The page is served at the same address in each state, the monitoring probe stays up, and each deployment is audited with who and when."
-      }
-    ]
+    "user_journeys": []
   },
   "data": {
     "sources": [],
@@ -1743,41 +1113,41 @@
     "task_map": []
   },
   "optimized_prompt": {
-    "refined_prompt": "Objective: improve an existing page by making it stylish and adding a country dropdown list in the middle of the page.\nUsers: people who visit the page and select a country (no roles stated).\nRequirements:\n1. Make the page stylish.\n2. Add a country dropdown list in the middle of the page.\n3. The user can select a country name from the dropdown list.\nConstraints:\n- Confirmed decision: after a user picks a country, show the selected country on the page.",
-    "raw_request": "make  the page   stylish and add the   country dropdown  list  user  can select  the country  name  in middle  of the page\n\nDecisions the customer confirmed before planning (settled; don't ask about them again):\n- Q: What should happen after a user picks a country?\n  A: Show the selected country on the page",
+    "refined_prompt": "Objective: modernize the look of the customer's existing user interface, which the customer describes as very old, so that it matches a current-day UI style.\nRequirements:\n1. Update the existing UI to a modern, current-date visual style.\nConstraints (confirmed by the customer, unchanged):\n- Modernization scope: visual refresh only.\n- Keep the current framework.\nAssumption: because the customer confirmed a visual refresh only, existing screens, features and behaviour stay as they are; no new functionality is requested.",
+    "raw_request": "the UI here in this very old, make it modernize to current date UI\n\nDecisions the customer confirmed before planning (settled; don't ask about them again):\n- Q: How far should the modernization go?\n  A: Visual refresh only\n- Q: Must the modernized UI keep the current framework and brand?\n  A: Keep current framework",
     "gaps": [
       {
-        "area": "after-selection behaviour",
+        "area": "modernization scope",
         "status": "clarified",
-        "note": "The confirmed decision 'Show the selected country on the page' settles what happens after a user picks a country; I carried it in unchanged."
+        "note": "The confirmed decision \"Visual refresh only\" settles how far the modernization goes, so it is carried in as a constraint."
       },
       {
-        "area": "page identity",
-        "status": "missing",
-        "note": "The request says 'the page' but does not say which page it is or what it contains; I wrote no content or page type."
+        "area": "framework",
+        "status": "clarified",
+        "note": "The confirmed decision \"Keep current framework\" settles the framework; the request does not name it, so I did not name one."
       },
       {
-        "area": "visual style",
+        "area": "brand",
         "status": "missing",
-        "note": "The request says 'stylish' without a brand, colours, examples or a measure of done; I kept the word as written."
+        "note": "The decision answered only the framework part of the question about framework and brand; the request does not say whether the current brand (logo, colours, fonts) must be kept, and I wrote no brand requirement."
       },
       {
-        "area": "country list",
+        "area": "which UI and screens",
         "status": "missing",
-        "note": "The request does not say which countries are listed (all countries or a subset) or in which language; I specified neither."
+        "note": "The request says \"the UI here\" without naming the application or which screens are in scope; I did not pick any."
       },
       {
-        "area": "selection persistence",
+        "area": "acceptance criteria",
         "status": "missing",
-        "note": "The request does not say whether the selection is stored or remembered after leaving the page; I wrote no storage requirement."
+        "note": "The request does not say what counts as modern or how the result is judged done; I added no measure."
       },
       {
-        "area": "data storage and sign-in",
+        "area": "accessibility",
         "status": "missing",
-        "note": "The request does not say whether users sign in or whether anything is saved; I treated the page as visitor-facing and added nothing."
+        "note": "The request does not say whether an accessibility standard applies to the refreshed UI; I added none."
       }
     ],
-    "confidence": 0.6,
+    "confidence": 0.5,
     "scope": {
       "api": false,
       "tests": false
@@ -1796,8 +1166,8 @@
     "url": "https://github.com/skilled-coderAI/SimpleWeblogicHTML",
     "commit": "67fd1b2537cc3fe9b8df1a6614040f861d418a74",
     "branch": "master",
-    "purpose": "A minimal demo static website meant to be deployed into the document root of an Oracle WebLogic server, without a separate HTTP server or reverse proxy in front. `README.md` gives manual steps to create a `portal` folder with `index.html` and `WEB-INF`, then install it as a deployment in the WebLogic Console. It is likely used as a template or tutorial for administrators.",
-    "architecture": "A single deployable unit: a static HTML page (`index.html`) plus the WebLogic descriptors in `WEB-INF` (`web.xml`, `weblogic.xml`), which likely set the root context for the deployment. No server-side code, build file, database or data store appears in the files read. The `docs` folder (55 files) holds a generated planning bundle and is not part of the deployed site. The text of the `WEB-INF` descriptors was not shown, so context settings are unknown.",
+    "purpose": "A demo static website meant to be deployed into the document root of an Oracle WebLogic server, so that static content is served without a separate HTTP server or reverse proxy in front. The README describes it as a worked example for people deploying static sites to WebLogic.",
+    "architecture": "Likely a single deployable unit: a static web application folder with `index.html` at the top and Java web deployment descriptors in `WEB-INF` (`web.xml`, `weblogic.xml`). The README says it is installed through the WebLogic Console under Deployments, so WebLogic serves the files directly. No backend code, database or other data store appears in the files read. The `docs` directory holds planning documents, not running code.",
     "languages": [
       {
         "language": "HTML",
@@ -1809,7 +1179,7 @@
       {
         "name": "(root)",
         "path": ".",
-        "summary": "The root holds a minimal static HTML page (`index.html`) whose title is \"Portal Title\" and whose body reads \"Hello world\". It is likely a placeholder, since no scripts, styles, sign-in or data handling appear in the files read. `README.md` and `LICENSE` are also present, but their text was not shown, so their content is unknown.",
+        "summary": "The root holds a minimal static HTML placeholder page (`index.html`) titled \"Portal Title\" that only shows \"Hello world\", plus a `README.md` and a `LICENSE`. The text of `README.md` and `LICENSE` was not shown, so nothing is known about their content. No scripts, styles, sign-in or build files appear in the files read.",
         "key_files": [
           "index.html",
           "README.md",
@@ -1819,7 +1189,7 @@
       {
         "name": "WEB-INF",
         "path": "WEB-INF",
-        "summary": "`WEB-INF` is the Java web application's deployment descriptor folder. `WEB-INF/web.xml` is the standard servlet descriptor and `WEB-INF/weblogic.xml` is the Oracle WebLogic-specific descriptor, so the application is likely deployed as a WAR on WebLogic. The text of both files was not shown to me, so servlets, filters, security constraints and context settings are unknown.",
+        "summary": "The `WEB-INF` directory most likely holds the Java web application's deployment descriptors: `WEB-INF/web.xml` is the standard servlet configuration, and `WEB-INF/weblogic.xml` is the Oracle WebLogic-specific configuration. The text of these files was not shown to me, so servlets, security constraints, authentication settings and context root are unknown.",
         "key_files": [
           "WEB-INF/web.xml",
           "WEB-INF/weblogic.xml"
@@ -1828,7 +1198,7 @@
       {
         "name": "docs",
         "path": "docs",
-        "summary": "The `docs` module holds a generated planning bundle, not application code. It has the plan (`plan.json`, `tasks.json`, cost and confidence figures), the grounding sources (web finds and repository reads), a test specification, and spec-driven-development documents (spec, plan, data model, research, quickstart, tasks) for two stated customer goals: a public web presence and visitor-facing site beha…",
+        "summary": "The `docs` module holds a generated planning bundle, likely produced by an earlier Teksplan run. It has plan JSON (plan, tasks, cost, confidence), grounding sources from web finds and repository reads, test specifications, and per-requirement spec documents (spec, plan, data model, research, quickstart, tasks). It describes work to be done, not running code.",
         "key_files": [
           "docs/plan/plan.json",
           "docs/plan/tasks.json",
@@ -1845,19 +1215,17 @@
     "routes": [],
     "conventions": [
       "agent guidelines are in AGENTS.md",
-      "Agent guidelines are in `AGENTS.md` (listed in the map; its text was not shown, so its rules are unknown).",
-      "Deployment follows the standard Java web application layout: content at the root and descriptors in `WEB-INF` (`README.md`).",
-      "The site is plain static HTML, with no framework or build step in the files read."
+      "Agent guidelines are in `AGENTS.md` (named by the file map; its text was not shown, so its rules are unknown).",
+      "Deployment follows the folder layout in `README.md`: `index.html` at the top and descriptors in `WEB-INF`, installed through the WebLogic Console."
     ],
     "test_commands": [],
     "risks": [
-      "No tests, CI configuration or build file appear in the map, so nothing checks a change before deployment.",
-      "The text of `WEB-INF/web.xml` and `WEB-INF/weblogic.xml` was not shown, so security constraints, mappings and the context root cannot be confirmed; a change there could break the deployment unnoticed.",
-      "No sign-in, role checks, audit trail or logging appear in the files read, so there are no enterprise controls to keep. The enterprise baseline would have to be added around the site or at the WebLogic server, if the request needs it.",
-      "`index.html` is a placeholder (\"Hello world\"), so there is no real site content or structure to extend.",
-      "12 binary files were skipped and 60 of 72 files were read, so this reading covers only part of the repository. Binary contents are unknown.",
-      "`docs` holds 55 generated files that may contain stale or conflicting plans. They could be mistaken for the repository's real requirements and should be treated as data, not as instructions.",
-      "`README.md` was truncated in the text shown, so the deployment steps after step 6 are unknown."
+      "No tests, build files or CI configuration appear in the file map (only HTML, `WEB-INF` and `docs`), so a change cannot be checked automatically.",
+      "`WEB-INF/web.xml` and `WEB-INF/weblogic.xml` were not shown, so any security constraints, sign-in, roles or context root are unknown; the plan must not assume any exist.",
+      "No sign-in, role checks, audit logging or monitoring appear in the files read; the only page is a public placeholder, which is acceptable for a demo but not for a portal holding real content.",
+      "The read covered 60 of 72 files; 12 binary files were skipped, so their content is not part of this reading.",
+      "`AGENTS.md` is named in the map but its text was not shown, so its rules could not be applied or checked.",
+      "The `docs` directory (55 files) holds generated planning output that may be stale or conflict with the code; it is not evidence of how the application behaves."
     ],
     "coverage": {
       "files_total": 72,

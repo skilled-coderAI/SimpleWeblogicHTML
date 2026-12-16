@@ -8,11 +8,11 @@ Repository: [skilled-coderAI/SimpleWeblogicHTML](https://github.com/skilled-code
 
 ## Purpose
 
-A minimal demo static website meant to be deployed into the document root of an Oracle WebLogic server, without a separate HTTP server or reverse proxy in front. `README.md` gives manual steps to create a `portal` folder with `index.html` and `WEB-INF`, then install it as a deployment in the WebLogic Console. It is likely used as a template or tutorial for administrators.
+A demo static website meant to be deployed into the document root of an Oracle WebLogic server, so that static content is served without a separate HTTP server or reverse proxy in front. The README describes it as a worked example for people deploying static sites to WebLogic.
 
 ## Architecture
 
-A single deployable unit: a static HTML page (`index.html`) plus the WebLogic descriptors in `WEB-INF` (`web.xml`, `weblogic.xml`), which likely set the root context for the deployment. No server-side code, build file, database or data store appears in the files read. The `docs` folder (55 files) holds a generated planning bundle and is not part of the deployed site. The text of the `WEB-INF` descriptors was not shown, so context settings are unknown.
+Likely a single deployable unit: a static web application folder with `index.html` at the top and Java web deployment descriptors in `WEB-INF` (`web.xml`, `weblogic.xml`). The README says it is installed through the WebLogic Console under Deployments, so WebLogic serves the files directly. No backend code, database or other data store appears in the files read. The `docs` directory holds planning documents, not running code.
 
 ## Languages
 
@@ -20,29 +20,27 @@ A single deployable unit: a static HTML page (`index.html`) plus the WebLogic de
 
 ## Modules
 
-- **(root)** (`.`): The root holds a minimal static HTML page (`index.html`) whose title is "Portal Title" and whose body reads "Hello world". It is likely a placeholder, since no scripts, styles, sign-in or data handling appear in the files read. `README.md` and `LICENSE` are also present, but their text was not shown, so their content is unknown.
+- **(root)** (`.`): The root holds a minimal static HTML placeholder page (`index.html`) titled "Portal Title" that only shows "Hello world", plus a `README.md` and a `LICENSE`. The text of `README.md` and `LICENSE` was not shown, so nothing is known about their content. No scripts, styles, sign-in or build files appear in the files read.
   - Start with: `index.html`, `README.md`, `LICENSE`
-- **WEB-INF** (`WEB-INF`): WEB-INF` is the Java web application's deployment descriptor folder. `WEB-INF/web.xml` is the standard servlet descriptor and `WEB-INF/weblogic.xml` is the Oracle WebLogic-specific descriptor, so the application is likely deployed as a WAR on WebLogic. The text of both files was not shown to me, so servlets, filters, security constraints and context settings are unknown.
+- **WEB-INF** (`WEB-INF`): The `WEB-INF` directory most likely holds the Java web application's deployment descriptors: `WEB-INF/web.xml` is the standard servlet configuration, and `WEB-INF/weblogic.xml` is the Oracle WebLogic-specific configuration. The text of these files was not shown to me, so servlets, security constraints, authentication settings and context root are unknown.
   - Start with: `WEB-INF/web.xml`, `WEB-INF/weblogic.xml`
-- **docs** (`docs`): The `docs` module holds a generated planning bundle, not application code. It has the plan (`plan.json`, `tasks.json`, cost and confidence figures), the grounding sources (web finds and repository reads), a test specification, and spec-driven-development documents (spec, plan, data model, research, quickstart, tasks) for two stated customer goals: a public web presence and visitor-facing site beha…
+- **docs** (`docs`): The `docs` module holds a generated planning bundle, likely produced by an earlier Teksplan run. It has plan JSON (plan, tasks, cost, confidence), grounding sources from web finds and repository reads, test specifications, and per-requirement spec documents (spec, plan, data model, research, quickstart, tasks). It describes work to be done, not running code.
   - Start with: `docs/plan/plan.json`, `docs/plan/tasks.json`, `docs/plan/tests/test_spec.json`, `docs/plan/sdd/specs/when-the-customer-wants-a-public-web-presence-they-want-a-styli/spec.md`
 
 ## Conventions
 
 - agent guidelines are in AGENTS.md
-- Agent guidelines are in `AGENTS.md` (listed in the map; its text was not shown, so its rules are unknown).
-- Deployment follows the standard Java web application layout: content at the root and descriptors in `WEB-INF` (`README.md`).
-- The site is plain static HTML, with no framework or build step in the files read.
+- Agent guidelines are in `AGENTS.md` (named by the file map; its text was not shown, so its rules are unknown).
+- Deployment follows the folder layout in `README.md`: `index.html` at the top and descriptors in `WEB-INF`, installed through the WebLogic Console.
 
 ## Risks in the existing code
 
-- No tests, CI configuration or build file appear in the map, so nothing checks a change before deployment.
-- The text of `WEB-INF/web.xml` and `WEB-INF/weblogic.xml` was not shown, so security constraints, mappings and the context root cannot be confirmed; a change there could break the deployment unnoticed.
-- No sign-in, role checks, audit trail or logging appear in the files read, so there are no enterprise controls to keep. The enterprise baseline would have to be added around the site or at the WebLogic server, if the request needs it.
-- index.html` is a placeholder ("Hello world"), so there is no real site content or structure to extend.
-- 12 binary files were skipped and 60 of 72 files were read, so this reading covers only part of the repository. Binary contents are unknown.
-- docs` holds 55 generated files that may contain stale or conflicting plans. They could be mistaken for the repository's real requirements and should be treated as data, not as instructions.
-- README.md` was truncated in the text shown, so the deployment steps after step 6 are unknown.
+- No tests, build files or CI configuration appear in the file map (only HTML, `WEB-INF` and `docs`), so a change cannot be checked automatically.
+- WEB-INF/web.xml` and `WEB-INF/weblogic.xml` were not shown, so any security constraints, sign-in, roles or context root are unknown; the plan must not assume any exist.
+- No sign-in, role checks, audit logging or monitoring appear in the files read; the only page is a public placeholder, which is acceptable for a demo but not for a portal holding real content.
+- The read covered 60 of 72 files; 12 binary files were skipped, so their content is not part of this reading.
+- AGENTS.md` is named in the map but its text was not shown, so its rules could not be applied or checked.
+- The `docs` directory (55 files) holds generated planning output that may be stale or conflict with the code; it is not evidence of how the application behaves.
 
 ## Sources
 
@@ -52,10 +50,11 @@ A single deployable unit: a static HTML page (`index.html`) plus the WebLogic de
 4. **[4]** WEB-INF/weblogic.xml — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/WEB-INF/weblogic.xml#L1-L4](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/WEB-INF/weblogic.xml#L1-L4)
 5. **[5]** docs/plan/plan.json — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/plan.json#L1-L25](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/plan.json#L1-L25)
 6. **[6]** docs/plan/tasks.json — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/tasks.json#L1-L25](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/tasks.json#L1-L25)
-7. **[7]** MDN Web Docs: the select element — [https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select) *(page opened 2026-12-16)*
-8. **[8]** WCAG 2.2 (W3C Recommendation) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-16)*
-9. **[9]** Oracle WebLogic Server documentation — [https://docs.oracle.com/en/middleware/standalone/weblogic-server/](https://docs.oracle.com/en/middleware/standalone/weblogic-server/) *(page opened 2026-12-16)*
-10. **[10]** OWASP Application Security Verification Standard (ASVS) — [https://owasp.org/www-project-asvs/](https://owasp.org/www-project-asvs/) *(page opened 2026-12-16)*
+7. **[7]** WCAG 2.2 (W3C Recommendation) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-16)*
+8. **[8]** MDN Web Docs: CSS — [https://developer.mozilla.org/en-US/docs/Web/CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) *(page opened 2026-12-16)*
+9. **[9]** web.dev Learn Responsive Design — [https://web.dev/learn/design](https://web.dev/learn/design) *(page opened 2026-12-16)*
+10. **[10]** Oracle WebLogic Server documentation — [https://docs.oracle.com/en/middleware/standalone/weblogic-server/](https://docs.oracle.com/en/middleware/standalone/weblogic-server/) *(page opened 2026-12-16)*
+11. **[11]** OWASP Secure Headers Project — [https://owasp.org/www-project-secure-headers/](https://owasp.org/www-project-secure-headers/) *(page opened 2026-12-16)*
 
-> **Note:** 4 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
+> **Note:** 5 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
 

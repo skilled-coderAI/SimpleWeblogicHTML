@@ -4,10 +4,11 @@ This file tells the downstream coding agent (Claude Code, Cursor, Zencoder, Aide
 
 ## Project Identity
 
-- **Problem**: When people visit the existing portal page, which today only shows 'Hello world' under the title 'Portal Title', they want a stylish page with a country dropdown list in the middle where they can pick a country, so they can see their chosen country shown on the page. The page is a static HTML site deployed in the document root of an Oracle WebLogic server. The request names no regulation and no company system to connect to, and it graded production.
-- **Language**: HTML, CSS and JavaScript in the existing index.html, no framework or build step
-- **Storage**: None; static files on the WebLogic server's encrypted storage (assumed, to be confirmed by the customer), backed up with a 24 h recovery point
-- **Runtime target**: Existing Oracle WebLogic Server, document root, context root /, one region as today. Version not stated by the request: assumed to be a currently supported release that accepts the existing descriptors; the customer confirms the exact version before release.
+- **Problem**: When the owner and visitors of the customer's existing website, a static site served from an Oracle WebLogic server, find its look very old, they want the user interface refreshed to a modern, current-day visual style, so the site feels up to date. Only the visual appearance changes: the current framework is kept, and existing screens, features and behaviour stay as they are. Domain: visual refresh of an existing static web site on Oracle WebLogic, delivered to production grade.
+- **Language**: HTML and CSS (static site, no new language or framework)
+- **Frameworks**: Existing Java web application packaging for Oracle WebLogic (WEB-INF/web.xml, WEB-INF/weblogic.xml), unchanged
+- **Storage**: None: static files only; no database or backend service from the list is needed
+- **Runtime target**: The customer's existing Oracle WebLogic server, same region, installed through the WebLogic Console
 
 ## Source-of-Truth Documents (read before editing)
 
@@ -22,19 +23,18 @@ This file tells the downstream coding agent (Claude Code, Cursor, Zencoder, Aide
 
 ## Commands
 
-- **Install dependencies**: `npm install`
-- **Run in dev**: `npm run dev`
-- **Build**: `npm run build`
-- **Test**: `npm test`
-- **Lint**: `npm run lint`
-- **Format**: `npm run format`
+- **Install dependencies**: `<install>`
+- **Run in dev**: `<dev>`
+- **Build**: `<build>`
+- **Test**: `<test>`
+- **Lint**: `<lint>`
+- **Format**: `<format>`
 
 > Replace these defaults with the actual scripts once the project scaffolds. They are derived from the stack in `plan.md`.
 
 ## Naming Conventions
 
-- Components `PascalCase`, hooks `useCamelCase`, files `kebab-case.ts(x)`.
-- Prettier + ESLint; 2-space indent; strict TypeScript where applicable.
+- Adopt the idiomatic conventions of the chosen language; document deviations in this file.
 
 ## Do
 
