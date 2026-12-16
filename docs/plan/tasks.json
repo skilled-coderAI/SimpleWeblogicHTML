@@ -2,21 +2,28 @@
   {
     "id": "t1",
     "order": 1,
-    "goal": "Capture the current 'Hello world' version as a tagged baseline so every later change has a proven way back (required by R6 production-grade rollback and R5 keep-deployment).",
+    "goal": "Capture the current 'Hello world' version as a tagged baseline so every later change has a proven way back (production grade requires rollback, and the request says the existing deployment must keep working).",
     "component_refs": [
+      "c_release_recovery",
       "c_weblogic_deployment"
     ],
     "inputs": [
-      "Repository cmoanz/SimpleWeblogicHTML at commit 08a3f62 with index.html, README.md, WEB-INF/web.xml, WEB-INF/weblogic.xml"
+      "Repository at commit 67fd1b2 with index.html, WEB-INF/web.xml and WEB-INF/weblogic.xml",
+      "README.md deployment steps"
     ],
     "outputs": [
-      "A repository tag named baseline-hello-world on the current commit",
-      "A recorded copy of the WEB-INF/web.xml and WEB-INF/weblogic.xml contents (context root '/') for later comparison; the files are only read, not changed"
+      "A version tag named 'baseline-hello-world' on the current commit",
+      "A new file docs/release/rollback.md stating how to redeploy the tagged version"
     ],
-    "files_touched": [],
+    "files_touched": [
+      "docs/release/rollback.md (new)",
+      "WEB-INF/web.xml (read only)",
+      "WEB-INF/weblogic.xml (read only)"
+    ],
     "acceptance_criteria": [
-      "List the repository tags and see baseline-hello-world pointing at the commit whose index.html contains only 'Hello world'",
-      "Check out the tag and confirm WEB-INF/weblogic.xml still shows context-root '/'"
+      "List the repository tags and see 'baseline-hello-world' pointing at the commit whose index.html body reads 'Hello world'",
+      "Open docs/release/rollback.md and see the steps to redeploy the tagged version in the WebLogic Console and the check that the page opens at / afterwards",
+      "Compare WEB-INF/web.xml and WEB-INF/weblogic.xml with the tag: they are identical (context root stays /)"
     ],
     "complexity": "s",
     "depends_on": []
@@ -24,27 +31,27 @@
   {
     "id": "t2",
     "order": 2,
-    "goal": "Replace the 'Hello world' page with a responsive personal landing page of placeholder content so visitors see a landing page about the customer (R2, R3, R4).",
+    "goal": "Deliver a working thin slice: the existing page shows a native country dropdown that displays the chosen country straight away (R2, R3, R4).",
     "component_refs": [
-      "c_landing_page"
+      "c_portal_page"
     ],
     "inputs": [
-      "Tag baseline-hello-world from t1",
-      "Existing index.html"
+      "Existing index.html, baseline tagged in t1",
+      "Country list of the world by common English names, alphabetical, embedded in the page"
     ],
     "outputs": [
-      "Updated index.html with a heading with placeholder name, a short introduction, and about, highlights and contact-info sections in plain text, all placeholder, linking to css/styles.css",
-      "No forms, scripts, cookies, analytics or sign-in"
+      "index.html with a labelled native select starting on 'Select a country', the embedded alphabetical country options, and a live region showing the selected country, replacing any previous choice"
     ],
     "files_touched": [
       "index.html"
     ],
     "acceptance_criteria": [
-      "Open index.html in a browser and see a placeholder name heading and a short introduction instead of 'Hello world'",
-      "Search index.html for form, input, script and external links to customer accounts and find none",
-      "Read every text on the page and confirm each is clearly placeholder wording"
+      "Open the page: a dropdown labelled 'Country' shows 'Select a country' and no selected country is displayed",
+      "Open the dropdown: country names are listed in alphabetical order and one can be selected",
+      "Select 'France': the page shows 'France' at once; then select 'Japan': the page shows 'Japan' and no longer shows 'France'",
+      "Reload the page: the dropdown is back on the prompt and no country is shown (nothing is stored)"
     ],
-    "complexity": "s",
+    "complexity": "m",
     "depends_on": [
       "t1"
     ]
@@ -52,26 +59,30 @@
   {
     "id": "t3",
     "order": 3,
-    "goal": "Give the page a deliberate, consistent and accessible look with layout, colour palette and typography for desktop and mobile (R1).",
+    "goal": "Make the page stylish with the dropdown centred horizontally and vertically on desktop and phone-sized screens (R1, R2), against a design that a named person has agreed in writing before styling starts.",
     "component_refs": [
-      "c_site_styles"
+      "c_portal_page"
     ],
     "inputs": [
-      "Updated index.html from t2"
+      "index.html from t2",
+      "Design direction (colours, typography, mood) agreed in writing by the customer's named design approver before this task starts, recorded with approver name and date in docs/release/design-approval.md (new)"
     ],
     "outputs": [
-      "New stylesheet css/styles.css with responsive layout, palette and typography, linked from index.html"
+      "docs/release/design-approval.md (new) naming the approver, the approval date and the agreed look",
+      "index.html with embedded CSS: polished layout, typography and colours, responsive viewport setting, dropdown centred both ways, visible focus style and sufficient colour contrast"
     ],
     "files_touched": [
-      "css/styles.css (new)",
-      "index.html"
+      "index.html",
+      "docs/release/design-approval.md (new)"
     ],
     "acceptance_criteria": [
-      "Open the page on a desktop browser and see a consistent layout, colours and fonts across all sections, not unstyled text",
-      "Narrow the window to phone width (or open on a phone) and see the text sections reflow with no horizontal scrolling",
-      "Check body text and heading contrast with a contrast checker and see at least 4.5:1 for normal text (WCAG 2.2 AA)"
+      "Open docs/release/design-approval.md: it names the approver, the approval date (earlier than the styling work) and the agreed look",
+      "Open the page at desktop width: it no longer looks like the plain 'Hello world' page and the named approver confirms the look matches docs/release/design-approval.md",
+      "At 1280x800 and at 390x844 the dropdown sits in the middle of the window both horizontally and vertically",
+      "Press Tab: a visible focus outline appears on the dropdown",
+      "Run a colour contrast check on the label, dropdown and selected-country text: all meet WCAG 2.2 AA ratios (4.5:1 for normal text)"
     ],
-    "complexity": "s",
+    "complexity": "m",
     "depends_on": [
       "t2"
     ]
@@ -79,29 +90,25 @@
   {
     "id": "t4",
     "order": 4,
-    "goal": "Add lightweight placeholder images so the page looks finished without using any of the customer's own content (R1, R3).",
+    "goal": "Prove the page can be used by keyboard and screen reader, as the success criteria require.",
     "component_refs": [
-      "c_placeholder_images",
-      "c_landing_page"
+      "c_portal_page"
     ],
     "inputs": [
-      "index.html from t3 and css/styles.css"
+      "Styled index.html from t3"
     ],
     "outputs": [
-      "New placeholder image files in images/ (a portrait placeholder and one banner placeholder), each under 200 KB",
-      "index.html referencing them with descriptive alt text, with image sizing rules added to css/styles.css"
+      "Accessibility fixes in index.html if needed (label tied to the select, live region announcing the choice, language attribute set)",
+      "A recorded result in docs/release/test-pass.md (new) for the keyboard and screen-reader checks"
     ],
     "files_touched": [
-      "images/portrait-placeholder.jpg (new)",
-      "images/banner-placeholder.jpg (new)",
       "index.html",
-      "css/styles.css"
+      "docs/release/test-pass.md (new)"
     ],
     "acceptance_criteria": [
-      "Open the page and see both images displayed and none broken",
-      "Check file sizes in images/ and see each under 200 KB",
-      "Confirm every img tag has non-empty alt text and the images are generic placeholders, not photos of the customer",
-      "Narrow the window to phone width and see both images scale down within the screen with no horizontal scrolling"
+      "With the mouse unplugged, Tab reaches the dropdown, arrow keys change the country and the selected country appears on the page",
+      "With a screen reader on, the dropdown is announced with the name 'Country' and a newly chosen country is read out",
+      "An automated WCAG 2.2 AA scan of the page reports no errors"
     ],
     "complexity": "s",
     "depends_on": [
@@ -111,144 +118,156 @@
   {
     "id": "t5",
     "order": 5,
-    "goal": "Write the rollout and rollback procedure and the backup statement with its recovery point, because production grade requires a documented way to deploy, return to 'Hello world' and recover the site files (R5, R6).",
+    "goal": "Add security response headers where WebLogic allows, as the production baseline asks, without changing how the page is served.",
     "component_refs": [
       "c_weblogic_deployment"
     ],
     "inputs": [
-      "Tag baseline-hello-world from t1",
-      "Finished site files from t4",
-      "README.md deployment steps 1-6"
+      "Existing WEB-INF/weblogic.xml and web.xml",
+      "Customer's WebLogic version (to be confirmed)"
     ],
     "outputs": [
-      "New docs/rollout-rollback.md covering deploy through the WebLogic Console, the manual page check list, rollback to the tag, and the backup statement (the repository is the backup; RPO: last committed version; RTO: 1 hour assumed)"
+      "A documented list in docs/release/hardening.md (new) of the headers applied at the WebLogic server or in front of it, and those not possible, with reasons",
+      "Confirmation that TLS and encrypted storage are in place at the server"
     ],
     "files_touched": [
-      "docs/rollout-rollback.md (new)",
-      "README.md"
+      "docs/release/hardening.md (new)",
+      "WEB-INF/web.xml (read only)",
+      "WEB-INF/weblogic.xml (read only)"
     ],
     "acceptance_criteria": [
-      "Read docs/rollout-rollback.md and find numbered sections for rollout, manual page check, rollback to baseline-hello-world, and backup with the stated recovery point (last committed version)",
-      "Read README.md and see a link to docs/rollout-rollback.md, with the existing deployment steps unchanged"
+      "Request the page address over https and see the headers listed in hardening.md in the response",
+      "Request the page over http and see it refused or redirected to https",
+      "Confirm with the administrators in hardening.md that the file storage is encrypted at rest",
+      "Compare WEB-INF/web.xml and WEB-INF/weblogic.xml with the baseline tag: behaviour is unchanged"
     ],
     "complexity": "s",
     "depends_on": [
-      "t4"
+      "t1"
     ]
   },
   {
     "id": "t6",
     "order": 6,
-    "goal": "Write the short runbook and rehearse the way back to 'Hello world', because production grade requires proof that the previous version can be restored (R5, R6).",
+    "goal": "Set up availability monitoring because production grade requires an alert when the page stops responding, and show the alert fires.",
     "component_refs": [
-      "c_weblogic_deployment"
+      "c_availability_monitor"
     ],
     "inputs": [
-      "docs/rollout-rollback.md from t5",
-      "Tag baseline-hello-world from t1"
+      "Page URL on WebLogic",
+      "Customer's monitoring and alerting tool and OpenTelemetry collector (to be named by the customer)"
     ],
     "outputs": [
-      "New docs/runbook.md covering deploy, rollback, restore from repository, who deployed (repository history and WebLogic logs as audit trail), no secrets in site files, administrators using the customer's existing server sign-in",
-      "Rehearsal record (date and result) in docs/runbook.md"
+      "An availability probe of the page URL",
+      "WebLogic logs and metrics sent through OpenTelemetry",
+      "An alert rule with a named recipient, written up in docs/release/monitoring.md (new) together with the result of a forced-failure test"
     ],
     "files_touched": [
-      "docs/runbook.md (new)"
+      "docs/release/monitoring.md (new)"
     ],
     "acceptance_criteria": [
-      "Read docs/runbook.md and find sections for deploy, rollback, restore, audit trail and administrator access",
-      "Rehearse: deploy the new site, then redeploy the baseline-hello-world version through the Console, and see 'Hello world' served at the same address; the rehearsal date and result are noted in the document",
-      "After redeploying the new version, confirm the site starts and WEB-INF/web.xml and WEB-INF/weblogic.xml are byte-identical to the tag"
+      "The monitoring dashboard shows the page URL as up with a recent check time",
+      "Stop the deployment on a test server: an alert reaches the named recipient within the stated interval, and monitoring.md records the time of the stop and of the alert",
+      "Restart the deployment: the dashboard shows the page URL as up again and the alert clears",
+      "Server log entries for the page appear in the logging tool"
     ],
     "complexity": "m",
     "depends_on": [
-      "t5"
+      "t1"
     ]
   },
   {
     "id": "t7",
     "order": 7,
-    "goal": "Set up an HTTP availability check with an alert to the operations contact, because production grade requires monitoring that alerts when the page stops responding (R6).",
+    "goal": "Back up the deployed site files with a 24-hour recovery point, show a backup restores, and write the restore runbook, as the success criteria require.",
     "component_refs": [
-      "c_availability_monitor"
+      "c_release_recovery"
     ],
     "inputs": [
-      "Deployed new site from t6",
-      "The customer's existing monitoring tool and operations contact"
+      "Baseline tag from t1",
+      "Customer's backup facility"
     ],
     "outputs": [
-      "An external HTTP check of the site address with an alert to the operations contact",
-      "New docs/monitoring.md stating the alert contact, check interval and verification steps"
+      "A scheduled backup of the deployed site files at least every 24 hours",
+      "docs/release/runbook.md (new) with restore steps, RPO 24 h and RTO 4 h"
     ],
     "files_touched": [
-      "docs/monitoring.md (new)"
+      "docs/release/runbook.md (new)"
     ],
     "acceptance_criteria": [
-      "Stop or block the page temporarily (or point the check at a missing path) and see an alert reach the operations contact within the stated interval",
-      "Read docs/monitoring.md and find the alert contact, check interval and verification steps"
+      "The backup log shows a successful backup within the last 24 hours",
+      "Restore the latest backup onto a test server: index.html and WEB-INF files match the deployed ones and the page opens at /",
+      "Following only runbook.md, someone other than the author restores the page on a test server and the page opens at / within 4 hours",
+      "runbook.md states the recovery point of 24 hours and who to call"
     ],
     "complexity": "s",
     "depends_on": [
-      "t6"
+      "t1"
     ]
   },
   {
     "id": "t8",
     "order": 8,
-    "goal": "Confirm encryption in transit, the security headers and the availability target, and record them with the alert response in the runbook, because production grade requires HTTPS and a stated availability target (R6).",
+    "goal": "Release the change to WebLogic by the documented steps after a named test pass (the request requires deployment by documented steps and a test pass before release).",
     "component_refs": [
-      "c_availability_monitor",
-      "c_weblogic_deployment"
+      "c_release_recovery",
+      "c_weblogic_deployment",
+      "c_portal_page"
     ],
     "inputs": [
-      "docs/monitoring.md from t7",
-      "docs/runbook.md from t6"
+      "Finished index.html from t4",
+      "Hardening from t5, monitoring from t6, runbook from t7",
+      "Browser list: current desktop and mobile browsers"
     ],
     "outputs": [
-      "docs/monitoring.md stating the availability target (the existing WebLogic server's) and the outcome of the HTTPS and security-header check (to be confirmed with the customer)",
-      "An alert-response section in docs/runbook.md linking to docs/monitoring.md"
+      "docs/release/test-pass.md completed with a named pass of dropdown, selected-country display, keyboard, screen reader, phone and desktop",
+      "docs/release/deploy.md (new) with the deployment steps",
+      "A release tag 'release-country-dropdown'"
     ],
     "files_touched": [
-      "docs/monitoring.md",
-      "docs/runbook.md"
+      "docs/release/test-pass.md",
+      "docs/release/deploy.md (new)",
+      "index.html (read only)"
     ],
     "acceptance_criteria": [
-      "Open the site address in a browser and see https:// with a valid certificate and no warning",
-      "Inspect the response headers and see recorded which of the OWASP secure headers are present and who sets them",
-      "Read docs/monitoring.md and find the availability target, and see it linked from docs/runbook.md alert-response section"
+      "test-pass.md lists each check, the browser, the tester's name and a pass result, all passing",
+      "After deploying by deploy.md, the page opens at its current address and shows the dropdown",
+      "Pick a country on the deployed page: it is shown at once; the tag 'release-country-dropdown' exists on the deployed commit",
+      "The monitoring probe stays up throughout the release"
     ],
-    "complexity": "s",
+    "complexity": "m",
     "depends_on": [
+      "t4",
+      "t5",
+      "t6",
       "t7"
     ]
   },
   {
     "id": "t9",
     "order": 9,
-    "goal": "Release the finished site through the existing WebLogic Console steps and run the final manual check against every success criterion (R1-R6).",
+    "goal": "Prove rollback works by rehearsing a redeploy of the tagged baseline, as the production grade and the success criteria require a way back to the previous page.",
     "component_refs": [
-      "c_landing_page",
-      "c_site_styles",
-      "c_placeholder_images",
-      "c_weblogic_deployment",
-      "c_availability_monitor"
+      "c_release_recovery",
+      "c_weblogic_deployment"
     ],
     "inputs": [
-      "Runbook from t6, rollout document from t5 and monitoring from t8",
-      "Final index.html, css/styles.css, images/"
+      "Release deployed in t8 and tag 'release-country-dropdown'",
+      "Tag 'baseline-hello-world' and docs/release/rollback.md from t1"
     ],
     "outputs": [
-      "Live site at the same address as before",
-      "Short sign-off checklist in docs/runbook.md recording each check result"
+      "docs/release/rollback.md updated with the rehearsal date, the person who ran it and the time taken"
     ],
     "files_touched": [
-      "docs/runbook.md"
+      "docs/release/rollback.md",
+      "WEB-INF/web.xml (read only)",
+      "WEB-INF/weblogic.xml (read only)"
     ],
     "acceptance_criteria": [
-      "Deploy following README steps in the WebLogic Console and see the new landing page at the same address, not 'Hello world'",
-      "A person opens the page in a current desktop browser and a current mobile browser and sees correct layout in both",
-      "Confirm the page has no sign-in, forms or other interaction and all text and images are placeholders",
-      "Confirm WEB-INF folder is unchanged in the repository and the deployment starts without errors in the WebLogic log",
-      "Confirm the monitoring check reports the site up after release"
+      "Redeploy 'baseline-hello-world' by rollback.md: the page opens at the same address showing 'Hello world'",
+      "Redeploy 'release-country-dropdown': the page opens at the same address and the dropdown returns",
+      "WEB-INF/web.xml and WEB-INF/weblogic.xml are identical in both deployments and the context root stays /",
+      "rollback.md records the rehearsal date, the person and the time taken, and the monitoring probe shows the page up after each redeploy"
     ],
     "complexity": "s",
     "depends_on": [

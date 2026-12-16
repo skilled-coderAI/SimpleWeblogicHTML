@@ -2,10 +2,10 @@
   "id": "find-4",
   "source": {
     "kind": "web",
-    "url": "https://owasp.org/www-project-secure-headers/"
+    "url": "https://docs.oracle.com/en/middleware/standalone/weblogic-server/"
   },
-  "title": "OWASP Secure Headers Project",
-  "snippet": "OWASP guidance on HTTP response headers such as Content-Security-Policy and X-Content-Type-Options, relevant to a public static page. Whether WebLogic or a front proxy sets them must be confirmed; headers are a baseline hardening step even for a read-only page.",
-  "retrieved_at": "2026-12-16T04:30:21.510601247Z",
-  "verified_at": "2026-12-16T04:30:21.510601316Z"
+  "title": "Oracle WebLogic Server documentation",
+  "snippet": "Oracle's documentation root for WebLogic Server, where the static-content deployment and web application descriptor guidance for the document root can be confirmed. It is not from a listed source; the customer's WebLogic version is not stated, so confirm the matching documentation set and the behaviour of caching and content types.",
+  "retrieved_at": "2026-12-16T05:53:13.611866243Z",
+  "verified_at": "2026-12-16T05:53:13.611866299Z"
 }

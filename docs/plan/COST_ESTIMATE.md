@@ -13,27 +13,27 @@ Rough estimate of what it will cost to **build this plan end-to-end with a codin
 ## Totals
 
 - **Tasks costed**: 9
-- **Tokens**: 110000 input + 55000 output = 165000 total
+- **Tokens**: 170000 input + 85000 output = 255000 total
 
 | Band | USD | Credits |
 |---|---|---|
-| Low (clean first pass) | $0.54 | 54 |
-| Mid (typical)          | $0.77 | 77 |
-| High (heavy debug)     | $1.23 | 123 |
+| Low (clean first pass) | $0.83 | 83 |
+| Mid (typical)          | $1.19 | 119 |
+| High (heavy debug)     | $1.90 | 190 |
 
 ## Per-Task Breakdown
 
 | Task | Complexity | Input tok | Output tok | USD | Credits |
 |---|---|---|---|---|---|
-| `t1` — Capture the current 'Hello world' version as a tagged baseline so every later change has a proven way back (required by R6 production-grade rollback and R5 keep-deployment). | S | 10000 | 5000 | $0.07 | 7 |
-| `t2` — Replace the 'Hello world' page with a responsive personal landing page of placeholder content so visitors see a landing page about the customer (R2, R3, R4). | S | 10000 | 5000 | $0.07 | 7 |
-| `t3` — Give the page a deliberate, consistent and accessible look with layout, colour palette and typography for desktop and mobile (R1). | S | 10000 | 5000 | $0.07 | 7 |
-| `t4` — Add lightweight placeholder images so the page looks finished without using any of the customer's own content (R1, R3). | S | 10000 | 5000 | $0.07 | 7 |
-| `t5` — Write the rollout and rollback procedure and the backup statement with its recovery point, because production grade requires a documented way to deploy, return to 'Hello world' and recover the site files (R5, R6). | S | 10000 | 5000 | $0.07 | 7 |
-| `t6` — Write the short runbook and rehearse the way back to 'Hello world', because production grade requires proof that the previous version can be restored (R5, R6). | M | 30000 | 15000 | $0.21 | 21 |
-| `t7` — Set up an HTTP availability check with an alert to the operations contact, because production grade requires monitoring that alerts when the page stops responding (R6). | S | 10000 | 5000 | $0.07 | 7 |
-| `t8` — Confirm encryption in transit, the security headers and the availability target, and record them with the alert response in the runbook, because production grade requires HTTPS and a stated availability target (R6). | S | 10000 | 5000 | $0.07 | 7 |
-| `t9` — Release the finished site through the existing WebLogic Console steps and run the final manual check against every success criterion (R1-R6). | S | 10000 | 5000 | $0.07 | 7 |
+| `t1` — Capture the current 'Hello world' version as a tagged baseline so every later change has a proven way back (production grade requires rollback, and the request says the existing deployment must keep working). | S | 10000 | 5000 | $0.07 | 7 |
+| `t2` — Deliver a working thin slice: the existing page shows a native country dropdown that displays the chosen country straight away (R2, R3, R4). | M | 30000 | 15000 | $0.21 | 21 |
+| `t3` — Make the page stylish with the dropdown centred horizontally and vertically on desktop and phone-sized screens (R1, R2), against a design that a named person has agreed in writing before styling starts. | M | 30000 | 15000 | $0.21 | 21 |
+| `t4` — Prove the page can be used by keyboard and screen reader, as the success criteria require. | S | 10000 | 5000 | $0.07 | 7 |
+| `t5` — Add security response headers where WebLogic allows, as the production baseline asks, without changing how the page is served. | S | 10000 | 5000 | $0.07 | 7 |
+| `t6` — Set up availability monitoring because production grade requires an alert when the page stops responding, and show the alert fires. | M | 30000 | 15000 | $0.21 | 21 |
+| `t7` — Back up the deployed site files with a 24-hour recovery point, show a backup restores, and write the restore runbook, as the success criteria require. | S | 10000 | 5000 | $0.07 | 7 |
+| `t8` — Release the change to WebLogic by the documented steps after a named test pass (the request requires deployment by documented steps and a test pass before release). | M | 30000 | 15000 | $0.21 | 21 |
+| `t9` — Prove rollback works by rehearsing a redeploy of the tagged baseline, as the production grade and the success criteria require a way back to the previous page. | S | 10000 | 5000 | $0.07 | 7 |
 
 ## Notes
 

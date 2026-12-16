@@ -2,10 +2,10 @@
   "id": "find-1",
   "source": {
     "kind": "web",
-    "url": "https://docs.oracle.com/en/middleware/standalone/weblogic-server/"
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select"
   },
-  "title": "Oracle WebLogic Server documentation",
-  "snippet": "Oracle's official documentation root for WebLogic Server; it covers deploying web applications and serving static content, which is how the page replaces the existing 'Hello world' page. Not from a listed source, so the exact WebLogic version in use and the document-root layout should be confirmed against the customer's installation.",
-  "retrieved_at": "2026-12-16T04:30:21.510592784Z",
-  "verified_at": "2026-12-16T04:30:21.510593291Z"
+  "title": "MDN Web Docs: the select element",
+  "snippet": "MDN documents the native HTML select element, which gives the country dropdown keyboard and screen-reader behaviour with no library, so it suits a static page. It is not from a listed source; confirm the path still opens, because MDN has reorganised its reference URLs.",
+  "retrieved_at": "2026-12-16T05:53:13.611861616Z",
+  "verified_at": "2026-12-16T05:53:13.611862471Z"
 }

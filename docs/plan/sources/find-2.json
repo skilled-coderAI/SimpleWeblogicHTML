@@ -2,10 +2,10 @@
   "id": "find-2",
   "source": {
     "kind": "web",
-    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+    "url": "https://www.w3.org/TR/WCAG22/"
   },
-  "title": "MDN Web Docs: HTML and CSS",
-  "snippet": "Mozilla's reference and learning material for HTML, CSS and responsive layout, enough to build a stylish static page with no framework or build step. Not from a listed source; MDN is community-maintained, so check the page for its current edition.",
-  "retrieved_at": "2026-12-16T04:30:21.510597245Z",
-  "verified_at": "2026-12-16T04:30:21.510597332Z"
+  "title": "WCAG 2.2 (W3C Recommendation)",
+  "snippet": "W3C's current accessibility standard. It requires a visible label or name for each form control, sufficient colour contrast and visible keyboard focus, so the styling must keep the dropdown usable. It is not from a listed source; the conformance level (AA is typical) is for the customer to choose, as the request does not state one.",
+  "retrieved_at": "2026-12-16T05:53:13.611864513Z",
+  "verified_at": "2026-12-16T05:53:13.611864575Z"
 }

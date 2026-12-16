@@ -1,352 +1,321 @@
 {
-  "overview": "Static placeholder landing page on an existing WebLogic site, production grade, with no API endpoints and no automated test harness in the repository. Priorities: (1) rollback proof and WEB-INF unchanged, since a failed release cannot be undone silently; (2) HTTPS and the outage alert; (3) the read-only and placeholder-only rules, which the customer made non-negotiable; (4) a person's visual and accessibility check on desktop and mobile. contract_scenarios is empty because there are no endpoints. Assumed: checks are run by a person or by simple scripted checks the coding agent adds, since the repository has no tests and automated tests were not requested. Left to the task criteria alone: the exact styling choices (t3), image file sizes (t4) and the wording of docs/monitoring.md (t6). The one audit-entry scenario relies on repository history and the WebLogic server log, because the page has no write path of its own. Journeys cover all four declared workflows.",
+  "overview": "Production grade, static page, no endpoints, so contract_scenarios is empty. Priorities by risk: rollback and unchanged descriptors (silent breakage), the one-country-shown and no-storage rules, then accessibility, then monitoring and backup. Visual polish (R1) rests on t3 reviewer sign-off against the agreed design. Assumed: no visitor roles and no tenants, so no role or isolation tests. The only audit entry asserted is the deployment audit by the customer's WebLogic process. Areas resting on task criteria alone: security headers (t5) beyond the non_functional row, and the country list contents beyond the alphabetical order check. Assumed: the repository has no automated test runner, so the coding agent adds browser-level checks as documents in docs/release/test-pass.md.",
   "acceptance_scenarios": [
     {
-      "id": "as1",
+      "id": "a1",
       "task_id": "t2",
-      "title": "Visitor sees the landing page, not Hello world",
+      "title": "Page opens on the prompt with no country shown",
       "given": [
-        "The new site is deployed at the same address as before",
-        "The visitor is anonymous and uses a current desktop browser"
+        "The restyled index.html is deployed at /",
+        "The visitor has never opened the page in this browser tab"
       ],
       "when": [
-        "The visitor opens the site address over https://"
+        "The visitor opens the page"
       ],
       "then": [
-        "The page shows a placeholder name heading and a short introduction",
-        "The text 'Hello world' is not the page content",
-        "The page title is no longer 'Portal Title'"
+        "The dropdown labelled 'Country' shows 'Select a country'",
+        "The display reads 'No country selected yet'",
+        "No country name is displayed as selected"
       ],
-      "notes": "Covers R2 and the first success criterion."
+      "notes": "Rule r_start_empty."
     },
     {
-      "id": "as2",
+      "id": "a2",
       "task_id": "t2",
-      "title": "Page contains no interaction (negative twin)",
+      "title": "Selecting a country shows it at once",
       "given": [
-        "The finished index.html and css/styles.css"
+        "The page is open on the prompt"
       ],
       "when": [
-        "The files are searched for form, input, button, script, iframe, cookie and analytics references"
+        "The visitor selects 'France' in the dropdown"
       ],
       "then": [
-        "No match is found",
-        "Opening the page in a browser sets no cookies and makes no request to a third-party host"
+        "The dropdown shows 'France'",
+        "The page shows 'Selected country: France' with no reload"
       ],
-      "notes": "Enforces br_read_only. A rendered check in the browser network panel complements the text search."
+      "notes": "Workflow w_select_country."
     },
     {
-      "id": "as3",
+      "id": "a3",
       "task_id": "t2",
-      "title": "Only placeholder text and no link to customer data",
+      "title": "Changing the country replaces the previous one",
       "given": [
-        "The finished index.html"
+        "'France' is selected and shown"
       ],
       "when": [
-        "A reviewer reads every text and every link target"
+        "The visitor selects 'Japan'"
       ],
       "then": [
-        "Every text is clearly placeholder wording such as 'Your Name Here'",
-        "Every link is an in-page anchor to About, Highlights or Contact, or a mailto or URL on the reserved example.com domain",
-        "No link points to the customer's accounts or real content"
+        "The page shows 'Selected country: Japan'",
+        "The text 'France' appears nowhere on the page as a selection"
       ],
-      "notes": "Enforces br_placeholder_only. Assumed: the Contact section shows placeholder text only."
+      "notes": "Rule r_one_country_shown."
     },
     {
-      "id": "as4",
+      "id": "a4",
+      "task_id": "t2",
+      "title": "Reload clears the choice and nothing is stored",
+      "given": [
+        "'Japan' is selected and shown"
+      ],
+      "when": [
+        "The visitor reloads the page"
+      ],
+      "then": [
+        "The dropdown is back on 'Select a country'",
+        "The display reads 'No country selected yet'",
+        "Browser local storage, session storage and cookies hold no country value",
+        "No network request is sent when the country is picked"
+      ],
+      "notes": "Rule r_no_storage, a Block rule. Negative twin of a2."
+    },
+    {
+      "id": "a5",
+      "task_id": "t2",
+      "title": "Returning to the prompt shows no country",
+      "given": [
+        "'Japan' is selected"
+      ],
+      "when": [
+        "The visitor picks the 'Select a country' option again, if it is selectable"
+      ],
+      "then": [
+        "The page shows no selected country",
+        "The prompt text is not displayed as a country name"
+      ],
+      "notes": "Rule r_prompt_not_a_country. If the prompt option is disabled, assert it cannot be chosen."
+    },
+    {
+      "id": "a6",
       "task_id": "t3",
-      "title": "Mobile layout reflows without horizontal scrolling",
+      "title": "Dropdown is centred on desktop and phone",
       "given": [
-        "The deployed page",
-        "A phone browser or a desktop window resized to 360 px wide"
+        "The page is open in a browser window"
       ],
       "when": [
-        "The visitor scrolls through all sections"
+        "The window is 1280x800, then 390x844"
       ],
       "then": [
-        "No horizontal scrollbar appears",
-        "Text stays readable without zooming",
-        "The top bar section links remain reachable"
+        "The dropdown's centre is within 2% of the window's horizontal and vertical centre at both sizes",
+        "No horizontal scrollbar appears at 390 px width"
       ],
-      "notes": "Boundary twin: the same check at 1920 px wide shows a consistent layout with no stretched text lines."
+      "notes": "Boundary twin: also check 320x568 stays usable."
     },
     {
-      "id": "as5",
-      "task_id": "t3",
-      "title": "Contrast and keyboard focus meet WCAG 2.2 AA",
-      "given": [
-        "The deployed page on desktop"
-      ],
-      "when": [
-        "A reviewer checks body and heading colours with a contrast checker and tabs through the section links"
-      ],
-      "then": [
-        "Normal text contrast is at least 4.5:1",
-        "Each focused link shows a visible focus ring",
-        "At 200% text size no content is cut off or overlaps"
-      ],
-      "notes": "Enforces br_accessibility."
-    },
-    {
-      "id": "as6",
+      "id": "a7",
       "task_id": "t4",
-      "title": "Placeholder images load and have alt text",
+      "title": "Keyboard-only use works",
       "given": [
-        "images/portrait-placeholder.jpg and images/banner-placeholder.jpg exist as new files"
+        "The mouse is unplugged and the page is open"
       ],
       "when": [
-        "The page is opened and the image files are listed"
+        "The visitor presses Tab, then the Down arrow twice, then Enter"
       ],
       "then": [
-        "Both images display and none is broken",
-        "Each file is under 200 KB",
-        "Every img tag has non-empty alt text describing a generic placeholder"
+        "Focus lands on the dropdown with a visible outline",
+        "A country is selected and shown on the page"
       ],
-      "notes": "Negative twin: temporarily renaming one image shows the alt text rather than a blank gap."
+      "notes": "Rule r_accessible."
     },
     {
-      "id": "as7",
+      "id": "a8",
+      "task_id": "t4",
+      "title": "Screen reader announces label and choice",
+      "given": [
+        "A screen reader is on"
+      ],
+      "when": [
+        "The visitor focuses the dropdown and picks 'Brazil'"
+      ],
+      "then": [
+        "The dropdown is announced with the name 'Country'",
+        "'Selected country: Brazil' is announced from the live region"
+      ],
+      "notes": "Automated WCAG 2.2 AA scan must report 0 errors."
+    },
+    {
+      "id": "a9",
+      "task_id": "t8",
+      "title": "Release deploys and rollback restores Hello world",
+      "given": [
+        "test-pass.md records all checks passed with browser, tester name and result",
+        "The tag 'baseline-hello-world' exists"
+      ],
+      "when": [
+        "The administrator deploys by deploy.md, then redeploys the baseline tag by rollback.md, then redeploys the release tag"
+      ],
+      "then": [
+        "After deploy the page at / shows the dropdown",
+        "After rollback the same address shows 'Hello world'",
+        "After the second deploy the dropdown returns",
+        "The deployment audit records the administrator and time for each of the three deployments"
+      ],
+      "notes": "Workflow w_release_and_rollback; rules r_change_audit, r_descriptors_unchanged."
+    },
+    {
+      "id": "a10",
+      "task_id": "t8",
+      "title": "Release is stopped without a passed test pass",
+      "given": [
+        "test-pass.md has one check marked failed, or no tester name"
+      ],
+      "when": [
+        "The administrator prepares the release"
+      ],
+      "then": [
+        "The release is not deployed",
+        "Only a written reason from the release owner allows an override, and it is recorded in test-pass.md"
+      ],
+      "notes": "Rule r_release_pass. Negative twin of a9."
+    },
+    {
+      "id": "a11",
       "task_id": "t1",
-      "title": "Baseline tag restores the original Hello world version",
+      "title": "Baseline tag and descriptors match",
       "given": [
-        "The repository before any page change"
+        "The baseline tag is created before any change"
       ],
       "when": [
-        "The tags are listed and baseline-hello-world is checked out"
+        "WEB-INF/web.xml and WEB-INF/weblogic.xml are compared with the tag"
       ],
       "then": [
-        "The tag points at the commit whose index.html contains only 'Hello world'",
-        "WEB-INF/weblogic.xml in that commit still declares context-root '/'"
+        "The tag 'baseline-hello-world' points to the commit whose index.html body reads 'Hello world'",
+        "Both descriptor files are byte-identical to the tag"
       ],
-      "notes": "Enforces br_rollback_ready. Must run before the page changes are committed."
-    },
-    {
-      "id": "as8",
-      "task_id": "t7",
-      "title": "WEB-INF stays byte-identical after the change",
-      "given": [
-        "The release commit and the baseline-hello-world tag"
-      ],
-      "when": [
-        "WEB-INF/web.xml and WEB-INF/weblogic.xml are compared between the two"
-      ],
-      "then": [
-        "Both files are byte-identical",
-        "The WebLogic log shows the deployment starting with no errors"
-      ],
-      "notes": "Enforces br_keep_deployment. A deliberate edit would need the server administrator's recorded reason."
-    },
-    {
-      "id": "as9",
-      "task_id": "t5",
-      "title": "Rollback rehearsal restores Hello world at the same address",
-      "given": [
-        "The new site is deployed and active in the WebLogic Console"
-      ],
-      "when": [
-        "The administrator redeploys the baseline-hello-world files through the Console following the README steps"
-      ],
-      "then": [
-        "The Console shows the deployment as active",
-        "The site address shows 'Hello world'",
-        "docs/runbook.md records the rehearsal date and result",
-        "The restore takes about 1 hour or less (assumed target)"
-      ],
-      "notes": "Redeploying the new version afterwards must start cleanly with WEB-INF unchanged."
-    },
-    {
-      "id": "as10",
-      "task_id": "t6",
-      "title": "Site is served over HTTPS with no warning",
-      "given": [
-        "The released site"
-      ],
-      "when": [
-        "A person opens the site address in a current browser"
-      ],
-      "then": [
-        "The address uses https:// with a valid certificate and no warning",
-        "A plain http:// request is refused or redirected to https://"
-      ],
-      "notes": "Enforces br_encrypted. Release is held until a person confirms."
-    },
-    {
-      "id": "as11",
-      "task_id": "t6",
-      "title": "Outage alert reaches operations",
-      "given": [
-        "The availability check is configured against the site address"
-      ],
-      "when": [
-        "The page is made unavailable, or the check is pointed at a missing path"
-      ],
-      "then": [
-        "An alert reaches the operations contact within the stated interval",
-        "The alert includes the site address and the failure time",
-        "The alert clears when the page responds again"
-      ],
-      "notes": "Enforces br_outage_alert."
-    },
-    {
-      "id": "as12",
-      "task_id": "t7",
-      "title": "Release is recorded in the audit trail",
-      "given": [
-        "An administrator deploys the release through the WebLogic Console"
-      ],
-      "when": [
-        "The repository history and the WebLogic server log are read"
-      ],
-      "then": [
-        "The repository history shows who changed index.html, css/styles.css and images/ and when",
-        "The server log records the deployment event with its time",
-        "The deployment record names the administrator account"
-      ],
-      "notes": "The audit trail is repository history plus the WebLogic log, as assumed in the plan."
+      "notes": "Rule r_descriptors_unchanged."
     }
   ],
   "contract_scenarios": [],
   "edge_cases": [
     {
-      "id": "ec1",
-      "area": "Deployment",
-      "scenario": "A change accidentally modifies WEB-INF/weblogic.xml, for example the context root.",
-      "expected_behavior": "The release is blocked unless the server administrator records a reason; the site otherwise stays at the same address.",
-      "severity": "high"
-    },
-    {
-      "id": "ec2",
-      "area": "Rollback",
-      "scenario": "The baseline tag is missing or points to a commit that already has the new page.",
-      "expected_behavior": "The release is held, because Hello world cannot be restored without a valid tag.",
-      "severity": "high"
-    },
-    {
-      "id": "ec3",
-      "area": "Static files",
-      "scenario": "A new css or images file is missing from the deployed package, so a request returns 404.",
-      "expected_behavior": "The check finds the broken style or image and blocks release; alt text keeps the images understandable.",
+      "id": "e1",
+      "area": "Dropdown content",
+      "scenario": "The list is checked for duplicates, blank names and order.",
+      "expected_behavior": "Every country name is unique, non-empty and in alphabetical order, and 'Select a country' is not among the names.",
       "severity": "medium"
     },
     {
-      "id": "ec4",
-      "area": "Transport",
-      "scenario": "The page is requested over http:// instead of https://.",
-      "expected_behavior": "The request is refused or redirected to https://, and no content is served unencrypted.",
-      "severity": "high"
-    },
-    {
-      "id": "ec5",
-      "area": "Layout",
-      "scenario": "The page is viewed at 320 px wide with 200% text size and a very long placeholder name.",
-      "expected_behavior": "Text wraps without overlap or horizontal scrolling.",
+      "id": "e2",
+      "area": "Rapid input",
+      "scenario": "The visitor switches among 5 countries within 1 second by keyboard.",
+      "expected_behavior": "The page shows only the last country chosen and no earlier one.",
       "severity": "medium"
     },
     {
-      "id": "ec6",
-      "area": "Content",
-      "scenario": "A real photo of the customer or a real personal address is added to the page.",
-      "expected_behavior": "The placeholder check fails the release, because only generic placeholder content is allowed.",
+      "id": "e3",
+      "area": "Names with special characters",
+      "scenario": "The visitor selects 'Côte d'Ivoire' and a name containing an apostrophe or accent.",
+      "expected_behavior": "The name displays correctly with no broken markup and no double encoding.",
+      "severity": "medium"
+    },
+    {
+      "id": "e4",
+      "area": "Long names on small screens",
+      "scenario": "The visitor selects the longest country name at 320 px width and at 200% browser zoom.",
+      "expected_behavior": "The name wraps or fits, the dropdown stays centred and nothing is cut off.",
+      "severity": "medium"
+    },
+    {
+      "id": "e5",
+      "area": "Browser back and forward cache",
+      "scenario": "The visitor selects a country, opens another page, then presses Back.",
+      "expected_behavior": "The page does not show a stale country that the dropdown no longer holds; both show the prompt or both show the same country.",
       "severity": "high"
     },
     {
-      "id": "ec7",
-      "area": "Monitoring",
-      "scenario": "The monitor fails to reach the site for one interval because of a network blip, then recovers.",
-      "expected_behavior": "The alert and its clearing are both recorded, and the contact is not alerted again after recovery.",
+      "id": "e6",
+      "area": "Descriptors",
+      "scenario": "A release is deployed where WEB-INF/web.xml was edited by accident.",
+      "expected_behavior": "The comparison with the baseline tag fails and the release is stopped.",
+      "severity": "high"
+    },
+    {
+      "id": "e7",
+      "area": "JavaScript disabled",
+      "scenario": "The page is opened with scripts off.",
+      "expected_behavior": "The page still renders styled, with the dropdown visible; no error text or broken layout appears.",
       "severity": "low"
     },
     {
-      "id": "ec8",
-      "area": "Browser",
-      "scenario": "The page is opened with images blocked and with JavaScript disabled.",
-      "expected_behavior": "All text and the section links still work, because the page needs no script.",
-      "severity": "low"
+      "id": "e8",
+      "area": "Rollback during monitoring",
+      "scenario": "The baseline is redeployed while the monitoring probe runs.",
+      "expected_behavior": "The probe sees no failure longer than one check interval and no false outage alert is left open.",
+      "severity": "medium"
     }
   ],
   "non_functional": [
     {
-      "id": "nf1",
+      "id": "n1",
       "category": "performance",
-      "requirement": "The page loads quickly on desktop and mobile.",
-      "measurement": "Page load check from a desktop browser and a throttled mobile profile; total transfer size summed from the response.",
-      "threshold": "Assumed: largest paint at most 2.5 s at the 75th percentile, with total page weight under 600 KB, since each image is under 200 KB."
+      "requirement": "The page loads and the selection is shown quickly.",
+      "measurement": "Browser lab test on the deployed page, 75th percentile of 20 loads on a mobile profile.",
+      "threshold": "Assumed: largest paint at most 2.5 s, interaction response at most 200 ms, layout shift at most 0.1."
     },
     {
-      "id": "nf2",
+      "id": "n2",
       "category": "security",
-      "requirement": "Public read-only static content served over HTTPS, with administrator access through the customer's existing WebLogic server access only.",
-      "measurement": "Browser certificate check, response header inspection, and a scan of the files for forms, scripts and cookies.",
-      "threshold": "HTTPS with a valid certificate on 100% of requests; zero forms, inputs, scripts or cookies; secure headers present or absent recorded in docs/monitoring.md with who sets each."
+      "requirement": "Traffic is encrypted and the page sends the headers listed in hardening.md; http is refused or redirected.",
+      "measurement": "Request the page over https and http and compare response headers and status with hardening.md.",
+      "threshold": "Assumed: 100% of listed headers present on https; http answers a redirect or refusal on 100% of 10 requests; no external script or secret in index.html."
     },
     {
-      "id": "nf3",
+      "id": "n3",
       "category": "reliability",
-      "requirement": "The previous version can be restored and the site files are backed up.",
-      "measurement": "Timed rollback rehearsal from the baseline tag through the WebLogic Console; check that the last commit is the backup.",
-      "threshold": "Restore in at most 1 hour (assumed); recovery point is the last committed version; availability is the existing WebLogic server's, with no higher figure set."
+      "requirement": "Site files are backed up and the page can be restored from the runbook.",
+      "measurement": "Check the backup log, then a second person restores on a test server using only runbook.md.",
+      "threshold": "Request-supported: recovery point 24 hours (assumed by Teksplan); Assumed: restore completes within 4 hours of the start."
     },
     {
-      "id": "nf4",
+      "id": "n4",
       "category": "observability",
-      "requirement": "An outage is detected and the deployment is traceable.",
-      "measurement": "External check of the site address with an alert to the operations contact; review of the server log after deployment.",
-      "threshold": "Assumed: check every 5 minutes, with an alert delivered within 10 minutes of the first failed check; every deployment appears in the server log."
+      "requirement": "Monitoring shows whether the page is served and alerts when it stops.",
+      "measurement": "Stop the deployment on a test server and time the alert to the named recipient; check page log entries appear in the logging tool.",
+      "threshold": "Assumed: check interval 1 minute; alert delivered within 5 minutes of the page failing 3 consecutive checks."
     },
     {
-      "id": "nf5",
+      "id": "n5",
       "category": "accessibility",
-      "requirement": "The main page meets WCAG 2.2 AA.",
-      "measurement": "Contrast checker, keyboard-only walk-through, 200% text size check, and image alt text review by a person.",
-      "threshold": "Normal text contrast at least 4.5:1; every interactive link reachable by keyboard with visible focus; every image has non-empty alt text; touch targets at least 24 by 24 CSS pixels."
+      "requirement": "The page meets WCAG 2.2 AA on its main flow.",
+      "measurement": "Automated scan plus a manual keyboard and screen reader pass on desktop and 390x844.",
+      "threshold": "0 scan errors; text contrast at least 4.5:1; touch target at least 24 by 24 CSS pixels."
     }
   ],
   "user_journeys": [
     {
-      "id": "uj1",
-      "workflow_ref": "wf_visit",
-      "persona": "Anonymous visitor on a phone or desktop",
+      "id": "j1",
+      "workflow_ref": "w_select_country",
+      "persona": "Visitor",
       "steps": [
-        "Open the site address over https://",
-        "See the hero heading and short introduction",
-        "Choose the About, Highlights and Contact links in the top bar and see each section with a visible focus ring",
-        "Look for a sign-in or form and find none"
+        "Open the page at its current address",
+        "See the centred dropdown on 'Select a country' and 'No country selected yet'",
+        "Open the dropdown and pick 'Spain'",
+        "Read the page"
       ],
-      "success_signal": "The new placeholder landing page shows with no interaction offered and no warning."
+      "success_signal": "The page shows 'Selected country: Spain' at once and nothing is saved or sent."
     },
     {
-      "id": "uj2",
-      "workflow_ref": "wf_deploy",
-      "persona": "Administrator with WebLogic server access, and a reviewer",
+      "id": "j2",
+      "workflow_ref": "w_change_country",
+      "persona": "Visitor",
       "steps": [
-        "Confirm the baseline tag exists and WEB-INF is unchanged",
-        "Install the site in the WebLogic Console following the README steps",
-        "See the deployment active and logged",
-        "The reviewer checks the page on a desktop and a mobile browser"
+        "Pick 'Spain'",
+        "Open the dropdown again and pick 'Norway'",
+        "Read the page"
       ],
-      "success_signal": "The new page shows at the same address over HTTPS and the reviewer confirms it against the success criteria."
+      "success_signal": "Only 'Norway' is shown and 'Spain' is gone."
     },
     {
-      "id": "uj3",
-      "workflow_ref": "wf_rollback",
-      "persona": "Administrator and a reviewer",
+      "id": "j3",
+      "workflow_ref": "w_release_and_rollback",
+      "persona": "WebLogic administrator",
       "steps": [
-        "Take the baseline-hello-world tagged files",
-        "Redeploy them through the Console following the README steps",
-        "Open the site address"
+        "Record the named test pass on desktop and phone sizes",
+        "Deploy by deploy.md and open the page at /",
+        "Redeploy 'baseline-hello-world' by rollback.md and check the page",
+        "Redeploy the release tag"
       ],
-      "success_signal": "'Hello world' shows at the same address within the target time and the rehearsal is recorded in docs/runbook.md."
-    },
-    {
-      "id": "uj4",
-      "workflow_ref": "wf_outage",
-      "persona": "Operations contact",
-      "steps": [
-        "Receive the alert with the site address and failure time",
-        "Follow docs/runbook.md to check the server and the deployment status",
-        "Restart the deployment, or run the rollback if the new files are the cause"
-      ],
-      "success_signal": "The external check passes again, the alert clears and the page opens at the site address."
+      "success_signal": "The page is served at the same address in each state, the monitoring probe stays up, and each deployment is audited with who and when."
     }
   ]
 }

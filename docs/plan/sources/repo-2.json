@@ -2,13 +2,13 @@
   "id": "repo-2",
   "source": {
     "kind": "repo",
-    "url": "https://github.com/cmoanz/SimpleWeblogicHTML",
+    "url": "https://github.com/skilled-coderAI/SimpleWeblogicHTML",
     "path": "index.html",
     "start": 1,
     "end": 6,
-    "commit": "08a3f6287947b4daa2b73d75d74de60364031576"
+    "commit": "67fd1b2537cc3fe9b8df1a6614040f861d418a74"
   },
   "title": "index.html",
   "snippet": "1: <html>\n2: <header><title>Portal Title</title></header>\n3: <body>\n4: Hello world\n5: </body>\n6: </html>",
-  "retrieved_at": "2026-12-16T04:30:03.933574063Z"
+  "retrieved_at": "2026-12-16T05:52:56.111961491Z"
 }

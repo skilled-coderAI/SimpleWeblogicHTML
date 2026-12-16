@@ -1,0 +1,14 @@
+{
+  "id": "repo-6",
+  "source": {
+    "kind": "repo",
+    "url": "https://github.com/skilled-coderAI/SimpleWeblogicHTML",
+    "path": "docs/plan/tasks.json",
+    "start": 1,
+    "end": 25,
+    "commit": "67fd1b2537cc3fe9b8df1a6614040f861d418a74"
+  },
+  "title": "docs/plan/tasks.json",
+  "snippet": "1: [\n2:   {\n3:     \"id\": \"t1\",\n4:     \"order\": 1,\n5:     \"goal\": \"Capture the current 'Hello world' version as a tagged baseline so every later change has a proven way back (required by R6 production-grade rollback and R5 keep-deployment).\",\n6:     \"component_refs\": [\n7:       \"c_weblogic_deployment\"\n8:     ],",
+  "retrieved_at": "2026-12-16T05:52:56.111985335Z"
+}

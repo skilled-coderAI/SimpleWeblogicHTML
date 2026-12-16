@@ -24,8 +24,8 @@ Every line of production code must be traceable to a task, every task to a plan 
 
 ## Project Identity
 
-- **Problem**: When the customer wants a public web presence, they want a stylish personal landing page about themselves, so visitors get a good first impression. The page replaces the existing placeholder "Hello world" page in the existing static site that is deployed to a WebLogic server's document root, and it uses placeholder content rather than the customer's own data, accounts or content. The domain is a read-only static personal website on Oracle WebLogic; no regulation is named and no personal data is collected.
-- **Stack**: HTML and CSS (static files, no framework, no build step)
-- **Storage**: None: static files in the repository, served from the existing WebLogic web application. No backend service from the list is needed.
-- **Runtime target**: The customer's existing Oracle WebLogic Server, one region, deployed manually through the WebLogic Console. The WebLogic version is not known; the plan assumes any release that already runs the existing site, and no version-specific feature is used. The document root is the existing web application with context root '/' (repo-4).
-- **Plan id**: `a6f73cf7-9d5a-42ef-8fb7-06bbee9fcc0c`
+- **Problem**: When people visit the existing portal page, which today only shows 'Hello world' under the title 'Portal Title', they want a stylish page with a country dropdown list in the middle where they can pick a country, so they can see their chosen country shown on the page. The page is a static HTML site deployed in the document root of an Oracle WebLogic server. The request names no regulation and no company system to connect to, and it graded production.
+- **Stack**: HTML, CSS and JavaScript in the existing index.html, no framework or build step
+- **Storage**: None; static files on the WebLogic server's encrypted storage (assumed, to be confirmed by the customer), backed up with a 24 h recovery point
+- **Runtime target**: Existing Oracle WebLogic Server, document root, context root /, one region as today. Version not stated by the request: assumed to be a currently supported release that accepts the existing descriptors; the customer confirms the exact version before release.
+- **Plan id**: `1baa6195-dadf-403d-9b74-57d4482f03b7`

@@ -4,10 +4,10 @@ This file tells the downstream coding agent (Claude Code, Cursor, Zencoder, Aide
 
 ## Project Identity
 
-- **Problem**: When the customer wants a public web presence, they want a stylish personal landing page about themselves, so visitors get a good first impression. The page replaces the existing placeholder "Hello world" page in the existing static site that is deployed to a WebLogic server's document root, and it uses placeholder content rather than the customer's own data, accounts or content. The domain is a read-only static personal website on Oracle WebLogic; no regulation is named and no personal data is collected.
-- **Language**: HTML and CSS (static files, no framework, no build step)
-- **Storage**: None: static files in the repository, served from the existing WebLogic web application. No backend service from the list is needed.
-- **Runtime target**: The customer's existing Oracle WebLogic Server, one region, deployed manually through the WebLogic Console. The WebLogic version is not known; the plan assumes any release that already runs the existing site, and no version-specific feature is used. The document root is the existing web application with context root '/' (repo-4).
+- **Problem**: When people visit the existing portal page, which today only shows 'Hello world' under the title 'Portal Title', they want a stylish page with a country dropdown list in the middle where they can pick a country, so they can see their chosen country shown on the page. The page is a static HTML site deployed in the document root of an Oracle WebLogic server. The request names no regulation and no company system to connect to, and it graded production.
+- **Language**: HTML, CSS and JavaScript in the existing index.html, no framework or build step
+- **Storage**: None; static files on the WebLogic server's encrypted storage (assumed, to be confirmed by the customer), backed up with a 24 h recovery point
+- **Runtime target**: Existing Oracle WebLogic Server, document root, context root /, one region as today. Version not stated by the request: assumed to be a currently supported release that accepts the existing descriptors; the customer confirms the exact version before release.
 
 ## Source-of-Truth Documents (read before editing)
 
@@ -22,18 +22,19 @@ This file tells the downstream coding agent (Claude Code, Cursor, Zencoder, Aide
 
 ## Commands
 
-- **Install dependencies**: `<install>`
-- **Run in dev**: `<dev>`
-- **Build**: `<build>`
-- **Test**: `<test>`
-- **Lint**: `<lint>`
-- **Format**: `<format>`
+- **Install dependencies**: `npm install`
+- **Run in dev**: `npm run dev`
+- **Build**: `npm run build`
+- **Test**: `npm test`
+- **Lint**: `npm run lint`
+- **Format**: `npm run format`
 
 > Replace these defaults with the actual scripts once the project scaffolds. They are derived from the stack in `plan.md`.
 
 ## Naming Conventions
 
-- Adopt the idiomatic conventions of the chosen language; document deviations in this file.
+- Components `PascalCase`, hooks `useCamelCase`, files `kebab-case.ts(x)`.
+- Prettier + ESLint; 2-space indent; strict TypeScript where applicable.
 
 ## Do
 

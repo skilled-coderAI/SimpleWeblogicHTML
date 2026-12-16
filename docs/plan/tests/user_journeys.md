@@ -2,79 +2,65 @@
 
 Persona-driven journeys that string multiple endpoints, screens, and business rules into a single executable scenario. Each journey is implemented as one end-to-end test.
 
-## `uj1` — Anonymous visitor on a phone or desktop
+## `j1` — Visitor
 
-- **Workflow ref**: `wf_visit`
-- **Success signal**: The new placeholder landing page shows with no interaction offered and no warning.
-
-**Steps**
-
-1. Open the site address over https://
-2. See the hero heading and short introduction
-3. Choose the About, Highlights and Contact links in the top bar and see each section with a visible focus ring
-4. Look for a sign-in or form and find none
-
-**Required automated check**
-
-- [ ] End-to-end test runs the steps above and asserts: The new placeholder landing page shows with no interaction offered and no warning.
-
-## `uj2` — Administrator with WebLogic server access, and a reviewer
-
-- **Workflow ref**: `wf_deploy`
-- **Success signal**: The new page shows at the same address over HTTPS and the reviewer confirms it against the success criteria.
+- **Workflow ref**: `w_select_country`
+- **Success signal**: The page shows 'Selected country: Spain' at once and nothing is saved or sent.
 
 **Steps**
 
-1. Confirm the baseline tag exists and WEB-INF is unchanged
-2. Install the site in the WebLogic Console following the README steps
-3. See the deployment active and logged
-4. The reviewer checks the page on a desktop and a mobile browser
+1. Open the page at its current address
+2. See the centred dropdown on 'Select a country' and 'No country selected yet'
+3. Open the dropdown and pick 'Spain'
+4. Read the page
 
 **Required automated check**
 
-- [ ] End-to-end test runs the steps above and asserts: The new page shows at the same address over HTTPS and the reviewer confirms it against the success criteria.
+- [ ] End-to-end test runs the steps above and asserts: The page shows 'Selected country: Spain' at once and nothing is saved or sent.
 
-## `uj3` — Administrator and a reviewer
+## `j2` — Visitor
 
-- **Workflow ref**: `wf_rollback`
-- **Success signal**: 'Hello world' shows at the same address within the target time and the rehearsal is recorded in docs/runbook.md.
+- **Workflow ref**: `w_change_country`
+- **Success signal**: Only 'Norway' is shown and 'Spain' is gone.
 
 **Steps**
 
-1. Take the baseline-hello-world tagged files
-2. Redeploy them through the Console following the README steps
-3. Open the site address
+1. Pick 'Spain'
+2. Open the dropdown again and pick 'Norway'
+3. Read the page
 
 **Required automated check**
 
-- [ ] End-to-end test runs the steps above and asserts: 'Hello world' shows at the same address within the target time and the rehearsal is recorded in docs/runbook.md.
+- [ ] End-to-end test runs the steps above and asserts: Only 'Norway' is shown and 'Spain' is gone.
 
-## `uj4` — Operations contact
+## `j3` — WebLogic administrator
 
-- **Workflow ref**: `wf_outage`
-- **Success signal**: The external check passes again, the alert clears and the page opens at the site address.
+- **Workflow ref**: `w_release_and_rollback`
+- **Success signal**: The page is served at the same address in each state, the monitoring probe stays up, and each deployment is audited with who and when.
 
 **Steps**
 
-1. Receive the alert with the site address and failure time
-2. Follow docs/runbook.md to check the server and the deployment status
-3. Restart the deployment, or run the rollback if the new files are the cause
+1. Record the named test pass on desktop and phone sizes
+2. Deploy by deploy.md and open the page at /
+3. Redeploy 'baseline-hello-world' by rollback.md and check the page
+4. Redeploy the release tag
 
 **Required automated check**
 
-- [ ] End-to-end test runs the steps above and asserts: The external check passes again, the alert clears and the page opens at the site address.
+- [ ] End-to-end test runs the steps above and asserts: The page is served at the same address in each state, the monitoring probe stays up, and each deployment is audited with who and when.
 
 ## Sources
 
-1. **[1]** README.md — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/README.md#L1-L30](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/README.md#L1-L30)
-2. **[2]** index.html — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/index.html#L1-L6](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/index.html#L1-L6)
-3. **[3]** WEB-INF/web.xml — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/web.xml#L1-L7](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/web.xml#L1-L7)
-4. **[4]** WEB-INF/weblogic.xml — [https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/weblogic.xml#L1-L4](https://github.com/cmoanz/SimpleWeblogicHTML/blob/08a3f6287947b4daa2b73d75d74de60364031576/WEB-INF/weblogic.xml#L1-L4)
-5. **[5]** Oracle WebLogic Server documentation — [https://docs.oracle.com/en/middleware/standalone/weblogic-server/](https://docs.oracle.com/en/middleware/standalone/weblogic-server/) *(page opened 2026-12-16)*
-6. **[6]** MDN Web Docs: HTML and CSS — [https://developer.mozilla.org/en-US/docs/Learn_web_development](https://developer.mozilla.org/en-US/docs/Learn_web_development) *(page opened 2026-12-16)*
-7. **[7]** W3C Web Content Accessibility Guidelines (WCAG) 2.2 — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-16)*
-8. **[8]** OWASP Secure Headers Project — [https://owasp.org/www-project-secure-headers/](https://owasp.org/www-project-secure-headers/) *(page opened 2026-12-16)*
-9. **[9]** web.dev Learn Performance — [https://web.dev/learn/performance](https://web.dev/learn/performance) *(page opened 2026-12-16)*
+1. **[1]** README.md — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/README.md#L1-L30](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/README.md#L1-L30)
+2. **[2]** index.html — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/index.html#L1-L6](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/index.html#L1-L6)
+3. **[3]** WEB-INF/web.xml — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/WEB-INF/web.xml#L1-L7](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/WEB-INF/web.xml#L1-L7)
+4. **[4]** WEB-INF/weblogic.xml — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/WEB-INF/weblogic.xml#L1-L4](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/WEB-INF/weblogic.xml#L1-L4)
+5. **[5]** docs/plan/plan.json — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/plan.json#L1-L25](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/plan.json#L1-L25)
+6. **[6]** docs/plan/tasks.json — [https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/tasks.json#L1-L25](https://github.com/skilled-coderAI/SimpleWeblogicHTML/blob/67fd1b2537cc3fe9b8df1a6614040f861d418a74/docs/plan/tasks.json#L1-L25)
+7. **[7]** MDN Web Docs: the select element — [https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select) *(page opened 2026-12-16)*
+8. **[8]** WCAG 2.2 (W3C Recommendation) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) *(page opened 2026-12-16)*
+9. **[9]** Oracle WebLogic Server documentation — [https://docs.oracle.com/en/middleware/standalone/weblogic-server/](https://docs.oracle.com/en/middleware/standalone/weblogic-server/) *(page opened 2026-12-16)*
+10. **[10]** OWASP Application Security Verification Standard (ASVS) — [https://owasp.org/www-project-asvs/](https://owasp.org/www-project-asvs/) *(page opened 2026-12-16)*
 
-> **Note:** 5 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
+> **Note:** 4 sources were found and opened while planning; the target is 15 to              20. Fewer could be found for this request, so check the claims that lack a mark.
 
